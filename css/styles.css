@@ -757,10 +757,10 @@ body::before {
   position: fixed;
   inset: 0;
   background: 
-    linear-gradient(180deg, rgba(7, 8, 15, 0.78) 0%, rgba(7, 8, 15, 0.65) 50%, rgba(7, 8, 15, 0.88) 100%),
-    url('../img/angels-bouguereau.jpg') center 15% / cover no-repeat;
-  opacity: 0.55;
-  filter: brightness(0.85) contrast(1.15) saturate(1.10);
+    radial-gradient(circle at center 30%, rgba(7, 8, 15, 0.25) 0%, rgba(7, 8, 15, 0.65) 75%, rgba(7, 8, 15, 0.92) 100%),
+    url('../img/angels-bouguereau.jpg') center 16% / cover no-repeat;
+  opacity: 0.85;
+  filter: brightness(1.45) contrast(1.10) saturate(1.15);
   pointer-events: none;
   z-index: 0;
   transition: opacity 0.5s ease;
@@ -2427,4 +2427,22 @@ body::before {
 .section-subtitle,
 .saints-header h2 {
   text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+/* Luminous titles and high contrast readability */
+.hero__title {
+  color: #ffffff !important;
+  text-shadow: 0 4px 25px rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 0.9) !important;
+}
+.hero__title span,
+.hero__title-gradient {
+  background: linear-gradient(135deg, #ffe28a 0%, #ffd054 50%, #f3ba2f 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 20px rgba(232, 200, 114, 0.45)) !important;
+}
+.hero__subtitle,
+.hero__quote {
+  color: #f7f3e8 !important;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95) !important;
 }
