@@ -2509,3 +2509,223 @@ body::before {
     transform: translateX(0px) rotate(-15deg) rotateY(0deg);
   }
 }
+
+/* ============================================================
+   HOLY SPIRIT FEATHER TRANSFORMATION SEQUENCE
+   ============================================================ */
+.holy-spirit-sequence {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+/* Horizontal (acostada) Feather falling gently in the center */
+.holy-feather-falling {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translate(-50%, 0) rotate(75deg);
+  width: 135px;
+  height: 90px;
+  opacity: 0;
+  filter: drop-shadow(0 0 25px rgba(232, 200, 114, 0.8)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+  transition: opacity 0.8s ease;
+}
+
+.holy-feather-falling.animate-fall {
+  animation: horizontalFeatherFall 9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.holy-feather-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Feather placed horizontally (acostada) */
+  transform: rotate(-65deg);
+  filter: drop-shadow(0 0 15px rgba(255, 235, 170, 0.9));
+}
+
+@keyframes horizontalFeatherFall {
+  0% {
+    top: -120px;
+    left: 48%;
+    transform: translate(-50%, 0) rotate(80deg) scale(0.9);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    left: 52%;
+    transform: translate(-50%, 0) rotate(95deg) scale(1);
+  }
+  30% {
+    left: 45%;
+    transform: translate(-50%, 0) rotate(70deg) scale(1.05);
+  }
+  50% {
+    left: 54%;
+    transform: translate(-50%, 0) rotate(100deg) scale(1.1);
+  }
+  70% {
+    left: 47%;
+    transform: translate(-50%, 0) rotate(80deg) scale(1.15);
+  }
+  88% {
+    top: 50vh;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg) scale(1.25);
+    opacity: 1;
+    filter: drop-shadow(0 0 40px rgba(255, 235, 170, 1)) brightness(1.6);
+  }
+  100% {
+    top: 50vh;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg) scale(1.8);
+    opacity: 0;
+    filter: drop-shadow(0 0 80px rgba(255, 255, 255, 1)) brightness(3);
+  }
+}
+
+/* Holy Dove Transformation Burst */
+.holy-dove-burst {
+  position: absolute;
+  top: 50vh;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.holy-dove-burst.animate-burst {
+  animation: holySpiritReveal 8.5s ease-out forwards;
+}
+
+@keyframes holySpiritReveal {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  8% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+  16% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -52%) scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -75%) scale(0.7);
+  }
+}
+
+/* Light burst aura */
+.holy-light-burst {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 220, 0.95) 0%, rgba(212, 168, 83, 0.65) 40%, rgba(7, 8, 15, 0) 70%);
+  animation: pulseAura 3s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+@keyframes pulseAura {
+  0% { transform: scale(0.85); opacity: 0.75; }
+  100% { transform: scale(1.2); opacity: 1; }
+}
+
+/* Golden Halo Ring */
+.holy-halo-ring {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 2px solid rgba(232, 200, 114, 0.85);
+  box-shadow: 0 0 35px rgba(201, 168, 76, 0.7), inset 0 0 30px rgba(201, 168, 76, 0.4);
+  animation: rotateHalo 14s linear infinite;
+  z-index: 2;
+}
+
+@keyframes rotateHalo {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Golden Sun Rays */
+.holy-rays {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 215, 0, 0.25) 0deg 15deg,
+    transparent 15deg 30deg,
+    rgba(255, 215, 0, 0.25) 30deg 45deg,
+    transparent 45deg 60deg,
+    rgba(255, 215, 0, 0.25) 60deg 75deg,
+    transparent 75deg 90deg,
+    rgba(255, 215, 0, 0.25) 90deg 105deg,
+    transparent 105deg 120deg,
+    rgba(255, 215, 0, 0.25) 120deg 135deg,
+    transparent 135deg 150deg,
+    rgba(255, 215, 0, 0.25) 150deg 165deg,
+    transparent 165deg 180deg,
+    rgba(255, 215, 0, 0.25) 180deg 195deg,
+    transparent 195deg 210deg,
+    rgba(255, 215, 0, 0.25) 210deg 225deg,
+    transparent 225deg 240deg,
+    rgba(255, 215, 0, 0.25) 240deg 255deg,
+    transparent 255deg 270deg,
+    rgba(255, 215, 0, 0.25) 270deg 285deg,
+    transparent 285deg 300deg,
+    rgba(255, 215, 0, 0.25) 300deg 315deg,
+    transparent 315deg 330deg,
+    rgba(255, 215, 0, 0.25) 330deg 345deg,
+    transparent 345deg 360deg
+  );
+  border-radius: 50%;
+  animation: rotateHalo 30s linear infinite reverse;
+  z-index: 1;
+}
+
+.holy-dove-wrapper {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  z-index: 3;
+  animation: gentleHover 3s ease-in-out infinite;
+}
+
+.holy-dove-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 45px rgba(232, 200, 114, 0.8));
+}
+
+@keyframes gentleHover {
+  0% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-8px) scale(1.03); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+.holy-dove-text {
+  position: relative;
+  z-index: 4;
+  margin-top: 14px;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #fff9ea;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 20px rgba(232, 200, 114, 0.8);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}

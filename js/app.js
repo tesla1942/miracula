@@ -45,6 +45,7 @@
     initTestimonials();
     initCarouselNavs();
     initFallingFeathers();
+    initHolySpiritSequence();
   });
 
   // ---- PAGE LOADER ----
@@ -1643,4 +1644,33 @@
 
       container.appendChild(feather);
     }
+  }
+
+  // ---- HOLY SPIRIT FEATHER TRANSFORMATION SEQUENCE ----
+  function initHolySpiritSequence() {
+    var feather = document.getElementById('holyFeather');
+    var dove = document.getElementById('holyDoveBurst');
+    if (!feather || !dove) return;
+
+    function runSequence() {
+      // 1. Reset classes
+      feather.classList.remove('animate-fall');
+      dove.classList.remove('animate-burst');
+      void feather.offsetWidth; // Trigger reflow
+      void dove.offsetWidth;
+
+      // 2. Start falling horizontally (acostada)
+      feather.classList.add('animate-fall');
+
+      // 3. Exactly as it reaches center (at 8.8s), feather dissolves and Holy Spirit appears
+      setTimeout(function () {
+        dove.classList.add('animate-burst');
+      }, 8800);
+
+      // 4. Repeat cycle every 26 seconds so user can enjoy it again and again
+      setTimeout(runSequence, 26000);
+    }
+
+    // First appearance starts 2.5s after page load for maximum cinematic impact
+    setTimeout(runSequence, 2500);
   }
