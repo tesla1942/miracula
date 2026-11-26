@@ -2448,7 +2448,7 @@ body::before {
 }
 
 /* ============================================================
-   FALLING CELESTIAL FEATHERS (PLUMAS ANGÉLICAS CAYENDO)
+   FALLING CELESTIAL FEATHERS (PLUMAS REALES DE ÁNGEL CAYENDO)
    ============================================================ */
 .feathers-container {
   position: fixed;
@@ -2460,7 +2460,7 @@ body::before {
 
 .feather-particle {
   position: absolute;
-  top: -80px;
+  top: -120px;
   opacity: 0;
   will-change: transform, opacity;
   animation-name: featherFall, featherSway;
@@ -2468,22 +2468,23 @@ body::before {
   animation-iteration-count: infinite, infinite;
 }
 
-.feather-particle svg {
+.feather-particle img {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 10px rgba(232, 200, 114, 0.25));
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.35));
 }
 
 @keyframes featherFall {
   0% {
-    top: -100px;
+    top: -140px;
     opacity: 0;
   }
-  10% {
-    opacity: var(--target-opacity, 0.75);
+  8% {
+    opacity: var(--target-opacity, 0.85);
   }
-  85% {
-    opacity: var(--target-opacity, 0.75);
+  88% {
+    opacity: var(--target-opacity, 0.85);
   }
   100% {
     top: 108vh;
@@ -2493,18 +2494,18 @@ body::before {
 
 @keyframes featherSway {
   0% {
-    transform: translateX(0px) rotate(0deg) rotateY(0deg);
+    transform: translateX(0px) rotate(-15deg) rotateY(0deg);
   }
   25% {
-    transform: translateX(35px) rotate(15deg) rotateY(70deg);
+    transform: translateX(45px) rotate(22deg) rotateY(65deg);
   }
   50% {
-    transform: translateX(-30px) rotate(-12deg) rotateY(0deg);
+    transform: translateX(-40px) rotate(-18deg) rotateY(0deg);
   }
   75% {
-    transform: translateX(25px) rotate(18deg) rotateY(-70deg);
+    transform: translateX(35px) rotate(25deg) rotateY(-65deg);
   }
   100% {
-    transform: translateX(0px) rotate(0deg) rotateY(0deg);
+    transform: translateX(0px) rotate(-15deg) rotateY(0deg);
   }
 }
