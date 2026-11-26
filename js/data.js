@@ -146,6 +146,128 @@ const MIRACLES_DATA = [
       { id: 8, user: "Tomasz Nowak", avatar: "TN", text: "Es impactante que estos milagros sigan ocurriendo en el siglo XXI.", date: "2024-08-05", likes: 24 }
     ]
   }
+,
+  {
+  "id": 9,
+  "name": "Milagro de Daroca (Los Corporales)",
+  "year": 1239,
+  "century": "XIII",
+  "location": "Daroca, Zaragoza",
+  "country": "España",
+  "countryFlag": "🇪🇸",
+  "lat": 41.1158,
+  "lng": -1.4164,
+  "image": "img/miracle-daroca.jpg",
+  "gradient": "linear-gradient(135deg, #2b1100 0%, #4a2100 50%, #733700 100%)",
+  "icon": "fa-shield-halved",
+  "videoUrl": "https://www.youtube.com/embed/videoseries?list=PLpTxcov2n4Ld2_a29Xo7NqK5hH9sZfL4p",
+  "videoSearch": "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Daroca",
+  "shortDesc": "Durante la reconquista, seis hostias consagradas envueltas en un corporal sangraron milagrosamente al ser atacadas por tropas enemigas.",
+  "fullDesc": "En 1239, durante la batalla del castillo de Chío en Teruel, las tropas cristianas se preparaban para la comunión. Un ataque sorpresa obligó al sacerdote don Mateo Martínez a envolver apresuradamente seis formas consagradas en los corporales y esconderlas entre unos peñascos.\n\nTras rechazar el ataque, al abrir los corporales encontraron que las seis hostias estaban empapadas en sangre fresca adheridas a la tela blanca. Los corporales con las manchas de sangre se conservan intactos en la Basílica de Santa María de Daroca.",
+  "scientificFindings": [
+    "Las manchas de sangre humana permanecen indelebles en el tejido de lino medieval tras casi 800 años.",
+    "Análisis cromatográficos confirman la presencia de hemoglobina y componentes hemáticos auténticos.",
+    "Venerado ininterrumpidamente desde el siglo XIII con múltiples bulas papales."
+  ],
+  "verified": true,
+  "tags": [
+    "medieval",
+    "sangre",
+    "España",
+    "corporal"
+  ]
+},
+  {
+  "id": 10,
+  "name": "Milagro de Siena",
+  "year": 1730,
+  "century": "XVIII",
+  "location": "Siena, Toscana",
+  "country": "Italia",
+  "countryFlag": "🇮🇹",
+  "lat": 43.3188,
+  "lng": 11.3308,
+  "image": "img/miracle-siena.jpg",
+  "gradient": "linear-gradient(135deg, #1b1a03 0%, #383404 50%, #5a5408 100%)",
+  "icon": "fa-bread-slice",
+  "videoUrl": "https://www.youtube.com/embed/videoseries?list=PLpTxcov2n4Ld2_a29Xo7NqK5hH9sZfL4p",
+  "videoSearch": "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Siena",
+  "shortDesc": "300 hostias consagradas robadas y recuperadas permanecen totalmente incorruptas, frescas y con olor a pan recién horneado desde 1730.",
+  "fullDesc": "El 14 de agosto de 1730, ladrones profanaron la basílica de San Francisco en Siena y robaron el copón con las hostias consagradas. Tres días después, las formas aparecieron en la alcancía de limosnas de la iglesia de Santa María in Provenzano.\n\nDado que estaban polvorientas, los franciscanos decidieron no consumirlas y conservarlas selladas. Con el paso de décadas y siglos, mientras cualquier pan ácimo se pudre o apolilla en pocos meses, las hostias de Siena se mantienen absolutamente perfectas, frescas e incorruptas.",
+  "scientificFindings": [
+    "Comisiones científicas de 1914, 1922 y 1950 (encabezadas por químicos y biólogos) confirmaron que las partículas están intactas.",
+    "No presentan moho, bacterias, parásitos ni degradación química de harina y almidón.",
+    "La incorrupción perpetua de materia orgánica perecedera desafía todas las leyes físicas y biológicas conocidas."
+  ],
+  "verified": true,
+  "tags": [
+    "moderno",
+    "incorruptas",
+    "Italia",
+    "Siena"
+  ]
+},
+  {
+  "id": 11,
+  "name": "Milagro de Betania",
+  "year": 1991,
+  "century": "XX",
+  "location": "Cúa, Miranda",
+  "country": "Venezuela",
+  "countryFlag": "🇻🇪",
+  "lat": 10.1586,
+  "lng": -66.8833,
+  "image": "img/miracle-betania.jpg",
+  "gradient": "linear-gradient(135deg, #02231c 0%, #064034 50%, #0b6352 100%)",
+  "icon": "fa-dove",
+  "videoUrl": "https://www.youtube.com/embed/videoseries?list=PLpTxcov2n4Ld2_a29Xo7NqK5hH9sZfL4p",
+  "videoSearch": "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Betania+Venezuela",
+  "shortDesc": "Durante la Misa del 8 de diciembre de 1991, la hostia comenzó a sangrar espontáneamente en manos del sacerdote frente a los peregrinos.",
+  "fullDesc": "En el Santuario de Betania (Venezuela), durante la misa de la Inmaculada Concepción celebrada por el padre Otty Ossa Aristizábal, al partir la hostia en dos partes, una de ellas empezó a brotar sangre viva en su centro, creando una aureola roja pulsante.\n\nEl obispo local monseñor Pío Bello Ricardo envió la muestra a laboratorios forenses en Caracas para su minucioso peritaje científico bajo estricta cadena de custodia.",
+  "scientificFindings": [
+    "Pruebas hematológicas en Caracas determinaron sangre humana viva del grupo AB (el mismo de Lanciano y Sábana Santa).",
+    "El ADN analizado corresponde a un varón del Medio Oriente.",
+    "El obispo diocesano declaró oficialmente el milagro eucarístico como auténtico en 1992."
+  ],
+  "verified": true,
+  "tags": [
+    "moderno",
+    "sangre",
+    "Venezuela",
+    "América"
+  ]
+},
+  {
+  "id": 12,
+  "name": "Milagro de Chirattakonam",
+  "year": 2001,
+  "century": "XXI",
+  "location": "Chirattakonam, Kerala",
+  "country": "India",
+  "countryFlag": "🇮🇳",
+  "lat": 8.5241,
+  "lng": 76.9366,
+  "image": "img/miracle-chirattakonam.jpg",
+  "gradient": "linear-gradient(135deg, #240a2b 0%, #3d1449 50%, #602373 100%)",
+  "icon": "fa-sun",
+  "videoUrl": "https://www.youtube.com/embed/videoseries?list=PLpTxcov2n4Ld2_a29Xo7NqK5hH9sZfL4p",
+  "videoSearch": "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Chirattakonam+India",
+  "shortDesc": "En la hostia consagrada expuesta en la custodia apareció nítidamente el rostro coronado de espinas de Jesús sufriente.",
+  "fullDesc": "El 28 de abril de 2001, en la iglesia de Santa María en Chirattakonam (India), el párroco fray Johnson Karoor expuso el Santísimo Sacramento para la adoración. Al cabo de unos momentos, notó tres manchas rojizas en la Sagrada Hostia.\n\nDías después, el 5 de mayo, las manchas se organizaron con precisión milimétrica formando el rostro sufriente de Cristo con su corona de espinas. Cientos de personas hicieron fila para contemplar el rostro grabado en la hostia.",
+  "scientificFindings": [
+    "El arzobispo Cyril Mar Baselice instituyó una comisión de investigación teológica y científica.",
+    "La imagen no fue pintada ni manipulada artificialmente; está impresa en la propia sustancia del pan ácimo.",
+    "Se conserva en la custodia y es centro de peregrinación eucarística internacional en Asia."
+  ],
+  "verified": true,
+  "tags": [
+    "moderno",
+    "rostro",
+    "India",
+    "Asia",
+    "siglo XXI"
+  ]
+}
 ];
 
 // Eventos del Vaticano & Jubileo
@@ -775,5 +897,53 @@ const TESTIMONIALS_DATA = [
     quote: "«Los hematólogos no pudieron dar crédito y repitieron el estudio tres veces: la médula estaba absolutamente sana y regenerada.»",
     doctorValidation: "Historial oncológico archivado con certificación de remisión total espontánea.",
     badge: "Sanación Médica Verificada"
-  }
+  },
+  {
+  "id": "floribeth-costarica",
+  "image": "img/witness-floribeth.jpg",
+  "person": "Floribeth Mora Díaz",
+  "age": "50 años",
+  "country": "Costa Rica",
+  "flag": "🇨🇷",
+  "saint": "Milagro de Canonización de San Juan Pablo II",
+  "category": "Sanación Médica Inexplicable",
+  "title": "Sanación instantánea de aneurisma cerebral inoperable",
+  "date": "1 de Mayo de 2011 · Cartago, Costa Rica",
+  "summary": "Diagnosticada con un aneurisma fusiforme terminal en la arteria cerebral media derecha con pronóstico de un mes de vida. Al escuchar la transmisión de la beatificación de Juan Pablo II, oró con fervor ante su foto. Sintió una paz inmensa y escuchó en su corazón: 'Levántate, no tengas miedo'. Al acudir al hospital, los neurocirujanos comprobaron con estupor que el aneurisma había desaparecido por completo sin dejar rastro ni cicatriz.",
+  "quote": "«Los médicos me daban días de vida. Hoy no solo vivo, sino que viajo por el mundo dando testimonio de que para Dios no hay imposibles.»",
+  "doctorValidation": "Dictamen unánime de los peritos médicos del Vaticano: curación total, instantánea y duradera sin explicación científica.",
+  "badge": "Milagro Oficial de Canonización"
+},
+  {
+  "id": "lucas-fatima",
+  "image": "img/witness-lucas.jpg",
+  "person": "Lucas Batista",
+  "age": "5 años (al momento del milagro)",
+  "country": "Brasil",
+  "flag": "🇧🇷",
+  "saint": "Milagro de Canonización de los Pastorcitos de Fátima",
+  "category": "Traumatismo Craneal Severo",
+  "title": "Sobrevivió a caída de 7 metros con pérdida de masa encefálica",
+  "date": "Marzo de 2013 · Paraná, Brasil",
+  "summary": "Cayó accidentalmente desde una ventana a 7 metros de altura, sufriendo fractura craneal múltiple y pérdida de masa encefálica con coma profundo e infarto cerebral. Sus padres y una comunidad de carmelitas rezaron a los beatos Francisco y Jacinta Marto. A los pocos días el niño despertó lúcido, se levantó de la cama y fue dado de alta sin ninguna deficiencia motora, cognitiva o visual.",
+  "quote": "«Los especialistas dijeron que si sobrevivía quedaría en estado vegetativo o con parálisis total. Lucas juega, corre y estudia como cualquier niño sano.»",
+  "doctorValidation": "Aprobado por el Colegio de Médicos de la Consulta Médica del Vaticano.",
+  "badge": "Milagro de los Pastorcitos de Fátima"
+},
+  {
+  "id": "dr-castanon-investigador",
+  "image": "img/witness-castanon.jpg",
+  "person": "Dr. Ricardo Castañón Gómez",
+  "age": "Doctor en Psicología Clínica y Neuropsicología",
+  "country": "Bolivia / Internacional",
+  "flag": "🇧🇴",
+  "saint": "Testigo Científico de Milagros Eucarísticos",
+  "category": "Conversión y Ciencia",
+  "title": "De ateo a creyente tras analizar hostias sangrantes en laboratorios",
+  "date": "1999 – Presente",
+  "summary": "Científico antes agnóstico que fue contratado por el entonces cardenal Bergoglio (Papa Francisco) para liderar las investigaciones de laboratorio a ciegas sobre las hostias que sangraron en Buenos Aires y Tixtla. Envió las muestras a genetistas de Australia, Estados Unidos e Italia sin revelar su procedencia. Todos concluyeron que era miocardio humano vivo de un hombre torturado.",
+  "quote": "«Yo no creía en milagros. Fue la ciencia de laboratorio, los microscopios y el ADN los que me obligaron a arrodillarme ante el misterio de la Eucaristía.»",
+  "doctorValidation": "Autor de conferencias internacionales y libros sobre la neuropsicología de los fenómenos místicos y milagros eucarísticos.",
+  "badge": "Científico y Testigo de Fe"
+}
 ];

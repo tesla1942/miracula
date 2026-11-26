@@ -2300,3 +2300,79 @@ body::before {
 .testimonial-card:nth-child(5) .testimonial-card__img {
   object-position: center 25%;
 }
+
+/* ============================================================
+   CAROUSEL LAYOUT FOR MIRACLES & TESTIMONIALS
+   ============================================================ */
+.carousel-container {
+  position: relative;
+  width: 100%;
+}
+.carousel-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 16px 4px 28px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 168, 76, 0.4) transparent;
+}
+.carousel-track::-webkit-scrollbar {
+  height: 6px;
+}
+.carousel-track::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 3px;
+}
+.carousel-track::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.45);
+  border-radius: 3px;
+}
+.carousel-track > * {
+  flex: 0 0 380px;
+  max-width: 380px;
+  scroll-snap-align: start;
+}
+@media (max-width: 768px) {
+  .carousel-track > * {
+    flex: 0 0 88vw;
+    max-width: 88vw;
+  }
+}
+
+.carousel-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(13, 16, 23, 0.92);
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  color: var(--gold-light);
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+.carousel-nav-btn:hover {
+  background: var(--gold);
+  color: #07080f;
+  border-color: var(--gold);
+  transform: translateY(-50%) scale(1.1);
+}
+.carousel-nav-btn--prev {
+  left: -22px;
+}
+.carousel-nav-btn--next {
+  right: -22px;
+}
+@media (max-width: 1024px) {
+  .carousel-nav-btn--prev { left: 4px; }
+  .carousel-nav-btn--next { right: 4px; }
+}

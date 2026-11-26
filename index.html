@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/styles.css?v=14">
+  <link rel="stylesheet" href="css/styles.css?v=15">
 </head>
 <body>
 
@@ -285,8 +285,16 @@
         </div>
       </div>
 
-      <div class="miracles-grid" id="miraclesGrid">
-        <!-- Miracle cards rendered by JS -->
+      <div class="carousel-container" data-aos="fade-up" data-aos-delay="100">
+        <button class="carousel-nav-btn carousel-nav-btn--prev" id="miraclesPrevBtn" aria-label="Anterior">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="carousel-track" id="miraclesGrid">
+          <!-- Miracle cards rendered by JS -->
+        </div>
+        <button class="carousel-nav-btn carousel-nav-btn--next" id="miraclesNextBtn" aria-label="Siguiente">
+          <i class="fas fa-chevron-right"></i>
+        </button>
       </div>
     </div>
   </section>
@@ -550,8 +558,16 @@
         </p>
       </div>
 
-      <div class="testimonials-grid" id="testimonialsGrid" data-aos="fade-up" data-aos-delay="100">
-        <!-- Rendered by JS -->
+      <div class="carousel-container" data-aos="fade-up" data-aos-delay="100">
+        <button class="carousel-nav-btn carousel-nav-btn--prev" id="testimonialsPrevBtn" aria-label="Anterior">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="carousel-track" id="testimonialsGrid">
+          <!-- Rendered by JS -->
+        </div>
+        <button class="carousel-nav-btn carousel-nav-btn--next" id="testimonialsNextBtn" aria-label="Siguiente">
+          <i class="fas fa-chevron-right"></i>
+        </button>
       </div>
 
       <!-- Banner de Fe & Compartir -->
@@ -957,9 +973,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
-  <script src="js/data.js?v=14"></script>
+  <script src="js/data.js?v=15"></script>
   <script src="js/firebase-config.js"></script>
-  <script src="js/app.js?v=14"></script>
+  <script src="js/app.js?v=15"></script>
 
 
   <!-- Testimonial Modal Overlay -->

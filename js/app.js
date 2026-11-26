@@ -43,6 +43,7 @@
     initAmbientAudio();
     initJesusJourney();
     initTestimonials();
+    initCarouselNavs();
   });
 
   // ---- PAGE LOADER ----
@@ -1552,4 +1553,27 @@
 
       container.appendChild(card);
     });
+  }
+
+  // ---- CAROUSEL CONTROLS FOR MIRACLES & TESTIMONIALS ----
+  function initCarouselNavs() {
+    function setup(prevId, nextId, trackId) {
+      var prev = document.getElementById(prevId);
+      var next = document.getElementById(nextId);
+      var track = document.getElementById(trackId);
+      if (!track) return;
+      var scrollAmount = 400;
+      if (prev) {
+        prev.addEventListener('click', function () {
+          track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        });
+      }
+      if (next) {
+        next.addEventListener('click', function () {
+          track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        });
+      }
+    }
+    setup('miraclesPrevBtn', 'miraclesNextBtn', 'miraclesGrid');
+    setup('testimonialsPrevBtn', 'testimonialsNextBtn', 'testimonialsGrid');
   }
