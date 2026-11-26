@@ -1,0 +1,779 @@
+// ============================================================
+// MIRACULA — Base de Datos de Milagros Eucarísticos
+// ============================================================
+
+const MIRACLES_DATA = [
+  {
+    id: 1, name: "Milagro de Lanciano", year: 750, century: "VIII",
+    location: "Lanciano", country: "Italia", countryFlag: "🇮🇹",
+    lat: 42.2301, lng: 14.3906,
+    image: "img/miracle-lanciano.jpg",
+    gradient: "linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 50%, #4a2c6a 100%)",
+    icon: "fa-church",
+    videoUrl: "https://www.youtube.com/embed/videoseries?list=PLpTxcov2n4Ld2_a29Xo7NqK5hH9sZfL4p",
+    videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Lanciano+documental",
+    shortDesc: "La hostia se transformó en carne y el vino en sangre. Los análisis científicos confirmaron que se trata de tejido cardíaco humano del grupo AB.",
+    fullDesc: "En el año 750 d.C., en la iglesia de San Francesco en Lanciano, un monje basilio que dudaba de la presencia real de Cristo en la Eucaristía celebraba la Santa Misa. En el momento de la consagración, la hostia se convirtió en un trozo de carne viva y el vino se transformó en sangre viva, que luego se coaguló en cinco grumos irregulares.\n\nEn 1970, los análisis fueron efectuados por el Prof. Odoardo Linoli, jefe del servicio de anatomía patológica del hospital de Arezzo. Los resultados fueron asombrosos: La carne es verdadera carne humana. La sangre es verdadera sangre humana. La carne es un corazón completo en su estructura esencial. La carne y la sangre tienen el mismo grupo sanguíneo: AB. En la sangre se encontraron proteínas en la misma proporción que en sangre fresca normal.",
+    scientificEvidence: "Análisis del Prof. Odoardo Linoli (1970-71): Carne = miocardio. Sangre tipo AB. Proteínas como en sangre fresca. Validado por la OMS en 1973.",
+    source: "Archivos de la Iglesia de San Francesco, Lanciano",
+    tags: ["científicamente comprobado", "tejido cardíaco", "sangre AB"],
+    likes: 1247,
+    comments: [
+      { id: 1, user: "María García", avatar: "MG", text: "Visité Lanciano en 2019. Es una experiencia que cambia la vida.", date: "2024-03-15", likes: 45 },
+      { id: 2, user: "Carlos Mendoza", avatar: "CM", text: "Lo más impresionante es que la OMS validó los resultados. La fe y la ciencia no se contradicen.", date: "2024-05-22", likes: 32 }
+    ]
+  },
+  {
+    id: 2, name: "Milagro de Buenos Aires", year: 1996, century: "XX",
+    location: "Buenos Aires", country: "Argentina", countryFlag: "🇦🇷",
+    lat: -34.6037, lng: -58.3816,
+    image: "img/miracle-buenosaires.jpg",
+    gradient: "linear-gradient(135deg, #0a1628 0%, #1b3a5c 50%, #2c5f8a 100%)",
+    icon: "fa-flask",
+    videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Buenos+Aires+Bergoglio",
+    shortDesc: "Una hostia descartada se transformó en tejido muscular cardíaco humano. El Dr. Frederick Zugibe la identificó sin saber su origen.",
+    fullDesc: "El 18 de agosto de 1996, en la parroquia de Santa María en Buenos Aires, una hostia consagrada descartada fue colocada en agua dentro del tabernáculo. El 26 de agosto, la hostia se había transformado en una sustancia sanguinolenta.\n\nEl entonces Arzobispo Jorge Mario Bergoglio (actual Papa Francisco) ordenó análisis científicos. En 1999, el Dr. Frederick Zugibe, célebre cardiólogo forense de Nueva York, determinó —sin conocer el origen de la muestra— que era tejido muscular del ventrículo izquierdo del corazón humano, con glóbulos blancos intactos indicando que el corazón estaba vivo.",
+    scientificEvidence: "Dr. Frederick Zugibe (1999): Miocardio del ventrículo izquierdo. Glóbulos blancos intactos (corazón vivo). Signos de estrés severo.",
+    source: "Archidiócesis de Buenos Aires — Investigación ordenada por Card. Bergoglio",
+    tags: ["análisis forense", "Papa Francisco", "ventrículo izquierdo"],
+    likes: 983,
+    comments: [
+      { id: 3, user: "Juan Pablo Rivas", avatar: "JR", text: "¡Increíble que el Papa Francisco fue quien ordenó la investigación!", date: "2024-01-10", likes: 28 }
+    ]
+  },
+  {
+    id: 3, name: "Milagro de Orvieto-Bolsena", year: 1263, century: "XIII",
+    location: "Bolsena / Orvieto", country: "Italia", countryFlag: "🇮🇹",
+    lat: 42.6441, lng: 11.9859,
+    image: "img/miracle-bolsena.jpg",
+    gradient: "linear-gradient(135deg, #1a0f0a 0%, #4a2612 50%, #7a3d1a 100%)",
+    icon: "fa-landmark",
+    videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Bolsena+Orvieto",
+    shortDesc: "La hostia sangró sobre el corporal durante la Misa. Este milagro originó la fiesta del Corpus Christi en toda la Iglesia.",
+    fullDesc: "En 1263, un sacerdote bohemio llamado Pedro de Praga, que dudaba de la transustanciación, celebraba Misa en Bolsena. Durante la consagración, la hostia comenzó a sangrar sobre el corporal.\n\nEl Papa Urbano IV instituyó la Solemnidad del Corpus Christi para toda la Iglesia y encargó a Santo Tomás de Aquino la composición del oficio litúrgico. La Catedral de Orvieto fue construida específicamente para albergar el corporal ensangrentado.",
+    scientificEvidence: "El corporal original con manchas de sangre se conserva en la Catedral de Orvieto, construida entre 1290 y 1607 para custodiar esta reliquia.",
+    source: "Bula 'Transiturus de hoc mundo' del Papa Urbano IV (1264)",
+    tags: ["Corpus Christi", "corporal ensangrentado", "Santo Tomás de Aquino"],
+    likes: 876,
+    comments: [
+      { id: 4, user: "Ana Sofía Torres", avatar: "AT", text: "La Catedral de Orvieto es espectacular. No sabía que fue construida por este milagro.", date: "2024-04-18", likes: 19 }
+    ]
+  },
+  {
+    id: 4, name: "Milagro de Santarém", year: 1247, century: "XIII",
+    location: "Santarém", country: "Portugal", countryFlag: "🇵🇹",
+    lat: 39.2369, lng: -8.6868,
+    image: "img/miracle-santarem.jpg",
+    gradient: "linear-gradient(135deg, #0a1a0f 0%, #1a3a2a 50%, #2a5a3a 100%)",
+    icon: "fa-cross",
+    videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Santarem+Portugal",
+    shortDesc: "Una hostia robada comenzó a sangrar profusamente. La sangre se conserva líquida hasta hoy en la Iglesia del Milagro.",
+    fullDesc: "En 1247, en Santarém, una mujer robó una hostia consagrada para entregarla a una hechicera. Mientras caminaba, la hostia comenzó a sangrar profusamente. Asustada, la guardó en un arcón de su dormitorio.\n\nDurante la noche, una luz brillante emanó del arcón. La sangre fue recogida en una ampolla de cera de abeja, donde se conserva líquida hasta el día de hoy, después de más de 7 siglos.",
+    scientificEvidence: "La sangre se conserva líquida dentro de la ampolla desde 1247. Múltiples exámenes han verificado la autenticidad.",
+    source: "Archivos de la Iglesia del Santo Milagro, Santarém",
+    tags: ["sangre líquida", "peregrinación", "siglo XIII"],
+    likes: 654,
+    comments: []
+  },
+  {
+    id: 5, name: "Milagro de Sokółka", year: 2008, century: "XXI",
+    location: "Sokółka", country: "Polonia", countryFlag: "🇵🇱",
+    lat: 53.4050, lng: 23.4989,
+    image: "img/miracle-sokolka.jpg",
+    gradient: "linear-gradient(135deg, #0f0a1e 0%, #2a1a4a 50%, #3d2a6a 100%)",
+    icon: "fa-microscope",
+    videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Sokolka+Polonia",
+    shortDesc: "Una hostia colocada en agua se transformó en tejido del miocardio humano, confirmado por dos patólogos independientes y publicado en revistas peer-reviewed.",
+    fullDesc: "El 12 de octubre de 2008, en Sokółka (Polonia), una hostia que cayó al suelo fue colocada en agua. Una mancha roja apareció en la hostia, firmemente unida al pan.\n\nDos histopatólogas independientes de la Universidad de Białystok concluyeron que la muestra contenía fragmentos de miocardio entrelazados de manera inseparable con la estructura del pan, algo que ninguna mano humana podría fabricar. Los resultados fueron publicados en revistas científicas peer-reviewed.",
+    scientificEvidence: "Prof. Sobaniec-Łotowska y Prof. Sulkowski (2009): Miocardio humano entrelazado con fibras de pan ázimo. Publicado en revista peer-reviewed. Imposible de fabricar artificialmente.",
+    source: "Archidiócesis de Białystok — Curia Metropolitana",
+    tags: ["peer-reviewed", "miocardio", "siglo XXI"],
+    likes: 1102,
+    comments: [
+      { id: 5, user: "Piotr Kowalski", avatar: "PK", text: "Soy de Polonia y este milagro fue un evento enorme aquí.", date: "2024-02-28", likes: 37 },
+      { id: 6, user: "Dr. Elena Ruiz", avatar: "ER", text: "Como médica, lo que más me impacta es que el tejido cardíaco está entrelazado con las fibras del pan.", date: "2024-06-01", likes: 56 }
+    ]
+  },
+  {
+    id: 6, name: "Milagro de Tixtla", year: 2006, century: "XXI",
+    location: "Tixtla de Guerrero", country: "México", countryFlag: "🇲🇽",
+    lat: 17.5667, lng: -99.3936,
+    image: "img/miracle-tixtla.jpg",
+    gradient: "linear-gradient(135deg, #1a0a0a 0%, #3a1a1a 50%, #5a2a2a 100%)",
+    icon: "fa-vial",
+    videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Tixtla+Guerrero",
+    shortDesc: "Una hostia emanó una sustancia rojiza. Los análisis revelaron sangre humana tipo AB con hemoglobina y glóbulos blancos vivos.",
+    fullDesc: "El 21 de octubre de 2006, durante la Misa en Tixtla de Guerrero, una hostia comenzó a emanar una sustancia rojiza. Los análisis del Dr. Ricardo Castañón Gómez revelaron: sangre tipo AB (mismo grupo que Lanciano, Buenos Aires y la Sábana Santa), hemoglobina presente, glóbulos blancos vivos al momento del análisis, y ADN humano masculino.\n\nEl milagro fue reconocido oficialmente por la Diócesis de Chilpancingo-Chilapa.",
+    scientificEvidence: "Dr. Ricardo Castañón: Sangre tipo AB. Glóbulos blancos vivos. ADN humano masculino. Mismo grupo sanguíneo que Lanciano y la Sábana Santa.",
+    source: "Diócesis de Chilpancingo-Chilapa, México",
+    tags: ["sangre tipo AB", "glóbulos vivos", "ADN humano"],
+    likes: 789,
+    comments: [
+      { id: 7, user: "Padre Miguel Ángel", avatar: "PM", text: "Todos los milagros eucarísticos muestran sangre tipo AB, el mismo de la Sábana Santa. ¿Coincidencia?", date: "2024-07-12", likes: 42 }
+    ]
+  },
+  {
+    id: 7, name: "Milagro de Ámsterdam", year: 1345, century: "XIV",
+    location: "Ámsterdam", country: "Países Bajos", countryFlag: "🇳🇱",
+    lat: 52.3676, lng: 4.9041,
+    image: "img/miracle-amsterdam.jpg",
+    gradient: "linear-gradient(135deg, #0a1520 0%, #1a3040 50%, #2a4a60 100%)",
+    icon: "fa-fire",
+    videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Amsterdam",
+    shortDesc: "Una hostia sobrevivió intacta a un incendio. Originó la procesión silenciosa más antigua de Europa y la corona del escudo de Ámsterdam.",
+    fullDesc: "En 1345, en Ámsterdam, una hostia fue encontrada intacta entre las cenizas de un fuego. La hostia regresó misteriosamente dos veces a la casa del enfermo.\n\nEste milagro convirtió a Ámsterdam en lugar de peregrinación. La procesión silenciosa ('Stille Omgang') se celebra desde 1881. La corona imperial del escudo de armas fue concedida por el emperador Maximiliano I en 1489.",
+    scientificEvidence: "Documentación histórica extensiva. La Stille Omgang se celebra anualmente desde 1881. Corona imperial en el escudo de Ámsterdam otorgada en relación al milagro.",
+    source: "Archivos históricos de la ciudad de Ámsterdam",
+    tags: ["fuego", "procesión", "escudo de Ámsterdam"],
+    likes: 543,
+    comments: []
+  },
+  {
+    id: 8, name: "Milagro de Legnica", year: 2013, century: "XXI",
+    location: "Legnica", country: "Polonia", countryFlag: "🇵🇱",
+    lat: 51.2070, lng: 16.1619,
+    image: "img/miracle-legnica.jpg",
+    gradient: "linear-gradient(135deg, #0f1a0a 0%, #1a3a1a 50%, #2a5a2a 100%)",
+    icon: "fa-dna",
+    videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Legnica+Polonia",
+    shortDesc: "Una hostia en agua desarrolló una mancha roja identificada como tejido del músculo cardíaco humano con signos de agonía.",
+    fullDesc: "El 25 de diciembre de 2013, en Legnica (Polonia), una hostia colocada en agua desarrolló una mancha roja. El Departamento de Medicina Forense de Wrocław confirmó que contenía fragmentos de miocardio con alteraciones compatibles con agonía.\n\nEn 2016, el obispo Kiernikowski reconoció oficialmente el carácter sobrenatural del evento y ordenó la exposición de la reliquia para veneración.",
+    scientificEvidence: "Medicina Forense de Wrocław (2014): Músculo estriado similar al miocardio. Alteraciones de agonía. Reconocido oficialmente en 2016.",
+    source: "Diócesis de Legnica — Comunicado del Obispo Kiernikowski (2016)",
+    tags: ["medicina forense", "músculo cardíaco", "reconocido oficialmente"],
+    likes: 621,
+    comments: [
+      { id: 8, user: "Tomasz Nowak", avatar: "TN", text: "Es impactante que estos milagros sigan ocurriendo en el siglo XXI.", date: "2024-08-05", likes: 24 }
+    ]
+  }
+];
+
+// Eventos del Vaticano & Jubileo
+const VATICAN_EVENTS_DATA = [
+  {
+    id: 1,
+    badge: "HISTÓRICO",
+    title: "Canonización de San Carlo Acutis y Pier Giorgio Frassati",
+    date: "7 de Septiembre",
+    location: "Plaza de San Pedro, Ciudad del Vaticano",
+    desc: "El primer santo millennial gamer y programador es elevado a los altares junto a Pier Giorgio Frassati ante cientos de miles de jóvenes peregrinos.",
+    icon: "fa-crown",
+    linkText: "Ver cobertura Vaticano",
+    linkUrl: "https://www.vaticannews.va/es.html"
+  },
+  {
+    id: 2,
+    badge: "MUNDIAL",
+    title: "Jubileo de los Jóvenes (Encuentro Global)",
+    date: "28 Julio – 3 Agosto",
+    location: "Roma & Tor Vergata, Italia",
+    desc: "El mega festival de juventud más grande del Año Santo: peregrinación de Puertas Santas, conciertos, vigilia y misa multitudinaria con más de 1 millón de jóvenes.",
+    icon: "fa-users-rays",
+    linkText: "Info e inscripciones",
+    linkUrl: "https://www.iubilaeum2025.va/es.html"
+  },
+  {
+    id: 3,
+    badge: "DIGITAL",
+    title: "Festival de Creadores Digitales e Influencers Católicos",
+    date: "28 – 29 de Julio",
+    location: "Roma, Italia",
+    desc: "Encuentro internacional de creadores de contenido, streamers, podcasters y evangelizadores en TikTok e Instagram para conectar con la juventud de hoy.",
+    icon: "fa-hashtag",
+    linkText: "Detalles del Festival",
+    linkUrl: "https://www.iubilaeum2025.va/es.html"
+  },
+  {
+    id: 4,
+    badge: "ADOLESCENTES",
+    title: "Jubileo de los Adolescentes & Fiesta de la Esperanza",
+    date: "25 – 27 de Abril",
+    location: "Basílica de San Pedro, Roma",
+    desc: "Música, testimonios juveniles y celebración del Domingo de la Divina Misericordia en el corazón de la cristiandad.",
+    icon: "fa-fire-flame-curved",
+    linkText: "Ver programa oficial",
+    linkUrl: "https://www.iubilaeum2025.va/es.html"
+  }
+];
+
+// Retos interactivos para jóvenes
+const CHALLENGES_DATA = [
+  {
+    id: "quiz",
+    title: "Quiz: ¿Cuánto sabes de Milagros?",
+    desc: "¿Sabías qué grupo sanguíneo tienen los milagros de Lanciano y Buenos Aires? ¡Ponte a prueba!",
+    badge: "NIVEL 1",
+    actionText: "Hacer Quiz Rápido",
+    icon: "fa-bolt"
+  },
+  {
+    id: "random",
+    title: "Descubre tu Milagro Aleatorio",
+    desc: "¿Buscando inspiración para hoy? Deja que el algoritmo elija una historia impactante para ti.",
+    badge: "SORPRESA",
+    actionText: "Girar Ruleta Sagrada",
+    icon: "fa-dice"
+  },
+  {
+    id: "tour",
+    title: "Peregrinación 3D en Mapa",
+    desc: "Vuela por los 5 continentes con el piloto automático del mapa interactivo.",
+    badge: "VIRTUAL",
+    actionText: "Iniciar Vuelo",
+    icon: "fa-jet-fighter"
+  }
+];
+
+// Preguntas del Quiz
+const QUIZ_QUESTIONS = [
+  {
+    question: "¿En qué milagro el Dr. Zugibe analizó tejido del corazón sin saber de dónde venía?",
+    options: ["Milagro de Lanciano", "Milagro de Buenos Aires", "Milagro de Ámsterdam", "Milagro de Santarém"],
+    correct: 1,
+    explanation: "¡Correcto! En Buenos Aires (1996), el Papa Francisco (entonces Mons. Bergoglio) mandó a analizar la muestra a ciegas a Nueva York."
+  },
+  {
+    question: "¿Qué tipo de sangre humana se ha identificado idénticamente en Lanciano, Tixtla y la Sábana Santa?",
+    options: ["Tipo O Positivo", "Tipo A Negativo", "Tipo AB", "Tipo B Positivo"],
+    correct: 2,
+    explanation: "¡Exacto! El grupo sanguíneo común registrado científicamente en estos milagros es el tipo AB."
+  },
+  {
+    question: "¿Por qué a San Carlo Acutis se le llama el primer santo millennial?",
+    options: ["Porque nació en 1991, usaba internet y jugaba PlayStation", "Porque fue astronauta", "Porque inventó el primer smartphone", "Porque vivió en el año 1000"],
+    correct: 0,
+    explanation: "¡Así es! Carlo amaba los videojuegos como Pokémon y Halo, aprendió a programar y creó la primera base de datos web de milagros."
+  }
+];
+
+const STATS_DATA = { totalMiracles: 163, countries: 44, centuries: 13, scientificallyVerified: 25 };
+
+const HERO_QUOTES = [
+  { text: "La Eucaristía es mi autopista al Cielo.", author: "San Carlo Acutis" },
+  { text: "Las estrellas también lloran, pero nunca pierden su luz.", author: "Mensaje de Esperanza" },
+  { text: "Todos nacen como originales, pero muchos mueren como fotocopias.", author: "San Carlo Acutis" },
+  { text: "No yo, sino Dios.", author: "San Carlo Acutis" },
+  { text: "La Eucaristía es el corazón del mundo.", author: "San Juan Pablo II" },
+  { text: "Estar siempre cerca de Jesús, ese es mi plan de vida.", author: "San Carlo Acutis" }
+];
+
+
+// Santos Canonizados y en Proceso de Canonización
+const SAINTS_DATA = [
+  // ---- CANONIZADOS (SANTOS) ----
+  {
+    name: "San Carlo Acutis",
+    dates: "1991 – 2006 · Italia",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: true,
+    image: "img/carlo-acutis.jpg",
+    icon: "fa-laptop-code",
+    desc: "Programador, gamer y primer santo millennial. Catalogó los milagros eucarísticos del mundo.",
+    tag: "Patrón de Internet"
+  },
+  {
+    name: "San Pier Giorgio Frassati",
+    dates: "1901 – 1925 · Italia",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: true,
+    image: "img/pier-giorgio.jpg",
+    icon: "fa-mountain",
+    desc: "Deportista, alpinista y defensor de los pobres. Su lema: «Verso l'alto» — ¡Hacia lo alto!",
+    tag: "Hombre de las Bienaventuranzas"
+  },
+  {
+    name: "Santa Teresita del Niño Jesús",
+    dates: "1873 – 1897 · Francia",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: true,
+    image: "img/teresita.jpg",
+    icon: "fa-heart",
+    desc: "Doctora de la Iglesia a los 24 años. Enseñó el «caminito» de amor y confianza en Dios.",
+    tag: "Doctora de la Iglesia"
+  },
+  {
+    name: "San Domingo Savio",
+    dates: "1842 – 1857 · Italia",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: true,
+    image: "img/domingo-savio.jpg",
+    icon: "fa-star",
+    desc: "Alumno de San Juan Bosco. A los 15 años dijo: «Antes morir que pecar».",
+    tag: "Santo Adolescente"
+  },
+  {
+    name: "Santa Bernadette Soubirous",
+    dates: "1844 – 1879 · Francia",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: true,
+    image: "img/bernadette.jpg",
+    icon: "fa-pray",
+    desc: "La Virgen María se le apareció 18 veces en Lourdes. Su cuerpo permanece incorrupto.",
+    tag: "Visionaria de Lourdes"
+  },
+  {
+    name: "San Juan Diego",
+    dates: "1474 – 1548 · México",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: false,
+    image: "img/juan-diego.jpg",
+    icon: "fa-image",
+    desc: "La Virgen de Guadalupe se le apareció y dejó su imagen milagrosamente impresa en su tilma.",
+    tag: "La Tilma Milagrosa"
+  },
+  {
+    name: "San José Sánchez del Río",
+    dates: "1913 – 1928 · México",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: true,
+    image: "img/jose-sanchez.jpg",
+    icon: "fa-cross",
+    desc: "Mártir cristero a los 14 años. Murió gritando «¡Viva Cristo Rey!» antes de renunciar a su fe.",
+    tag: "Mártir de 14 años"
+  },
+  {
+    name: "Santa María Goretti",
+    dates: "1890 – 1902 · Italia",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: true,
+    image: "img/maria-goretti.jpg",
+    icon: "fa-dove",
+    desc: "Mártir de la pureza a los 11 años. Perdonó a su agresor en su lecho de muerte.",
+    tag: "Mártir de la Pureza"
+  },
+  {
+    name: "San Tarcisio",
+    dates: "Siglo III · Roma",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: true,
+    image: "img/tarcisio.jpg",
+    icon: "fa-bread-slice",
+    desc: "Joven acólito que dio su vida protegiendo la Eucaristía para llevarla a los prisioneros.",
+    tag: "Mártir de la Eucaristía"
+  },
+  {
+    name: "San Juan Pablo II",
+    dates: "1920 – 2005 · Polonia",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: false,
+    image: "img/juan-pablo-ii.jpg",
+    icon: "fa-globe",
+    desc: "Fundador de las Jornadas Mundiales de la Juventud. «¡No tengan miedo de abrir las puertas a Cristo!»",
+    tag: "El Papa de los Jóvenes"
+  },
+  {
+    name: "Santa Teresa de Calcuta",
+    dates: "1910 – 1997 · India",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: false,
+    image: "img/teresa-calcuta.jpg",
+    icon: "fa-hands-helping",
+    desc: "Dedicó su vida a los más pobres entre los pobres y fundó las Misioneras de la Caridad.",
+    tag: "Madre de los Pobres"
+  },
+  {
+    name: "San Padre Pío de Pietrelcina",
+    dates: "1887 – 1968 · Italia",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: false,
+    image: "img/padre-pio.jpg",
+    icon: "fa-church",
+    desc: "Llevó los estigmas de Cristo durante 50 años. Pasaba hasta 16 horas diarias confesando.",
+    tag: "Apóstol del Confesionario"
+  },
+  {
+    name: "San Francisco de Asís",
+    dates: "1182 – 1226 · Italia",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: true,
+    image: "img/francisco-asis.jpg",
+    icon: "fa-leaf",
+    desc: "Dejó las riquezas en su juventud para seguir el Evangelio con alegría y humildad.",
+    tag: "El Poverello de Asís"
+  },
+  {
+    name: "San Juan Bosco",
+    dates: "1815 – 1888 · Italia",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: false,
+    image: "img/juan-bosco.jpg",
+    icon: "fa-users",
+    desc: "Fundador de los Salesianos. Dedicó toda su vida a rescatar y educar a jóvenes vulnerables.",
+    tag: "Padre de la Juventud"
+  },
+  {
+    name: "Santa Faustina Kowalska",
+    dates: "1905 – 1938 · Polonia",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: true,
+    image: "img/faustina.jpg",
+    icon: "fa-sun",
+    desc: "Recibió las revelaciones de la Divina Misericordia: «Jesús, en Ti confío».",
+    tag: "Divina Misericordia"
+  },
+  {
+    name: "San Maximiliano Kolbe",
+    dates: "1894 – 1941 · Polonia",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: false,
+    image: "img/kolbe.jpg",
+    icon: "fa-shield-heart",
+    desc: "Entregó voluntariamente su vida en Auschwitz para salvar a un padre de familia.",
+    tag: "Mártir de la Caridad"
+  },
+  {
+    name: "Santa Kateri Tekakwitha",
+    dates: "1656 – 1680 · EE.UU./Canadá",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: true,
+    image: "img/kateri.jpg",
+    icon: "fa-feather",
+    desc: "Primera santa indígena de América del Norte. Murió a los 24 años tras una vida de profunda oración.",
+    tag: "Lirio de los Mohawks"
+  },
+  {
+    name: "San Óscar Romero",
+    dates: "1917 – 1980 · El Salvador",
+    status: "canonized",
+    statusLabel: "✨ Canonizado",
+    youth: false,
+    image: "img/oscar-romero.jpg",
+    icon: "fa-bullhorn",
+    desc: "Arzobispo mártir asesinado mientras celebraba la Eucaristía por defender a los humildes.",
+    tag: "Voz de los Sin Voz"
+  },
+
+  // ---- EN PROCESO / ESPERAN CANONIZACIÓN (BEATOS, VENERABLES, SIERVOS DE DIOS) ----
+  {
+    name: "Beato José Gregorio Hernández",
+    dates: "1864 – 1919 · Venezuela",
+    status: "pending",
+    statusLabel: "🕊️ Beato · En Proceso",
+    youth: false,
+    image: "img/jose-gregorio.jpg",
+    icon: "fa-stethoscope",
+    desc: "El «Médico de los Pobres». Atendía gratis a los enfermos humildes y unía la ciencia con la fe.",
+    tag: "Médico de los Pobres"
+  },
+  {
+    name: "Beata Chiara Luce Badano",
+    dates: "1971 – 1990 · Italia",
+    status: "pending",
+    statusLabel: "🕊️ Beata · En Proceso",
+    youth: true,
+    image: "img/chiara-badano.jpg",
+    icon: "fa-sun",
+    desc: "Joven deportista que ofreció su enfermedad con una sonrisa hasta los 19 años: «Si Tú lo quieres, Jesús, yo también».",
+    tag: "Luz para los Jóvenes"
+  },
+  {
+    name: "Beata Sandra Sabattini",
+    dates: "1961 – 1984 · Italia",
+    status: "pending",
+    statusLabel: "🕊️ Beata · En Proceso",
+    youth: true,
+    image: "img/sandra-sabattini.jpg",
+    icon: "fa-ring",
+    desc: "Estudiante de medicina y primera novia beatificada. Ayudaba a jóvenes con adicciones.",
+    tag: "Joven Universitaria"
+  },
+  {
+    name: "Beata Laura Vicuña",
+    dates: "1891 – 1904 · Chile / Argentina",
+    status: "pending",
+    statusLabel: "🕊️ Beata · En Proceso",
+    youth: true,
+    image: "img/laura-vicuna.jpg",
+    icon: "fa-seedling",
+    desc: "Ofreció su joven vida a los 12 años por la conversión de su madre.",
+    tag: "Beata Adolescente"
+  },
+  {
+    name: "Beata Imelda Lambertini",
+    dates: "1322 – 1333 · Italia",
+    status: "pending",
+    statusLabel: "🕊️ Beata · En Proceso",
+    youth: true,
+    image: "img/imelda.jpg",
+    icon: "fa-bread-slice",
+    desc: "A los 11 años la Hostia consagrada descendió milagrosamente hasta ella. Patrona de la Primera Comunión.",
+    tag: "Milagro de Comunión"
+  },
+  {
+    name: "Beata Pauline Jaricot",
+    dates: "1799 – 1862 · Francia",
+    status: "pending",
+    statusLabel: "🕊️ Beata · En Proceso",
+    youth: true,
+    image: "img/pauline-jaricot.jpg",
+    icon: "fa-globe-americas",
+    desc: "A los 19 años fundó las Obras Misionales Pontificias y el Rosario Viviente.",
+    tag: "Fundadora Misionera"
+  },
+  {
+    name: "Sierva de Dios Chiara Corbella",
+    dates: "1984 – 2012 · Italia",
+    status: "pending",
+    statusLabel: "🕊️ Sierva de Dios · En Proceso",
+    youth: true,
+    image: "img/chiara-corbella.jpg",
+    icon: "fa-baby",
+    desc: "Joven madre de 28 años que pospuso su tratamiento contra el cáncer para salvar la vida de su hijo.",
+    tag: "Testimonio de Amor"
+  },
+  {
+    name: "Venerable Matteo Farina",
+    dates: "1990 – 2009 · Italia",
+    status: "pending",
+    statusLabel: "🕊️ Venerable · En Proceso",
+    youth: true,
+    image: "img/matteo-farina.jpg",
+    icon: "fa-guitar",
+    desc: "Joven músico de rock y estudiante que vivió su fe con alegría hasta los 18 años.",
+    tag: "Músico y Joven"
+  },
+  {
+    name: "Siervo de Dios Guido Schäffer",
+    dates: "1974 – 2009 · Brasil",
+    status: "pending",
+    statusLabel: "🕊️ Siervo de Dios · En Proceso",
+    youth: true,
+    image: "img/guido-schaffer.jpg",
+    icon: "fa-water",
+    desc: "Médico, surfista y seminarista que atendía gratis a personas en situación de calle en Río.",
+    tag: "El Ángel Surfista"
+  },
+  {
+    name: "Siervo de Dios Nicolás Black Elk",
+    dates: "1863 – 1950 · EE.UU.",
+    status: "pending",
+    statusLabel: "🕊️ Siervo de Dios · En Proceso",
+    youth: false,
+    image: "img/black-elk.jpg",
+    icon: "fa-feather-alt",
+    desc: "Líder espiritual lakota que se convirtió en catequista y evangelizó a cientos de personas.",
+    tag: "Catequista Lakota"
+  }
+];
+
+// Velas Virtuales Iniciales para el Altar de Oración
+const INITIAL_CANDLES = [
+  { id: 1, author: "Camila M.", prayer: "Por mi salud mental y para superar los ataques de ansiedad en la universidad.", date: "Hoy", prayers: 42 },
+  { id: 2, author: "Mateo R.", prayer: "Por la recuperación de mi mamá y para que nuestra familia no pierda la esperanza.", date: "Hoy", prayers: 89 },
+  { id: 3, author: "Anónimo", prayer: "«Las estrellas también lloran, pero nunca pierden su luz». Por todos los jóvenes con depresión.", date: "Ayer", prayers: 156 },
+  { id: 4, author: "Sofía G.", prayer: "Para que Dios ilumine mi vocación y encuentre mi verdadero camino.", date: "Ayer", prayers: 34 },
+  { id: 5, author: "Lucas B.", prayer: "Agradeciendo a Dios por darme fuerzas para superar una adicción.", date: "Hace 2 días", prayers: 112 },
+  { id: 6, author: "Valentina P.", prayer: "Por la paz en mi hogar y por mis hermanos que están lejos de Dios.", date: "Hace 3 días", prayers: 67 }
+];
+
+// Datos del Test Interactivo: "¿Qué Santo se Parece a Ti?"
+const SAINT_QUIZ_DATA = [
+  {
+    question: "¿Qué actividad te apasiona más en tu tiempo libre?",
+    options: [
+      { text: "Videojuegos, programar, redes sociales o crear contenido digital", saint: "San Carlo Acutis" },
+      { text: "Hacer deporte, ir al gimnasio, montañismo o naturaleza", saint: "San Pier Giorgio Frassati" },
+      { text: "Escuchar o tocar música, tocar guitarra o artes creativas", saint: "Venerable Matteo Farina" },
+      { text: "Playa, surfear o actividades de servicio a los demás", saint: "Siervo de Dios Guido Schäffer" }
+    ]
+  },
+  {
+    question: "¿Cómo reaccionas cuando pasas por un momento difícil o doloroso?",
+    options: [
+      { text: "Sonrío a pesar de todo y ofrezco mi dolor por una causa noble", saint: "Beata Chiara Luce Badano" },
+      { text: "Me mantengo firme, no me rindo y defiendo mis valores con valentía", saint: "San José Sánchez del Río" },
+      { text: "Busco la belleza y la paz en los pequeños detalles cotidianos", saint: "Santa Teresita del Niño Jesús" },
+      { text: "Uso mi creatividad e ingenio para buscar una solución", saint: "San Carlo Acutis" }
+    ]
+  },
+  {
+    question: "¿Cuál es tu mayor anhelo o sueño en la vida?",
+    options: [
+      { text: "Ayudar a que muchas personas encuentren el sentido de su vida y a Dios", saint: "San Carlo Acutis" },
+      { text: "Transformar la sociedad y ser una voz de justicia para los necesitados", saint: "San Pier Giorgio Frassati" },
+      { text: "Cuidar a los enfermos, salvar vidas y vivir con alegría auténtica", saint: "Siervo de Dios Guido Schäffer" },
+      { text: "Demostrar que la fe es compatible con ser joven, disfrutar y amar la vida", saint: "Beata Chiara Luce Badano" }
+    ]
+  }
+];
+
+// ============================================================
+// EL CAMINO DE JESUCRISTO: VIDA, CRUCIFIXIÓN Y LEGADO
+// ============================================================
+const JESUS_JOURNEY_DATA = [
+  {
+    id: "miracles",
+    step: "1. Obras y Milagros",
+    tabLabel: "Milagros de Amor",
+    icon: "fa-hands-holding-heart",
+    title: "Sanando el Dolor Humano",
+    subtitle: "Durante 3 años caminó entre los marginados secando lágrimas y devolviendo la vida",
+    image: "img/jesus-miracles.jpg",
+    verse: "«Los ciegos ven, los cojos andan, los leprosos son limpiados, los sordos oyen, los muertos son resucitados y a los pobres se les anuncia el Evangelio.» — Lucas 7:22",
+    description: "Jesús no vino a juzgar al mundo, sino a rescatarlo. Tocó a los leprosos que nadie quería tocar, devolvió la vista a quienes vivían en tinieblas, multiplicó los panes para quienes tenían hambre y calmó tempestades violentas con solo su palabra. Cada milagro fue una caricia de Dios para recordarnos que nadie en este mundo está solo ni olvidado.",
+    legacy: "🕊️ Lo que nos dejó: La certeza de que tu dolor no es indiferente a Dios. Cuando sufres, lloras o estás enfermo, Él está más cerca que nunca para sostenerte."
+  },
+  {
+    id: "sermon",
+    step: "2. Su Enseñanza",
+    tabLabel: "El Sermón de la Montaña",
+    icon: "fa-mountain-sun",
+    title: "Las Bienaventuranzas del Reino",
+    subtitle: "La revolución de amor más profunda de la historia humana",
+    image: "img/jesus-sermon.jpg",
+    verse: "«Bienaventurados los que lloran, porque ellos recibirán consolación... Bienaventurados los de limpio corazón, porque ellos verán a Dios.» — Mateo 5",
+    description: "Jesús transformó para siempre la lógica humana. Mientras el mundo premiaba el dinero, la fuerza y la apariencia, Jesús declaró dichosos a los humildes, a los compasivos, a los perseguidos por la justicia y a quienes buscan la paz. Nos enseñó el perdón incondicional (perdonar 70 veces 7) y nos regaló la oración del Padre Nuestro.",
+    legacy: "✨ Lo que nos dejó: Una brújula eterna: amar sin condiciones, no guardar rencor, perdonar de corazón y vivir con un alma libre de odio y amargura."
+  },
+  {
+    id: "supper",
+    step: "3. El Mayor Regalo",
+    tabLabel: "La Última Cena",
+    icon: "fa-bread-slice",
+    title: "La Institución de la Eucaristía",
+    subtitle: "Dios decide quedarse para siempre en un pedazo de pan consagrado",
+    image: "img/jesus-last-supper.jpg",
+    verse: "«Tomad, comed; esto es mi cuerpo... Esta es mi sangre del nuevo pacto... Haced esto en memoria mía.» — Mateo 26:26 / Lucas 22:19",
+    description: "Sabiendo que su hora se acercaba y que sería entregado, Jesús no huyó: lavó los pies de sus apóstoles como un servidor y nos dejó el don más sublime del universo: su Presencia Real en la Eucaristía. Cada milagro eucarístico catalogado por San Carlo Acutis (como Lanciano y Buenos Aires) es la prueba científica viva de esta noche santa.",
+    legacy: "🥖 Lo que nos dejó: El alimento que da vida eterna. No estamos huérfanos: Jesús está verdaderamente vivo esperándote en cada Sagrario del mundo."
+  },
+  {
+    id: "cross",
+    step: "4. La Entrega Total",
+    tabLabel: "La Cruz y el Perdón",
+    icon: "fa-cross",
+    title: "Getsemaní y la Crucifixión",
+    subtitle: "«Nadie tiene mayor amor que este: que uno ponga la vida por sus amigos»",
+    image: "img/jesus-cross.jpg",
+    verse: "«Padre, perdónalos, porque no saben lo que hacen.» — Lucas 23:34",
+    description: "En Getsemaní sudó sangre cargando con el peso del pecado y la soledad del hombre. Soportó azotes, burlas y la corona de espinas. Clavado en la cruz en el Calvario, hasta su último suspiro fue para perdonar: perdonó al ladrón arrepentido, perdonó a sus verdugos y nos entregó a la Virgen María como Madre nuestra. Murió por ti, para que tengas vida eterna.",
+    legacy: "✝️ Lo que nos dejó: El perdón total de todos tus errores. No hay pasado, culpa ni herida que el sacrificio de Jesús en la Cruz no pueda redimir y sanar."
+  },
+  {
+    id: "resurrection",
+    step: "5. La Victoria",
+    tabLabel: "La Resurrección",
+    icon: "fa-sun",
+    title: "La Victoria sobre la Muerte",
+    subtitle: "La pesada piedra rodó. La tumba está vacía",
+    image: "img/jesus-resurrection.jpg",
+    verse: "«¿Por qué buscáis entre los muertos al que vive? No está aquí, ¡ha resucitado!» — Lucas 24:5-6",
+    description: "Al tercer día la muerte fue derrotada para siempre. Jesús resucitó victorioso con su cuerpo glorioso, se apareció a María Magdalena y a los discípulos en Emaús. Su Resurrección confirma que Él es el Hijo de Dios y que el sufrimiento humano terrenal no es un túnel sin salida, sino el preludio a la gloria eterna.",
+    legacy: "🌅 Lo que nos dejó: La esperanza invencible. El dolor, la depresión y la muerte no tienen la última palabra. Quien confía en Cristo resucitará a la vida eterna."
+  },
+  {
+    id: "legacy",
+    step: "6. Su Legado Eterno",
+    tabLabel: "El Buen Pastor",
+    icon: "fa-heart",
+    title: "El Amor que Nunca Termina",
+    subtitle: "«Yo estoy con vosotros todos los días hasta el fin del mundo»",
+    image: "img/jesus-good-shepherd.jpg",
+    verse: "«La paz os dejo, mi paz os doy; yo no os la doy como el mundo la da. No se turbe vuestro corazón, ni tenga miedo.» — Juan 14:27",
+    description: "Jesús nos dejó la Iglesia, los sacramentos, al Espíritu Santo Consolador y una promesa sellada con su propia sangre: que jamás nos abandonará. Si hoy te sientes como una oveja descarriada, herida o perdida en el laberinto del mundo moderno, el Buen Pastor deja todo para buscarte, levantarte y llevarte en sus hombros con infinita ternura.",
+    legacy: "❤️ Lo que nos dejó: Su Paz que calma toda ansiedad, la certeza de que tu vida tiene un valor infinito y la promesa del Cielo que te espera."
+  }
+];
+
+// ============================================================
+// TESTIMONIOS REALES DE PERSONAS BENEFICIADAS CON MILAGROS
+// ============================================================
+const TESTIMONIALS_DATA = [
+  {
+    id: "matheus-brazil",
+    image: "img/witness-matheus.jpg",
+    person: "Matheus Vianna",
+    age: "4 años (al momento del milagro)",
+    country: "Brasil",
+    flag: "🇧🇷",
+    saint: "Milagro de Canonización de San Carlo Acutis",
+    category: "Sanación Médica Inexplicable",
+    title: "Sanación instantánea de malformación de páncreas incurable",
+    date: "12 de Octubre de 2013 · Campo Grande, Brasil",
+    summary: "Nació con un páncreas anular severo que le provocaba vómitos constantes e incapacidad de alimentarse con sólidos. Su vida corría grave peligro y la cirugía era de altísimo riesgo. Al tocar una reliquia bendecida de Carlo Acutis y orar con su madre, dijo con alegría: 'Mamá, ya no vomito más, quiero comer'. Las tomografías posteriores en el hospital mostraron que su páncreas se había reconstruido de manera anatómica perfecta.",
+    quote: "«El consejo médico del Vaticano constató la curación completa, inmediata y sin explicación científica posible de una anomalía congénita irreversible.»",
+    doctorValidation: "Ratificado por unanimidad por la Junta Médica del Dicasterio para las Causas de los Santos (Vaticano).",
+    badge: "Milagro Oficial de Canonización"
+  },
+  {
+    id: "valeria-costarica",
+    image: "img/witness-valeria.jpg",
+    person: "Valeria Valverde",
+    age: "21 años (Estudiante)",
+    country: "Costa Rica / Italia",
+    flag: "🇨🇷",
+    saint: "Segundo Milagro de San Carlo Acutis",
+    category: "Trauma Cerebral Severo",
+    title: "Despertar de coma crítico y hemorragia cerebral sin secuelas",
+    date: "Julio de 2022 · Florencia y Asís, Italia",
+    summary: "Sufrió una caída catastrófica en bicicleta que le provocó traumatismo craneoencefálico extremo con hemorragia masiva. Los neurocirujanos de Florencia le daban casi nulas probabilidades de supervivencia. Su madre, Liliana, viajó en peregrinación a Asís y dejó una carta de súplica en la tumba de Carlo Acutis. Ese mismo día Valeria comenzó a respirar espontáneamente; a las pocas semanas fue dada de alta caminando y sin ninguna secuela neurológica.",
+    quote: "«Entró prácticamente desahuciada y hoy estudia, ríe y vive con plenitud. La ciencia médica no tiene respuesta para una recuperación de tal magnitud.»",
+    doctorValidation: "Aprobado por el Papa Francisco y peritos médicos de la Santa Sede en mayo de 2024.",
+    badge: "Milagro Ratificado por el Vaticano"
+  },
+  {
+    id: "dr-zugibe-buenosaires",
+    image: "img/witness-zugibe.jpg",
+    person: "Dr. Frederick Zugibe",
+    age: "Cardiólogo Forense Jefe de Columbia University",
+    country: "Estados Unidos / Argentina",
+    flag: "🇦🇷",
+    saint: "Milagro Eucarístico de Buenos Aires",
+    category: "Evidencia Científica Forense",
+    title: "«El corazón humano vivo que latía dentro de una hostia»",
+    date: "1999 – 2005 · Buenos Aires y Nueva York",
+    summary: "Sin informarle el origen de la muestra, se le entregó un fragmento de una hostia consagrada que había sangrado en Buenos Aires en 1996. El célebre patólogo forense certificó: 'Esta muestra es tejido del ventrículo izquierdo del corazón humano. Contiene células vivas y glóbulos blancos que estaban infiltrando activamente el tejido. Esto significa que el corazón latía y sufría un trauma inmenso en el momento de la extracción'.",
+    quote: "«¿Cómo puede un pedazo de pan convertirse en tejido cardíaco con glóbulos blancos vivos que solo sobreviven minutos fuera del cuerpo? La ciencia no puede explicar este misterio divino.»",
+    doctorValidation: "Peritaje forense certificado con estudios de ADN humano en Nueva York y San Francisco.",
+    badge: "Estudio Científico Forense"
+  },
+  {
+    id: "chiara-badano-testimonio",
+    image: "img/witness-alessio.jpg",
+    person: "Familia de Alessio",
+    age: "Joven de 18 años",
+    country: "Italia",
+    flag: "🇮🇹",
+    saint: "Intercesión de Beata Chiara Luce Badano",
+    category: "Sanación Inexplicable",
+    title: "Superación milagrosa de shock séptico y meningitis terminal",
+    date: "2019 · Sassello, Italia",
+    summary: "Ingresó en la UCI con fallo multiorgánico debido a una infección fulminante con menos del 5% de probabilidades de salir con vida. Sus compañeros de instituto organizaron una cadena de oración y colocaron una imagen de Chiara Badano con su célebre frase: 'Si tú lo quieres, Jesús, yo también lo quiero'. En menos de 48 horas todos los órganos vitales recuperaron su función plena sin requerir diálisis ni intervención quirúrgica.",
+    quote: "«Fue una resurrección médica ante nuestros propios ojos. Los jóvenes descubrieron la fuerza inquebrantable de la fe compartida.»",
+    doctorValidation: "Informe clínico y alta médica hospitalaria sin lesiones residuales.",
+    badge: "Gracia Extraordinaria Documentada"
+  },
+  {
+    id: "consuelo-padrepio",
+    image: "img/witness-consuelo.jpg",
+    person: "Consuelo Morales",
+    age: "Madre de familia",
+    country: "España",
+    flag: "🇪🇸",
+    saint: "Intercesión de San Pío de Pietrelcina",
+    category: "Remisión Oncológica Completa",
+    title: "Desaparición total de leucemia mieloide agresiva",
+    date: "Octubre de 2020 · Madrid, España",
+    summary: "Tras varias rondas fallidas de quimioterapia intensiva para combatir una leucemia avanzada, los médicos comunicaron a su familia que no existían más alternativas de tratamiento. Acudieron en oración pidiendo la intercesión del Padre Pío y de San Carlo Acutis ante el Sagrario. Dos semanas después, una nueva biopsia de médula ósea reveló cero blastos cancerígenos; la remisión ha sido completa y duradera.",
+    quote: "«Los hematólogos no pudieron dar crédito y repitieron el estudio tres veces: la médula estaba absolutamente sana y regenerada.»",
+    doctorValidation: "Historial oncológico archivado con certificación de remisión total espontánea.",
+    badge: "Sanación Médica Verificada"
+  }
+];

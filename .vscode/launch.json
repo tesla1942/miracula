@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Ejecutar Miracula en Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5500",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Iniciar servidor Miracula (puerto 5500)"
+    },
+    {
+      "name": "Ejecutar Miracula en Edge",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:5500",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Iniciar servidor Miracula (puerto 5500)"
+    }
+  ]
+}

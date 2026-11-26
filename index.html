@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miracula — Atlas Interactivo de Milagros Eucarísticos</title>
+  <meta name="description" content="Explora los milagros eucarísticos del mundo en un atlas interactivo moderno. Inspirado en la obra de San Carlo Acutis.">
+  <meta name="theme-color" content="#07080f">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css?v=14">
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="page-loader__spinner"></div>
+    <div class="page-loader__text">MIRACULA</div>
+  </div>
+
+  <!-- Background Glows -->
+  <div class="bg-glow bg-glow--gold"></div>
+  <div class="bg-glow bg-glow--purple"></div>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#" class="navbar__logo">
+        <div class="navbar__logo-icon"><i class="fas fa-cross"></i></div>
+        Miracula
+      </a>
+
+      <ul class="navbar__links">
+        <li><a href="#hero" class="active">Inicio</a></li>
+        <li><a href="#map-section">Mapa</a></li>
+        <li><a href="#timeline-section">Cronología</a></li>
+        <li><a href="#miracles-section">Milagros</a></li>
+        <li><a href="#jesus-journey">Jesucristo</a></li>
+        <li><a href="#testimonials-section">Testimonios</a></li>
+        <li><a href="#vatican-section">Vaticano</a></li>
+        <li><a href="#youth-section">Zona Joven</a></li>
+        <li><a href="#videos-section">Videos</a></li>
+        <li><a href="#saints-section">Santos</a></li>
+        <li><a href="#candles-section">Velas</a></li>
+        <li><a href="#about">Acerca de</a></li>
+      </ul>
+
+      <div class="navbar__actions">
+        <button class="navbar__search-btn" id="searchBtn" aria-label="Buscar">
+          <i class="fas fa-search"></i>
+        </button>
+        <button class="navbar__menu-btn" id="menuBtn" aria-label="Menú">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu__close" id="mobileMenuClose">
+      <i class="fas fa-times"></i>
+    </button>
+    <a href="#hero" onclick="closeMobileMenu()">Inicio</a>
+    <a href="#map-section" onclick="closeMobileMenu()">Mapa</a>
+    <a href="#timeline-section" onclick="closeMobileMenu()">Cronología</a>
+    <a href="#miracles-section" onclick="closeMobileMenu()">Milagros</a>
+    <a href="#jesus-journey" onclick="closeMobileMenu()">Jesucristo</a>
+    <a href="#testimonials-section" onclick="closeMobileMenu()">Testimonios</a>
+    <a href="#vatican-section" onclick="closeMobileMenu()">Vaticano</a>
+    <a href="#youth-section" onclick="closeMobileMenu()">Zona Joven</a>
+    <a href="#videos-section" onclick="closeMobileMenu()">Videos</a>
+    <a href="#saints-section" onclick="closeMobileMenu()">Santos</a>
+    <a href="#candles-section" onclick="closeMobileMenu()">Velas</a>
+    <a href="#about" onclick="closeMobileMenu()">Acerca de</a>
+  </div>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <div class="search-box__input-wrapper">
+        <i class="fas fa-search search-box__icon"></i>
+        <input type="text" class="search-box__input" id="searchInput" placeholder="Buscar milagros, países, siglos...">
+        <button class="search-box__close" id="searchClose">ESC</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <div class="hero__particles" id="heroParticles"></div>
+    </div>
+
+    <div class="hero__content">
+      <div class="hero__badge" data-aos="fade-down" data-aos-delay="200">
+        <span class="pulse-dot"></span>
+        Inspirado en San Carlo Acutis
+      </div>
+
+      <h1 class="hero__title" data-aos="fade-up" data-aos-delay="400">
+        Atlas Interactivo de<br>
+        <span>Milagros Eucarísticos</span>
+      </h1>
+
+      <p class="hero__description" data-aos="fade-up" data-aos-delay="600">
+        Explora siglos de milagros documentados alrededor del mundo.
+        Un viaje visual por la fe, la historia y la ciencia.
+      </p>
+
+      <div class="hero__quote" id="heroQuote" data-aos="fade-up" data-aos-delay="700">
+        <em>"La Eucaristía es mi autopista al Cielo."</em>
+        <span class="quote-author">— San Carlo Acutis</span>
+      </div>
+
+      <div class="hero__cta" data-aos="fade-up" data-aos-delay="800">
+        <a href="#map-section" class="btn btn--primary">
+          <i class="fas fa-globe-americas"></i>
+          Explorar el Mapa
+        </a>
+        <a href="#miracles-section" class="btn btn--outline">
+          <i class="fas fa-book-open"></i>
+          Ver Milagros
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__scroll">
+      <span>Scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DAILY BIBLE VERSE
+       ============================================================ -->
+  <section class="verse-section" id="verse-section">
+    <div class="container container--narrow" style="text-align:center;">
+      <span class="section-label">
+        <i class="fas fa-circle"></i> Palabra de Dios
+      </span>
+      <h2 class="section-title">Versículo del Día</h2>
+      <div class="verse-card" data-aos="fade-up" data-aos-delay="200">
+        <i class="fas fa-bible verse-card__icon"></i>
+        <blockquote class="verse-card__text" id="dailyVerse">Cargando la Palabra de Dios...</blockquote>
+        <p class="verse-card__ref" id="dailyVerseRef"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STATS SECTION
+       ============================================================ -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <div class="stats__grid">
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="stat-card__icon"><i class="fas fa-star"></i></div>
+          <div class="stat-card__number" data-count="163">0</div>
+          <div class="stat-card__label">Milagros Documentados</div>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="stat-card__icon"><i class="fas fa-earth-americas"></i></div>
+          <div class="stat-card__number" data-count="44">0</div>
+          <div class="stat-card__label">Países</div>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="stat-card__icon"><i class="fas fa-hourglass-half"></i></div>
+          <div class="stat-card__number" data-count="13">0</div>
+          <div class="stat-card__label">Siglos de Historia</div>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="stat-card__icon"><i class="fas fa-microscope"></i></div>
+          <div class="stat-card__number" data-count="25">0</div>
+          <div class="stat-card__label">Verificados Científicamente</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MAP SECTION
+       ============================================================ -->
+  <section class="map-section" id="map-section">
+    <div class="container">
+      <div class="map-section__header" data-aos="fade-up">
+        <div>
+          <span class="section-label">
+            <i class="fas fa-circle"></i> Exploración Global
+          </span>
+          <h2 class="section-title">Mapa de Milagros</h2>
+          <p class="section-subtitle">
+            Cada punto luminoso representa un milagro eucarístico documentado.
+            Haz clic para descubrir su historia o inicia una peregrinación guiada.
+          </p>
+        </div>
+        <button class="btn btn--primary" id="startTourBtn">
+          <i class="fas fa-route"></i>
+          Peregrinación Virtual
+        </button>
+      </div>
+
+      <div class="map-container" data-aos="fade-up" data-aos-delay="200">
+        <div id="map"></div>
+        <!-- Guided Tour HUD -->
+        <div class="tour-hud" id="tourHud">
+          <div class="tour-hud__info">
+            <span class="tour-hud__step" id="tourStep">1 / 8</span>
+            <h4 class="tour-hud__title" id="tourTitle">Milagro de Lanciano</h4>
+            <p class="tour-hud__meta" id="tourMeta">Lanciano, Italia — 750 d.C.</p>
+          </div>
+          <div class="tour-hud__controls">
+            <button class="tour-hud__btn" id="tourPrevBtn" title="Anterior"><i class="fas fa-step-backward"></i></button>
+            <button class="tour-hud__btn tour-hud__btn--play" id="tourPlayBtn" title="Pausar/Reanudar"><i class="fas fa-pause"></i></button>
+            <button class="tour-hud__btn" id="tourNextBtn" title="Siguiente"><i class="fas fa-step-forward"></i></button>
+            <button class="tour-hud__btn tour-hud__btn--detail" id="tourDetailBtn" title="Leer historia"><i class="fas fa-book-open"></i></button>
+            <button class="tour-hud__btn tour-hud__btn--close" id="tourCloseBtn" title="Cerrar recorrido"><i class="fas fa-times"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TIMELINE SECTION
+       ============================================================ -->
+  <section class="timeline-section" id="timeline-section">
+    <div class="container">
+      <div data-aos="fade-up">
+        <span class="section-label">
+          <i class="fas fa-circle"></i> A Través de los Siglos
+        </span>
+        <h2 class="section-title">Línea del Tiempo</h2>
+        <p class="section-subtitle">
+          Desliza para viajar en el tiempo y descubrir los milagros a lo largo de la historia.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-scroll" id="timelineScroll" data-aos="fade-up" data-aos-delay="200">
+      <!-- Timeline items rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MIRACLES GRID SECTION
+       ============================================================ -->
+  <section class="miracles-section" id="miracles-section">
+    <div class="container">
+      <div class="miracles-section__header">
+        <div data-aos="fade-up">
+          <span class="section-label">
+            <i class="fas fa-circle"></i> Catálogo
+          </span>
+          <h2 class="section-title">Milagros Eucarísticos</h2>
+          <p class="section-subtitle">
+            Explora cada milagro en detalle. Lee, comenta y comparte.
+          </p>
+        </div>
+        <div class="miracles-filter" data-aos="fade-up" data-aos-delay="100">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="popular"><i class="fas fa-heart"></i> Más gustados</button>
+          <button class="filter-btn" data-filter="science">Verificados</button>
+          <button class="filter-btn" data-filter="modern">Modernos</button>
+          <button class="filter-btn" data-filter="medieval">Medievales</button>
+        </div>
+      </div>
+
+      <div class="miracles-grid" id="miraclesGrid">
+        <!-- Miracle cards rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VATICAN & JUBILEE EVENTS SECTION
+       ============================================================ -->
+  <section class="vatican-section" id="vatican-section">
+    <div class="container">
+      <div data-aos="fade-up">
+        <span class="section-label">
+          <i class="fas fa-circle"></i> Roma & Año Santo
+        </span>
+        <h2 class="section-title">Eventos del Vaticano</h2>
+        <p class="section-subtitle">
+          Los momentos culminantes de la Iglesia en Roma para la juventud: canonizaciones históricas, festivales y encuentros masivos de peregrinos.
+        </p>
+      </div>
+
+      <div class="vatican-grid" id="vaticanGrid">
+        <!-- Event cards rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       YOUTH HOOK / INTERACTIVE CHALLENGES SECTION
+       ============================================================ -->
+  <section class="youth-section" id="youth-section">
+    <div class="container">
+      <div class="youth-header" data-aos="fade-up">
+        <div>
+          <span class="section-label">
+            <i class="fas fa-bolt" style="color: #ffb703;"></i> Para la Nueva Generación
+          </span>
+          <h2 class="section-title">Zona Joven & Retos</h2>
+          <p class="section-subtitle">
+            Pon a prueba tus conocimientos, descubre tu milagro del día o navega como un gamer. La fe no es aburrida.
+          </p>
+        </div>
+      </div>
+
+      <div class="challenges-grid">
+        <!-- Reto 1: Quiz -->
+        <div class="challenge-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="challenge-card__badge">DESAFÍO</div>
+          <div class="challenge-card__icon"><i class="fas fa-brain"></i></div>
+          <h3 class="challenge-card__title">Trivia de Fe y Ciencia</h3>
+          <p class="challenge-card__desc">¿Podrás responder las 3 preguntas clave sobre las pruebas médicas en las hostias consagradas?</p>
+          <button class="btn btn--primary" id="openQuizBtn">
+            <i class="fas fa-play"></i> Iniciar Trivia
+          </button>
+        </div>
+
+        <!-- Reto 2: Milagro Aleatorio -->
+        <div class="challenge-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="challenge-card__badge">EXPLORAR</div>
+          <div class="challenge-card__icon"><i class="fas fa-dice"></i></div>
+          <h3 class="challenge-card__title">Milagro del Día</h3>
+          <p class="challenge-card__desc">Deja que el algoritmo elija una historia impactante para inspirar tu jornada hoy.</p>
+          <button class="btn btn--outline" id="randomMiracleBtn">
+            <i class="fas fa-shuffle"></i> ¡Sorpréndeme!
+          </button>
+        </div>
+
+        <!-- Reto 3: Misionero Digital -->
+        <div class="challenge-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="challenge-card__badge">CREADORES</div>
+          <div class="challenge-card__icon"><i class="fas fa-mobile-screen-button"></i></div>
+          <h3 class="challenge-card__title">Misionero Digital</h3>
+          <p class="challenge-card__desc">Comparte un fragmento en tus redes como hacía Carlo Acutis en los inicios de internet.</p>
+          <button class="btn btn--outline" id="shareVibeBtn">
+            <i class="fas fa-share-nodes"></i> Compartir Impacto
+          </button>
+        </div>
+
+        <!-- Reto 4: Test de Santo Gemelo -->
+        <div class="challenge-card" data-aos="fade-up" data-aos-delay="250">
+          <div class="challenge-card__badge">TEST DE PERSONALIDAD</div>
+          <div class="challenge-card__icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+          <h3 class="challenge-card__title">¿Qué Santo se Parece a Ti?</h3>
+          <p class="challenge-card__desc">Responde 3 preguntas y descubre qué santo joven comparte tu vibra, pasiones y propósito.</p>
+          <button class="btn btn--primary" id="openSaintQuizBtn">
+            <i class="fas fa-sparkles"></i> Descubrir Mi Santo
+          </button>
+        </div>
+
+        <!-- Reto 5: 1 Minuto de Paz Mental -->
+        <div class="challenge-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="challenge-card__badge">PAZ & ALIVIO</div>
+          <div class="challenge-card__icon"><i class="fas fa-spa"></i></div>
+          <h3 class="challenge-card__title">1 Minuto de Paz Mental</h3>
+          <p class="challenge-card__desc">Pausa el estrés y la ansiedad con una respiración guiada y meditación espiritual de paz.</p>
+          <button class="btn btn--outline" id="openPeaceBtn">
+            <i class="fas fa-heart"></i> Iniciar Pausa
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       YOUTUBE VIDEOS SECTION
+       ============================================================ -->
+  <section class="videos-section" id="videos-section">
+    <div class="container">
+      <div data-aos="fade-up">
+        <span class="section-label">
+          <i class="fab fa-youtube" style="color:#ff0033;"></i> Documentales y Testimonios
+        </span>
+        <h2 class="section-title">Videos que Transforman Vidas</h2>
+        <p class="section-subtitle">
+          Mira estos documentales y testimonios que pueden cambiar tu vida para siempre. No te quedes con la duda, ¡investiga!
+        </p>
+      </div>
+      <div class="videos-grid" data-aos="fade-up" data-aos-delay="200">
+        <!-- 1. San Carlo Acutis -->
+        <div class="video-card">
+          <div class="video-card__embed">
+            <iframe src="https://www.youtube.com/embed/uAJb6kma7Go" title="Carlo Acutis: Estoy Contigo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <h4 class="video-card__title"><i class="fas fa-play-circle" style="color:#ff0033;"></i> San Carlo Acutis: "Estoy Contigo" (EWTN)</h4>
+        </div>
+        <!-- 2. San José Sánchez del Río -->
+        <div class="video-card">
+          <div class="video-card__embed">
+            <iframe src="https://www.youtube.com/embed/_ityCMcrMWI" title="San José Sánchez del Río Documental" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <h4 class="video-card__title"><i class="fas fa-play-circle" style="color:#ff0033;"></i> San José Sánchez del Río: Mártir de 14 años</h4>
+        </div>
+        <!-- 3. Santa Teresita del Niño Jesús -->
+        <div class="video-card">
+          <div class="video-card__embed">
+            <iframe src="https://www.youtube.com/embed/KETPi8OAMAY" title="Santa Teresita del Niño Jesús Documental" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <h4 class="video-card__title"><i class="fas fa-play-circle" style="color:#ff0033;"></i> Santa Teresita: El Caminito de Confianza</h4>
+        </div>
+        <!-- 4. San Padre Pío de Pietrelcina -->
+        <div class="video-card">
+          <div class="video-card__embed">
+            <iframe src="https://www.youtube.com/embed/_WypuTEnigI" title="San Padre Pío Documental" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <h4 class="video-card__title"><i class="fas fa-play-circle" style="color:#ff0033;"></i> San Padre Pío: Estigmas y Milagros</h4>
+        </div>
+        <!-- 5. Beata Chiara Luce Badano -->
+        <div class="video-card">
+          <div class="video-card__embed">
+            <iframe src="https://www.youtube.com/embed/WSRUy_53JEc" title="Beata Chiara Luce Badano" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <h4 class="video-card__title"><i class="fas fa-play-circle" style="color:#ff0033;"></i> Beata Chiara Badano: Luz a los 18 años</h4>
+        </div>
+        <!-- 6. Santa Faustina Kowalska -->
+        <div class="video-card">
+          <div class="video-card__embed">
+            <iframe src="https://www.youtube.com/embed/n4BGq3l0WjM" title="Santa Faustina y la Divina Misericordia" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <h4 class="video-card__title"><i class="fas fa-play-circle" style="color:#ff0033;"></i> Santa Faustina: La Divina Misericordia</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SAINTS CAROUSEL (CANONIZED & IN PROCESS)
+       ============================================================ -->
+  <section class="saints-section" id="saints-section">
+    <div class="container">
+      <div class="saints-header" data-aos="fade-up">
+        <div>
+          <span class="section-label">
+            <i class="fas fa-circle"></i> Nube de Testigos
+          </span>
+          <h2 class="section-title">Santos Canonizados y en Camino a los Altares</h2>
+          <p class="section-subtitle">
+            Desliza el carrusel para conocer a los santos ya canonizados y a los beatos, venerables y siervos de Dios que esperan su canonización.
+          </p>
+        </div>
+        <div class="saints-filters" id="saintsFilters">
+          <button class="filter-btn active" data-saint-filter="all">Todos (<span id="saintCountAll">0</span>)</button>
+          <button class="filter-btn" data-saint-filter="canonized">✨ Canonizados</button>
+          <button class="filter-btn" data-saint-filter="pending">🕊️ En Proceso</button>
+          <button class="filter-btn" data-saint-filter="youth">🔥 Jóvenes</button>
+        </div>
+      </div>
+
+      <div class="saints-carousel-wrapper" data-aos="fade-up" data-aos-delay="200">
+        <button class="carousel-btn carousel-btn--prev" id="saintsPrevBtn" aria-label="Anterior">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="saints-carousel" id="saintsCarousel">
+          <!-- Saints rendered dynamically by JS -->
+        </div>
+        <button class="carousel-btn carousel-btn--next" id="saintsNextBtn" aria-label="Siguiente">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EL CAMINO DE JESUCRISTO: VIDA, CRUCIFIXIÓN Y LEGADO
+       ============================================================ -->
+  <section class="jesus-journey-section" id="jesus-journey">
+    <div class="container">
+      <div class="jesus-journey__header" data-aos="fade-up">
+        <span class="section-label">
+          <i class="fas fa-cross" style="color:var(--gold);"></i> El Salvador del Mundo
+        </span>
+        <h2 class="section-title">El Camino de Jesucristo</h2>
+        <p class="section-subtitle">
+          Desde sus milagros de compasión hasta la entrega suprema en la Cruz, y el legado eterno de amor, paz y Eucaristía que transformó la historia humana.
+        </p>
+      </div>
+
+      <!-- Pestañas interactivas de las 6 etapas -->
+      <div class="journey-tabs" id="journeyTabs" data-aos="fade-up" data-aos-delay="100">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Visor Inmersivo de la Etapa -->
+      <div class="journey-viewer" id="journeyViewer" data-aos="fade-up" data-aos-delay="200">
+        <div class="journey-viewer__backdrop" id="journeyBackdrop"></div>
+        <div class="journey-viewer__overlay"></div>
+
+        <div class="journey-viewer__content">
+          <div class="journey-viewer__step-badge" id="journeyStepBadge">1. Obras y Milagros</div>
+          <h3 class="journey-viewer__title" id="journeyTitle">Sanando el Dolor Humano</h3>
+          <p class="journey-viewer__subtitle" id="journeySubtitle"></p>
+
+          <div class="journey-viewer__verse-box">
+            <i class="fas fa-quote-left"></i>
+            <p id="journeyVerse"></p>
+          </div>
+
+          <p class="journey-viewer__desc" id="journeyDesc"></p>
+
+          <div class="journey-viewer__legacy-box" id="journeyLegacy"></div>
+
+          <div class="journey-viewer__nav">
+            <button class="btn btn--outline" id="journeyPrevBtn"><i class="fas fa-chevron-left"></i> Anterior</button>
+            <div class="journey-dots" id="journeyDots"></div>
+            <button class="btn btn--primary" id="journeyNextBtn">Siguiente <i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIOS DE MILAGROS Y SANACIONES REALES
+       ============================================================ -->
+  <section class="testimonials-section" id="testimonials-section">
+    <div class="container">
+      <div class="testimonials-header" data-aos="fade-up">
+        <span class="section-label">
+          <i class="fas fa-certificate" style="color:var(--gold);"></i> Fe, Ciencia y Vidas Transformadas
+        </span>
+        <h2 class="section-title">Testimonios Reales de Milagros</h2>
+        <p class="section-subtitle">
+          Casos documentados y avalados con rigor científico, informes médicos de hospitales y la Congregación para las Causas de los Santos en el Vaticano.
+        </p>
+      </div>
+
+      <div class="testimonials-grid" id="testimonialsGrid" data-aos="fade-up" data-aos-delay="100">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Banner de Fe & Compartir -->
+      <div class="testimonial-cta-banner" data-aos="fade-up" data-aos-delay="200">
+        <div class="testimonial-cta-banner__text">
+          <h3>¿Has recibido o presenciado una gracia o milagro?</h3>
+          <p>«Las estrellas también lloran, pero nunca pierden su luz». Comparte tu testimonio o enciende una vela por quien hoy lo necesita.</p>
+        </div>
+        <div>
+          <a href="#candles-section" class="btn btn--primary" style="white-space: nowrap;">
+            <i class="fas fa-fire"></i> Dejar mi Intención en el Altar
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CALL TO ACTION — MESSAGE FOR YOUTH
+       ============================================================ -->
+  <section class="cta-section" id="cta-section">
+    <div class="container container--narrow" style="text-align:center;">
+      <div class="cta-content" data-aos="fade-up">
+        <div class="cta-icon-row">
+          <img src="img/jesus.jpg" alt="Jesús" class="cta-sacred-img">
+          <img src="img/virgen-maria.jpg" alt="Virgen María" class="cta-sacred-img">
+        </div>
+        <h2 class="section-title" style="max-width:700px; margin: 0 auto 20px;">
+          ¡No Sigas Envenenando Tu Alma!<br>
+          <span style="color:var(--gold);">Dios Te Busca a Ti</span>
+        </h2>
+
+        <!-- Banner Frase de Esperanza: Las estrellas también lloran -->
+        <div class="stars-quote-banner" data-aos="zoom-in" data-aos-delay="150">
+          <div class="stars-glow-icon"><i class="fas fa-star"></i></div>
+          <blockquote class="stars-quote-text">
+            «Las estrellas también lloran, pero nunca pierden su luz»
+          </blockquote>
+          <p class="stars-quote-sub">
+            Si hoy sientes angustia, dolor o soledad, recuerda: hasta la noche más profunda está llena de luz. No permitas que el mundo apague el brillo divino de tu alma. Dios camina a tu lado.
+          </p>
+        </div>
+        <p class="cta-text">
+          El mundo te ofrece cosas vacías que destruyen tu alma poco a poco: vicios, adicciones, mentiras, contenido que te aleja de tu verdadero propósito.
+          <strong>Pero hay algo más grande esperándote.</strong>
+        </p>
+        <p class="cta-text">
+          Estos milagros eucarísticos son <strong>la prueba científica de que Dios es REAL</strong>. No es un cuento. No es religión vacía.
+          Es carne y sangre humana que aparece en hostias consagradas, verificada por laboratorios de todo el mundo.
+          <strong>¿Vas a ignorar las evidencias?</strong>
+        </p>
+        <p class="cta-text" style="font-size:1.2rem; color:var(--gold);">
+          <em>"Todos nacen como originales, pero muchos mueren como fotocopias."</em><br>
+          <span style="font-size:0.9rem; color:var(--text-secondary);">— San Carlo Acutis (1991–2006), gamer, programador, santo.</span>
+        </p>
+        <div class="cta-buttons">
+          <a href="#map-section" class="btn btn--primary">
+            <i class="fas fa-search"></i> Investiga los Milagros
+          </a>
+          <a href="#saints-section" class="btn btn--outline">
+            <i class="fas fa-users"></i> Conoce a los Santos Jóvenes
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CANDLES & PRAYER WALL
+       ============================================================ -->
+  <section class="candles-section" id="candles-section">
+    <div class="container">
+      <div class="candles-header" data-aos="fade-up">
+        <div>
+          <span class="section-label">
+            <i class="fas fa-fire-flame-curved" style="color: #ffb703;"></i> Luz en la Oscuridad
+          </span>
+          <h2 class="section-title">Enciende una Vela Virtual</h2>
+          <p class="section-subtitle">
+            «Las estrellas también lloran, pero nunca pierden su luz». Deposita aquí tu intención, examen, preocupación familiar o agradecimiento.
+          </p>
+        </div>
+        <div class="candle-counter-box">
+          <span class="candle-counter-num" id="totalCandlesCount">1,482</span>
+          <span class="candle-counter-lbl">Velas en el Altar</span>
+        </div>
+      </div>
+
+      <div class="candle-form-wrapper" data-aos="fade-up" data-aos-delay="100">
+        <form class="candle-form" id="candleForm">
+          <div class="candle-form__row">
+            <input type="text" id="candleAuthor" class="candle-input" placeholder="Tu nombre o 'Anónimo'" maxlength="35" required>
+            <input type="text" id="candlePrayer" class="candle-input candle-input--prayer" placeholder="Escribe tu intención (ej: Por superar mi ansiedad, por mi familia, por un examen...)" maxlength="180" required>
+            <button type="submit" class="btn btn--primary candle-btn">
+              <i class="fas fa-fire"></i> Encender Vela
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="candles-grid" id="candlesGrid" data-aos="fade-up" data-aos-delay="200">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT / CARLO ACUTIS SECTION
+       ============================================================ -->
+  <section class="map-section" id="about">
+    <div class="container container--narrow">
+      <div style="text-align: center;" data-aos="fade-up">
+        <span class="section-label">
+          <i class="fas fa-circle"></i> Inspiración
+        </span>
+        <h2 class="section-title">San Carlo Acutis</h2>
+        <p class="section-subtitle" style="margin: 0 auto 32px;">
+          Este proyecto está inspirado en la extraordinaria obra de Carlo Acutis (1991–2006),
+          un joven italiano que dedicó su vida a catalogar los milagros eucarísticos del mundo
+          usando la tecnología como herramienta de evangelización.
+        </p>
+        <p class="section-subtitle" style="margin: 0 auto 32px;">
+          Carlo fue canonizado como santo por el Papa Francisco, convirtiéndose en el primer
+          santo millennial. Su legado nos recuerda que la tecnología puede ser un instrumento
+          poderoso al servicio de la fe y del bien común.
+        </p>
+        <div style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); border-radius: 50px; color: var(--gold); font-size: 0.9rem;">
+          <i class="fas fa-quote-left"></i>
+          "Todos nacen como originales, pero muchos mueren como fotocopias."
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#" class="navbar__logo">
+            <div class="navbar__logo-icon"><i class="fas fa-cross"></i></div>
+            Miracula
+          </a>
+          <p>
+            Atlas interactivo de milagros eucarísticos del mundo.
+            Inspirado en la obra de San Carlo Acutis.
+            Un proyecto gratuito y de código abierto al servicio de la fe.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer__title">Explorar</h4>
+          <ul class="footer__links">
+            <li><a href="#map-section">Mapa Interactivo</a></li>
+            <li><a href="#timeline-section">Línea del Tiempo</a></li>
+            <li><a href="#miracles-section">Catálogo</a></li>
+            <li><a href="#stats">Estadísticas</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__title">Recursos</h4>
+          <ul class="footer__links">
+            <li><a href="https://www.miracolieucaristici.org" target="_blank">Sitio original de Carlo Acutis</a></li>
+            <li><a href="https://www.carloacutis.com" target="_blank">Asociación Carlo Acutis</a></li>
+            <li><a href="#">Material educativo</a></li>
+            <li><a href="#">Para catequistas</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__title">Proyecto</h4>
+          <ul class="footer__links">
+            <li><a href="#">Acerca de</a></li>
+            <li><a href="#">Contribuir</a></li>
+            <li><a href="#">Contacto</a></li>
+            <li><a href="#">Código fuente</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2024 Miracula — Proyecto de código abierto inspirado en San Carlo Acutis</span>
+        <div class="footer__socials">
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       MODAL (Miracle Detail)
+       ============================================================ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal__close" id="modalClose">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="modal__hero">
+        <div id="modalHeroImage" style="width:100%;height:100%;background-size:cover;background-position:center;"></div>
+        <div class="modal__hero-overlay"></div>
+        <div class="modal__hero-info">
+          <h2 id="modalTitle"></h2>
+          <div class="modal__hero-meta">
+            <span><i class="fas fa-calendar-alt"></i> <span id="modalYear"></span></span>
+            <span><i class="fas fa-map-marker-alt"></i> <span id="modalLocation"></span></span>
+            <span><i class="fas fa-flag"></i> <span id="modalCountry"></span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Actions -->
+      <div class="modal__actions">
+        <button class="modal__like-btn" id="modalLikeBtn">
+          <i class="far fa-heart"></i>
+          <span>Me gusta</span>
+          <span class="modal__like-count" id="modalLikeCount">0</span>
+        </button>
+        <button class="modal__share-btn" id="modalShareBtn">
+          <i class="fas fa-share-alt"></i>
+          Compartir
+        </button>
+      </div>
+
+      <div class="modal__content">
+        <!-- Video Documental -->
+        <div class="modal__section" id="modalVideoSection">
+          <h3 class="modal__section-title">
+            <i class="fab fa-youtube" style="color: #ff0033;"></i> Documental / Video Explicativo
+          </h3>
+          <div class="modal__video-container" id="modalVideoContainer"></div>
+        </div>
+
+        <!-- Full Description -->
+        <div class="modal__section">
+          <h3 class="modal__section-title">
+            <i class="fas fa-scroll"></i> Historia Completa
+          </h3>
+          <div class="modal__text" id="modalFullDesc"></div>
+        </div>
+
+        <!-- Scientific Evidence -->
+        <div class="modal__section">
+          <h3 class="modal__section-title">
+            <i class="fas fa-flask"></i> Evidencia Científica
+          </h3>
+          <div class="modal__evidence">
+            <p id="modalEvidence"></p>
+          </div>
+        </div>
+
+        <!-- Source -->
+        <div class="modal__source">
+          <i class="fas fa-book"></i> Fuente: <span id="modalSource"></span>
+        </div>
+      </div>
+
+      <!-- Comments Section -->
+      <div class="comments-section" id="commentsSection">
+        <h3 class="comments-section__title">
+          <i class="fas fa-comments"></i> Comentarios
+          <span class="comment-count" id="commentCount">0</span>
+        </h3>
+
+        <div class="comment-form" id="commentForm">
+          <div class="comment-form__avatar">TÚ</div>
+          <div class="comment-form__input-group">
+            <input type="text" class="comment-form__name" id="commentName" placeholder="Tu nombre" maxlength="50">
+            <textarea class="comment-form__input" id="commentInput" placeholder="Escribe un comentario..." maxlength="500"></textarea>
+            <button class="comment-form__submit" id="commentSubmit" disabled>
+              <i class="fas fa-paper-plane"></i> Publicar
+            </button>
+          </div>
+        </div>
+
+        <div class="comment-list" id="commentList">
+          <!-- Comments rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ============================================================
+       MODAL (Saint Profile Detail)
+       ============================================================ -->
+  <div class="modal-overlay" id="saintModalOverlay">
+    <div class="modal saint-modal" id="saintModal">
+      <button class="modal__close" id="saintModalClose">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="saint-modal__hero">
+        <img id="saintModalImage" src="" alt="Santo">
+        <div class="saint-modal__hero-overlay"></div>
+        <div class="saint-modal__hero-info">
+          <div class="saint-modal__badge" id="saintModalStatus"></div>
+          <h2 id="saintModalName"></h2>
+          <p id="saintModalDates"></p>
+        </div>
+      </div>
+
+      <div class="saint-modal__body">
+        <div class="saint-modal__chips">
+          <div class="saint-modal__chip"><i class="fas fa-crown"></i> <span id="saintModalTag"></span></div>
+          <div class="saint-modal__chip"><i class="fas fa-gamepad"></i> <span id="saintModalHobby"></span></div>
+        </div>
+
+        <div class="saint-modal__quote-box">
+          <i class="fas fa-quote-left"></i>
+          <p id="saintModalQuote"></p>
+        </div>
+
+        <div class="modal__section">
+          <h3 class="modal__section-title"><i class="fas fa-scroll"></i> Historia & Conexión con los Jóvenes</h3>
+          <p class="modal__text" id="saintModalBio"></p>
+        </div>
+
+        <div class="modal__section">
+          <h3 class="modal__section-title"><i class="fas fa-hands-praying"></i> Oración de Intercesión</h3>
+          <div class="saint-modal__prayer-box">
+            <p id="saintModalPrayer"></p>
+          </div>
+        </div>
+
+        <div class="saint-modal__footer">
+          <button class="btn btn--primary" id="saintModalShareBtn">
+            <i class="fas fa-share-nodes"></i> Compartir este Santo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL (Saint Personality Quiz)
+       ============================================================ -->
+  <div class="modal-overlay" id="saintQuizModalOverlay">
+    <div class="modal quiz-modal" id="saintQuizModal">
+      <button class="modal__close" id="saintQuizModalClose">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="quiz-modal__header">
+        <div class="quiz-modal__icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+        <h2>¿Qué Santo se Parece a Ti?</h2>
+        <p id="quizStepText">Pregunta 1 de 3</p>
+      </div>
+      <div class="quiz-modal__content" id="saintQuizContent">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL (1 Minuto de Paz Mental)
+       ============================================================ -->
+  <div class="modal-overlay" id="peaceModalOverlay">
+    <div class="modal peace-modal" id="peaceModal">
+      <button class="modal__close" id="peaceModalClose">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="peace-content">
+        <div class="peace-icon"><i class="fas fa-dove"></i></div>
+        <h2>1 Minuto de Paz Mental</h2>
+        <p class="peace-sub">Inhala lentamente... exhala toda preocupación. Dios camina a tu lado.</p>
+        <div class="breath-circle-container">
+          <div class="breath-circle" id="breathCircle">
+            <span id="breathText">Inhala...</span>
+          </div>
+        </div>
+        <p class="peace-verse">«Venid a mí todos los que estáis cansados y agobiados, y yo os haré descansar.»</p>
+        <button class="btn btn--outline" id="peaceCloseBtn">Terminar Pausa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Audio Floating Player -->
+  <div class="ambient-player" id="ambientPlayer">
+    <button class="ambient-player__btn" id="ambientToggleBtn" title="Música celestial de paz">
+      <i class="fas fa-music" id="ambientIcon"></i>
+      <span class="ambient-player__label" id="ambientLabel">Música de Paz</span>
+      <div class="ambient-soundwave" id="ambientSoundwave">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </button>
+  </div>
+
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
+  <script src="js/data.js?v=14"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js?v=14"></script>
+
+
+  <!-- Testimonial Modal Overlay -->
+  <div class="modal-overlay" id="testimonialModalOverlay">
+    <div class="modal testimonial-modal" id="testimonialModal">
+      <button class="modal__close" id="testimonialModalClose" aria-label="Cerrar modal">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="testimonial-modal__hero">
+        <img id="testimonialModalImg" src="" alt="Testigo" class="testimonial-modal__img">
+        <div class="testimonial-modal__hero-overlay"></div>
+        <div class="testimonial-modal__hero-content">
+          <span class="testimonial-modal__badge" id="testimonialModalBadge"></span>
+          <h2 class="testimonial-modal__name" id="testimonialModalName"></h2>
+          <div class="testimonial-modal__meta" id="testimonialModalMeta"></div>
+        </div>
+      </div>
+      <div class="modal__body testimonial-modal__body">
+        <div class="testimonial-modal__saint-tag" id="testimonialModalSaint"></div>
+        <h3 class="testimonial-modal__title" id="testimonialModalTitle"></h3>
+        
+        <div class="testimonial-modal__quote-box">
+          <i class="fas fa-quote-left"></i>
+          <p id="testimonialModalQuote"></p>
+        </div>
+
+        <div class="testimonial-modal__section">
+          <h4><i class="fas fa-file-medical"></i> Historia y Hecho Milagroso</h4>
+          <p id="testimonialModalSummary" class="testimonial-modal__text"></p>
+        </div>
+
+        <div class="testimonial-modal__section testimonial-modal__validation-box">
+          <h4><i class="fas fa-shield-halved"></i> Dictamen Clínico y Aval Oficial</h4>
+          <p id="testimonialModalValidation" class="testimonial-modal__validation-text"></p>
+        </div>
+
+        <div class="testimonial-modal__footer-action">
+          <a href="#candles-section" class="btn btn--primary" id="testimonialModalCandleBtn">
+            <i class="fas fa-fire"></i> Encender Vela en Agradecimiento
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
