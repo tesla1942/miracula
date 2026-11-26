@@ -44,6 +44,7 @@
     initJesusJourney();
     initTestimonials();
     initCarouselNavs();
+    initFallingFeathers();
   });
 
   // ---- PAGE LOADER ----
@@ -1582,4 +1583,75 @@
     }
     setup('miraclesPrevBtn', 'miraclesNextBtn', 'miraclesGrid');
     setup('testimonialsPrevBtn', 'testimonialsNextBtn', 'testimonialsGrid');
+  }
+
+  // ---- CELESTIAL FALLING FEATHERS GENERATOR ----
+  function initFallingFeathers() {
+    var container = document.getElementById('feathersContainer');
+    if (!container) return;
+
+    var featherSvg = 
+      '<svg viewBox="0 0 40 100" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<path d="M20 2 C23 18, 38 45, 34 75 C31 90, 24 97, 20 100 C16 97, 9 90, 6 75 C2 45, 17 18, 20 2 Z" fill="url(#featherGrad)" fill-opacity="0.95"/>' +
+        '<path d="M20 4 Q20.5 50 20 98" stroke="rgba(255, 235, 190, 0.9)" stroke-width="1.4" stroke-linecap="round"/>' +
+        '<path d="M20 25 C26 28, 31 32, 33 38 M20 38 C27 42, 32 46, 34 52 M20 52 C26 56, 30 62, 32 70 M20 25 C14 28, 9 32, 7 38 M20 38 C13 42, 8 46, 6 52 M20 52 C14 56, 10 62, 8 70" stroke="rgba(255, 255, 255, 0.45)" stroke-width="0.8" stroke-linecap="round"/>' +
+        '<defs>' +
+          '<linearGradient id="featherGrad" x1="20" y1="2" x2="20" y2="100" gradientUnits="userSpaceOnUse">' +
+            '<stop offset="0%" stop-color="#ffffff"/>' +
+            '<stop offset="60%" stop-color="#fff8e7"/>' +
+            '<stop offset="100%" stop-color="#e8c872"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+      '</svg>';
+
+    var TOTAL_FEATHERS = 28; // Mix of large, medium, and small feathers
+
+    for (var i = 0; i < TOTAL_FEATHERS; i++) {
+      createFeather(i, TOTAL_FEATHERS);
+    }
+
+    function createFeather(index, total) {
+      var feather = document.createElement('div');
+      feather.className = 'feather-particle';
+      feather.innerHTML = featherSvg;
+
+      // Random sizes: large (45-65px), medium (28-40px), small (14-24px)
+      var sizeCategory = Math.random();
+      var width, height, opacity, zIndex, blur;
+
+      if (sizeCategory > 0.75) {
+        // Large feather close to screen
+        width = 44 + Math.random() * 24;
+        height = width * 2.5;
+        opacity = 0.85 + Math.random() * 0.15;
+        blur = 0;
+      } else if (sizeCategory > 0.35) {
+        // Medium feather
+        width = 24 + Math.random() * 16;
+        height = width * 2.5;
+        opacity = 0.60 + Math.random() * 0.25;
+        blur = 0;
+      } else {
+        // Small feather in distant background
+        width = 12 + Math.random() * 10;
+        height = width * 2.5;
+        opacity = 0.35 + Math.random() * 0.25;
+        blur = 1.2;
+      }
+
+      feather.style.width = width + 'px';
+      feather.style.height = height + 'px';
+      feather.style.left = (Math.random() * 98) + 'vw';
+      feather.style.setProperty('--target-opacity', opacity);
+      if (blur > 0) feather.style.filter = 'blur(' + blur + 'px)';
+
+      var fallDuration = 9 + Math.random() * 11; // 9s to 20s
+      var swayDuration = 2.5 + Math.random() * 3.5; // 2.5s to 6s
+      var delay = (index / total) * fallDuration * -1; // Staggered start so screen is immediately filled
+
+      feather.style.animationDuration = fallDuration + 's, ' + swayDuration + 's';
+      feather.style.animationDelay = delay + 's, ' + (Math.random() * -3) + 's';
+
+      container.appendChild(feather);
+    }
   }

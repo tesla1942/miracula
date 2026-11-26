@@ -2446,3 +2446,65 @@ body::before {
   color: #f7f3e8 !important;
   text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95) !important;
 }
+
+/* ============================================================
+   FALLING CELESTIAL FEATHERS (PLUMAS ANGÉLICAS CAYENDO)
+   ============================================================ */
+.feathers-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.feather-particle {
+  position: absolute;
+  top: -80px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: featherFall, featherSway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+
+.feather-particle svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 10px rgba(232, 200, 114, 0.25));
+}
+
+@keyframes featherFall {
+  0% {
+    top: -100px;
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--target-opacity, 0.75);
+  }
+  85% {
+    opacity: var(--target-opacity, 0.75);
+  }
+  100% {
+    top: 108vh;
+    opacity: 0;
+  }
+}
+
+@keyframes featherSway {
+  0% {
+    transform: translateX(0px) rotate(0deg) rotateY(0deg);
+  }
+  25% {
+    transform: translateX(35px) rotate(15deg) rotateY(70deg);
+  }
+  50% {
+    transform: translateX(-30px) rotate(-12deg) rotateY(0deg);
+  }
+  75% {
+    transform: translateX(25px) rotate(18deg) rotateY(-70deg);
+  }
+  100% {
+    transform: translateX(0px) rotate(0deg) rotateY(0deg);
+  }
+}
