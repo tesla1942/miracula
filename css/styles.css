@@ -2376,3 +2376,44 @@ body::before {
   .carousel-nav-btn--prev { left: 4px; }
   .carousel-nav-btn--next { right: 4px; }
 }
+
+/* ============================================================
+   SAINT MODAL MIRACLES STYLES
+   ============================================================ */
+.saint-modal__miracles-box {
+  background: rgba(201, 168, 76, 0.06);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  margin-bottom: 24px;
+}
+.saint-miracle-item {
+  margin-top: 14px;
+  padding: 14px 18px;
+  background: rgba(7, 8, 15, 0.65);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--gold);
+}
+.saint-miracle-item__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.saint-miracle-item__badge--vatican {
+  color: #4ade80;
+}
+.saint-miracle-item:nth-child(3) {
+  border-left-color: #4ade80;
+}
+.saint-miracle-item__text {
+  font-size: 0.92rem;
+  color: #f7f3e8;
+  line-height: 1.65;
+  margin: 0;
+}

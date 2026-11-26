@@ -385,6 +385,8 @@ const SAINTS_DATA = [
   // ---- CANONIZADOS (SANTOS) ----
   {
     name: "San Carlo Acutis",
+    lifeMiracle: "Conversión de personas y serenidad sobrehumana ante el dolor: Ofreció sus sufrimientos por la Iglesia y el Papa prediciendo con exactitud el peso que tendría al morir.",
+    canonizationMiracle: "Sanación instantánea en Brasil del niño Matheus Vianna (páncreas anular congénito) y de Valeria Valverde en 2022 (traumatismo craneal y coma irreversible).",
     dates: "1991 – 2006 · Italia",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -396,6 +398,8 @@ const SAINTS_DATA = [
   },
   {
     name: "San Pier Giorgio Frassati",
+    lifeMiracle: "La 'sociedad de los tipos sospechosos': Caridad sobrenatural donde donaba sus propios abrigos y dinero en el invierno de Turín, obrando milagros de providencia secreta.",
+    canonizationMiracle: "Curación milagrosa inexplicable de Domenico Sellan en 1933, quien sufría de tuberculosis extrapulmonar en la espina dorsal avanzada y sanó al instante.",
     dates: "1901 – 1925 · Italia",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -407,6 +411,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Santa Teresita del Niño Jesús",
+    lifeMiracle: "Curación sobrenatural en su infancia ante la sonrisa de la estatua de la Virgen María ('La Virgen de la Sonrisa').",
+    canonizationMiracle: "La prometida 'Lluvia de Rosas': Cientos de curaciones de tuberculosis y cáncer documentadas en Lisieux y alrededor del mundo entero.",
     dates: "1873 – 1897 · Francia",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -418,6 +424,8 @@ const SAINTS_DATA = [
   },
   {
     name: "San Domingo Savio",
+    lifeMiracle: "Don de profecía y visión sobrenatural: Vio en éxtasis el restablecimiento de la fe en Inglaterra y salvó a su madre enferma poniéndole un escapulario milagroso.",
+    canonizationMiracle: "Sanación inexplicable de Albano Sant'Ambrogio en 1927, gravemente desahuciado por bronconeumonía bilateral e infección bacteriana masiva.",
     dates: "1842 – 1857 · Italia",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -429,6 +437,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Santa Bernadette Soubirous",
+    lifeMiracle: "Manantial milagroso de Lourdes: Al escarbar la tierra donde la Virgen le indicó, brotó la fuente que hasta hoy ha curado a miles de personas con más de 70 milagros médicos certificados.",
+    canonizationMiracle: "Incorrupción total de su cuerpo: Fallecida en 1879, su cuerpo permanece absolutamente intacto, flexible y fresco en Nevers, Francia.",
     dates: "1844 – 1879 · Francia",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -440,6 +450,8 @@ const SAINTS_DATA = [
   },
   {
     name: "San Juan Diego",
+    lifeMiracle: "El milagro del Tepeyac: Las rosas de Castilla frescas en pleno invierno desértico y la milagrosa estampación de la imagen de la Virgen de Guadalupe en su tilma de ayate de maguey.",
+    canonizationMiracle: "Sanación de Juan José Barragán Silva en 1990: Joven de 20 años que cayó desde 10 metros fracturándose la bóveda craneal; sanó sin secuela neurológica tras el ruego de su madre a Juan Diego.",
     dates: "1474 – 1548 · México",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -451,6 +463,8 @@ const SAINTS_DATA = [
   },
   {
     name: "San José Sánchez del Río",
+    lifeMiracle: "Valentía sobrenatural de mártir a los 14 años: Le arrancaron la piel de las plantas de los pies y caminó hacia el cementerio gritando: '¡Viva Cristo Rey y la Virgen de Guadalupe!'.",
+    canonizationMiracle: "Sanación milagrosa de la bebé Ximena Guadalupe Magallón: Sufría de muerte cerebral en un 90%, meningitis y fallo multiorgánico; revivió plenamente desconectada del soporte vital.",
     dates: "1913 – 1928 · México",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -462,6 +476,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Santa María Goretti",
+    lifeMiracle: "El milagro supremo del perdón: Antes de expirar a los 11 años perdonó de corazón a su agresor Alessandro Serenelli deseando encontrarse con él en el Paraíso.",
+    canonizationMiracle: "Aparición y conversión radical en prisión de su asesino (Alessandro vio lirios blancos en sueños), dedicando el resto de su vida como fraile capuchino humilde.",
     dates: "1890 – 1902 · Italia",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -473,6 +489,8 @@ const SAINTS_DATA = [
   },
   {
     name: "San Tarcisio",
+    lifeMiracle: "Fuerza celestial de custodia: Con apenas 12 años protegió la Eucaristía de una turba pagana; sus atacantes no pudieron abrir sus manos ni hallar las hostias consagradas.",
+    canonizationMiracle: "Mártir eucarístico universal inspirador de millones de jóvenes acólitos en la historia.",
     dates: "Siglo III · Roma",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -484,6 +502,8 @@ const SAINTS_DATA = [
   },
   {
     name: "San Juan Pablo II",
+    lifeMiracle: "Supervivencia al atentado del 13 de mayo de 1981 en San Pedro: La bala desviada milagrosamente por 'una mano materna' de la Virgen de Fátima a milímetros de la arteria aorta.",
+    canonizationMiracle: "Curación instantánea del Parkinson terminal de la monja Marie Simon-Pierre y del aneurisma cerebral terminal de Floribeth Mora en Costa Rica.",
     dates: "1920 – 2005 · Polonia",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -495,6 +515,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Santa Teresa de Calcuta",
+    lifeMiracle: "Providencia asombrosa continua: Alimento diario para miles de desamparados en Calcuta donde ollas de arroz vacías se multiplicaban ante la llegada de camiones con donaciones anónimas.",
+    canonizationMiracle: "Sanación milagrosa de Mónica Besra en India (tumor abdominal maligno incurable) y de Marcilio Haddad Andrino en Brasil (abscesos cerebrales e hidrocefalia terminal).",
     dates: "1910 – 1997 · India",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -506,6 +528,8 @@ const SAINTS_DATA = [
   },
   {
     name: "San Padre Pío de Pietrelcina",
+    lifeMiracle: "Bilocación, lectura del alma en confesión y estigmas visibles de Cristo durante 50 años que emitían un perfume suave a flores celestiales.",
+    canonizationMiracle: "Curación de Gemma Di Giorgi (nacida sin pupilas en los ojos que comenzó a ver) y sanación médica inexplicable de Matteo Pio Colella en 2000 (meningitis fulminante).",
     dates: "1887 – 1968 · Italia",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -517,6 +541,8 @@ const SAINTS_DATA = [
   },
   {
     name: "San Francisco de Asís",
+    lifeMiracle: "Amansamiento del lobo feroz de Gubbio, comunión con las aves y recepción de los Estigmas de Cristo en el Monte Alvernia.",
+    canonizationMiracle: "Más de 40 milagros certificados en su proceso canónico papal, incluyendo cojos sanados y ciegos que recobraron la vista.",
     dates: "1182 – 1226 · Italia",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -528,6 +554,8 @@ const SAINTS_DATA = [
   },
   {
     name: "San Juan Bosco",
+    lifeMiracle: "Multiplicación de panes, castañas y hostias consagradas ante cientos de niños huérfanos, y don profético sobre los sucesos del siglo XX.",
+    canonizationMiracle: "Sanación instantánea de tuberculosis ósea incurable de Teresa Callegari en 1921 y curación de Provina Negro en 1929.",
     dates: "1815 – 1888 · Italia",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -539,6 +567,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Santa Faustina Kowalska",
+    lifeMiracle: "Aparición de Jesús de la Divina Misericordia y revelación de la Coronilla que detuvo castigos climáticos e intercedió por almas moribundas.",
+    canonizationMiracle: "Curación milagrosa inexplicable de Maureen Digan (linfedema terminal en EE.UU.) y del sacerdote P. Ronald Pytel (insuficiencia cardíaca masiva).",
     dates: "1905 – 1938 · Polonia",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -550,6 +580,8 @@ const SAINTS_DATA = [
   },
   {
     name: "San Maximiliano Kolbe",
+    lifeMiracle: "Amor sobrenatural en Auschwitz: Se ofreció voluntariamente a morir en lugar de un padre de familia; sobrevivió dos semanas cantando salmos sin comer en el búnker del hambre.",
+    canonizationMiracle: "Sanación médicamente inexplicable de Angela Testoni (gangrena en 1948) y de Francis Ranier (arterioesclerosis severa).",
     dates: "1894 – 1941 · Polonia",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -561,6 +593,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Santa Kateri Tekakwitha",
+    lifeMiracle: "Transformación facial milagrosa: Al expirar a los 24 años, todas las cicatrices profundas de viruela en su rostro se borraron dejándola resplandeciente y bella como un ángel.",
+    canonizationMiracle: "Curación milagrosa del niño Jake Finkbonner en EE.UU. en 2006 (bacteria carnívora fascitis necrosante terminal en el rostro).",
     dates: "1656 – 1680 · EE.UU./Canadá",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -572,6 +606,8 @@ const SAINTS_DATA = [
   },
   {
     name: "San Óscar Romero",
+    lifeMiracle: "Voz profética y protección de los pobres: Valentía absoluta sabiendo que sería martirizado mientras consagraba el pan eucarístico en el altar.",
+    canonizationMiracle: "Sanación milagrosa de Cecilia Flores de Rivas en El Salvador en 2015 (embarazada desahuciada con síndrome de HELLP y fallo multiorgánico).",
     dates: "1917 – 1980 · El Salvador",
     status: "canonized",
     statusLabel: "✨ Canonizado",
@@ -585,6 +621,8 @@ const SAINTS_DATA = [
   // ---- EN PROCESO / ESPERAN CANONIZACIÓN (BEATOS, VENERABLES, SIERVOS DE DIOS) ----
   {
     name: "Beato José Gregorio Hernández",
+    lifeMiracle: "El médico de los pobres en Caracas: Diagnósticos médicos clarividentes, medicinas gratuitas y entrega de su propia comida a enfermos en epidemias.",
+    canonizationMiracle: "Sanación milagrosa de la niña Yaxury Solórzano Ortega en Venezuela (disparo en la cabeza con pérdida de masa encefálica en 2017 sin secuelas).",
     dates: "1864 – 1919 · Venezuela",
     status: "pending",
     statusLabel: "🕊️ Beato · En Proceso",
@@ -596,6 +634,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Beata Chiara Luce Badano",
+    lifeMiracle: "Alegría radiante en el dolor: Con cáncer óseo terminal rechazó la morfina diciendo: 'Quiero compartir el dolor con Jesús en la Cruz'; consolaba a los médicos que la atendían.",
+    canonizationMiracle: "Sanación instantánea de un niño italiano de Trieste con meningitis fulminante bacteriana y fallo multiorgánico en 2004.",
     dates: "1971 – 1990 · Italia",
     status: "pending",
     statusLabel: "🕊️ Beata · En Proceso",
@@ -607,6 +647,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Beata Sandra Sabattini",
+    lifeMiracle: "La primera novia santa moderna: Vivió su noviazgo en absoluta pureza, dedicando cada fin de semana a rescatar drogadictos y personas discapacitadas.",
+    canonizationMiracle: "Curación inexplicable de Stefano Vitali en 2007 (cáncer de intestino metastásico terminal con remisión total espontánea).",
     dates: "1961 – 1984 · Italia",
     status: "pending",
     statusLabel: "🕊️ Beata · En Proceso",
@@ -618,6 +660,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Beata Laura Vicuña",
+    lifeMiracle: "Ofrenda de la propia vida: A los 12 años ofreció a Dios su vida por la conversión y salvación de su madre en Argentina.",
+    canonizationMiracle: "Sanación milagrosa de la religiosa Sor Ofelia del Carmen Lobos Arellano en 1958 (pulmones destruidos por tuberculosis sanados al instante).",
     dates: "1891 – 1904 · Chile / Argentina",
     status: "pending",
     statusLabel: "🕊️ Beata · En Proceso",
@@ -629,6 +673,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Beata Imelda Lambertini",
+    lifeMiracle: "Éxtasis eucarístico a los 11 años: La Sagrada Hostia salió volando del copón y flotó suspendida sobre su cabeza resplandeciendo en luz celestial.",
+    canonizationMiracle: "Patrona mundial de los niños de Primera Comunión y testigo de amor puro eucarístico.",
     dates: "1322 – 1333 · Italia",
     status: "pending",
     statusLabel: "🕊️ Beata · En Proceso",
@@ -640,6 +686,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Beata Pauline Jaricot",
+    lifeMiracle: "Fundadora de la Obra de la Propagación de la Fe y del Rosario Viviente que unió a millones de jóvenes en oración continua.",
+    canonizationMiracle: "Sanación milagrosa de Mayline Tran en 2012 (niña de 3 años en muerte cerebral por asfixia reanimada plenamente tras una novena a Pauline).",
     dates: "1799 – 1862 · Francia",
     status: "pending",
     statusLabel: "🕊️ Beata · En Proceso",
@@ -651,6 +699,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Sierva de Dios Chiara Corbella",
+    lifeMiracle: "Madre heroica moderna: Pospuso el tratamiento agresivo de cáncer para que su hijo Francesco pudiera nacer sano y a término.",
+    canonizationMiracle: "Fama de santidad internacional y numerosos testimonios de curaciones y consuelo en familias y matrimonios jóvenes.",
     dates: "1984 – 2012 · Italia",
     status: "pending",
     statusLabel: "🕊️ Sierva de Dios · En Proceso",
@@ -662,6 +712,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Venerable Matteo Farina",
+    lifeMiracle: "El infiltrador de Dios: Con tumor cerebral usó el deporte, la música y la amistad para llevar a todos sus compañeros al Sagrario con su sonrisa imborrable.",
+    canonizationMiracle: "Causa de beatificación activa en el Vaticano con sanaciones documentadas por su intercesión.",
     dates: "1990 – 2009 · Italia",
     status: "pending",
     statusLabel: "🕊️ Venerable · En Proceso",
@@ -673,6 +725,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Siervo de Dios Guido Schäffer",
+    lifeMiracle: "El surfista de Dios: Médico y seminarista brasileño que evangelizaba sobre las olas y curaba a indigentes en las favelas de Río de Janeiro.",
+    canonizationMiracle: "Declarado Venerable por el Papa Francisco en 2023; testimonios de sanaciones en deportistas y personas en riesgo social.",
     dates: "1974 – 2009 · Brasil",
     status: "pending",
     statusLabel: "🕊️ Siervo de Dios · En Proceso",
@@ -684,6 +738,8 @@ const SAINTS_DATA = [
   },
   {
     name: "Siervo de Dios Nicolás Black Elk",
+    lifeMiracle: "Líder espiritual Lakota y catequista: Bautizó a más de 400 nativos norteamericanos y unió la espiritualidad sagrada indígena con la Eucaristía católica.",
+    canonizationMiracle: "Causa de beatificación abierta en el Vaticano con gran devoción en las reservas nativas americanas.",
     dates: "1863 – 1950 · EE.UU.",
     status: "pending",
     statusLabel: "🕊️ Siervo de Dios · En Proceso",

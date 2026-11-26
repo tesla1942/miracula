@@ -1018,6 +1018,12 @@
     var bioEl = document.getElementById('saintModalBio');
     if (bioEl) bioEl.textContent = s.bio || s.desc;
 
+    var lifeMiracleEl = document.getElementById('saintModalLifeMiracle');
+    if (lifeMiracleEl) lifeMiracleEl.textContent = s.lifeMiracle || 'Manifestación de la gracia y caridad de Dios en su vida cotidiana.';
+
+    var canonizationMiracleEl = document.getElementById('saintModalCanonizationMiracle');
+    if (canonizationMiracleEl) canonizationMiracleEl.textContent = s.canonizationMiracle || 'Curaciones milagrosas y gracias documentadas ante la Santa Sede.';
+
     var prayerEl = document.getElementById('saintModalPrayer');
     if (prayerEl) prayerEl.textContent = s.prayer || ('Que por intercesión de ' + s.name + ', encontremos fortaleza y luz en nuestro camino diario. Amén.');
 

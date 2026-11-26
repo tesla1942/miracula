@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/styles.css?v=15">
+  <link rel="stylesheet" href="css/styles.css?v=16">
 </head>
 <body>
 
@@ -895,6 +895,22 @@
           <p class="modal__text" id="saintModalBio"></p>
         </div>
 
+        
+        <!-- Milagros Asombrosos del Santo -->
+        <div class="modal__section saint-modal__miracles-box">
+          <h3 class="modal__section-title"><i class="fas fa-wand-magic-sparkles" style="color:#e8c872;"></i> Milagros Asombrosos</h3>
+          
+          <div class="saint-miracle-item">
+            <div class="saint-miracle-item__badge"><i class="fas fa-hand-holding-heart"></i> Milagro en Vida</div>
+            <p class="saint-miracle-item__text" id="saintModalLifeMiracle"></p>
+          </div>
+
+          <div class="saint-miracle-item">
+            <div class="saint-miracle-item__badge saint-miracle-item__badge--vatican"><i class="fas fa-shield-heart"></i> Milagro Oficial de Beatificación / Canonización</div>
+            <p class="saint-miracle-item__text" id="saintModalCanonizationMiracle"></p>
+          </div>
+        </div>
+
         <div class="modal__section">
           <h3 class="modal__section-title"><i class="fas fa-hands-praying"></i> Oración de Intercesión</h3>
           <div class="saint-modal__prayer-box">
@@ -973,9 +989,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
-  <script src="js/data.js?v=15"></script>
+  <script src="js/data.js?v=16"></script>
   <script src="js/firebase-config.js"></script>
-  <script src="js/app.js?v=15"></script>
+  <script src="js/app.js?v=16"></script>
 
 
   <!-- Testimonial Modal Overlay -->
