@@ -756,11 +756,12 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: url('../img/angels-bg.jpg') center/cover no-repeat;
-  opacity: 0.90;
-  filter: brightness(2.65) contrast(1.15) saturate(1.45);
+  background: url('../img/angels-bouguereau.jpg') center 18% / cover no-repeat;
+  opacity: 0.85;
+  filter: brightness(2.10) contrast(1.18) saturate(1.25);
   pointer-events: none;
   z-index: 0;
+  transition: opacity 0.5s ease;
 }
 
 /* Make solid sections semi-transparent so angels shine through */
