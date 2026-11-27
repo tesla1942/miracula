@@ -2522,15 +2522,15 @@ body::before {
 }
 
 /* ============================================================
-   REALISTIC CELESTIAL ANGEL FEATHER (PLUMA VIVA Y REALISTA)
+   REALISTIC FEATHER & HOLY DOVE SEQUENCE
    ============================================================ */
 .holy-feather-falling {
   position: absolute;
   top: -180px;
   left: 50%;
-  transform: translate(-50%, 0) rotate(-6deg);
-  width: clamp(260px, 32vw, 360px);
-  height: clamp(130px, 16vw, 180px);
+  transform: translate(-50%, 0) rotate(70deg);
+  width: clamp(200px, 24vw, 280px);
+  height: clamp(230px, 28vw, 320px);
   opacity: 0;
   will-change: transform, top, left, opacity;
   z-index: 10001;
@@ -2541,58 +2541,79 @@ body::before {
   animation: realisticAngelFeatherFall 9.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.master-feather-svg {
+.holy-feather-img {
   width: 100%;
   height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 12px 25px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 25px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 45px rgba(232, 200, 114, 0.65));
+  object-fit: contain;
+  /* Rotate 70deg so it floats perfectly horizontal (acostada) */
+  transform: rotate(-72deg);
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 25px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 45px rgba(232, 200, 114, 0.7));
 }
 
 @keyframes realisticAngelFeatherFall {
   0% {
     top: -180px;
     left: 45%;
-    transform: translate(-50%, 0) rotate(-18deg) rotateX(25deg) scale(0.85);
+    transform: translate(-50%, 0) rotate(-16deg) rotateX(25deg) scale(0.85);
     opacity: 0;
   }
   10% {
     opacity: 1;
-    left: 53%;
+    left: 54%;
     transform: translate(-50%, 0) rotate(14deg) rotateX(-20deg) scale(1);
   }
   28% {
-    left: 44%;
-    transform: translate(-50%, 0) rotate(-16deg) rotateX(25deg) scale(1.08);
+    left: 43%;
+    transform: translate(-50%, 0) rotate(-14deg) rotateX(25deg) scale(1.08);
   }
   48% {
     left: 55%;
-    transform: translate(-50%, 0) rotate(15deg) rotateX(-22deg) scale(1.15);
+    transform: translate(-50%, 0) rotate(16deg) rotateX(-22deg) scale(1.15);
   }
   68% {
     left: 46%;
-    transform: translate(-50%, 0) rotate(-10deg) rotateX(15deg) scale(1.22);
+    transform: translate(-50%, 0) rotate(-8deg) rotateX(15deg) scale(1.22);
   }
   86% {
     top: 50vh;
     left: 50%;
     transform: translate(-50%, -50%) rotate(0deg) rotateX(0deg) scale(1.30);
     opacity: 1;
-    filter: brightness(1.2) drop-shadow(0 0 40px rgba(255, 255, 255, 1)) drop-shadow(0 0 60px rgba(232, 200, 114, 0.9));
+    filter: brightness(1.2) drop-shadow(0 0 45px rgba(255, 255, 255, 1)) drop-shadow(0 0 70px rgba(232, 200, 114, 0.9));
   }
   94% {
     top: 50vh;
     left: 50%;
-    transform: translate(-50%, -50%) rotate(0deg) scale(1.55);
+    transform: translate(-50%, -50%) rotate(0deg) scale(1.6);
     opacity: 1;
-    filter: brightness(2.2) drop-shadow(0 0 70px rgba(255, 255, 255, 1));
+    filter: brightness(2.2) drop-shadow(0 0 80px rgba(255, 255, 255, 1));
   }
   100% {
     top: 50vh;
     left: 50%;
     transform: translate(-50%, -50%) rotate(0deg) scale(2.0);
     opacity: 0;
-    filter: brightness(3.5) drop-shadow(0 0 100px rgba(255, 255, 255, 1));
+    filter: brightness(3.5) drop-shadow(0 0 110px rgba(255, 255, 255, 1));
   }
+}
+
+/* Holy Dove Real Image Styling */
+.holy-dove-wrapper {
+  position: relative;
+  width: clamp(280px, 35vw, 420px);
+  height: clamp(170px, 22vw, 260px);
+  z-index: 3;
+  animation: gentleHover 3s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.holy-dove-real-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 35px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 60px rgba(232, 200, 114, 0.85));
 }
 
 /* Holy Dove Transformation Burst */
