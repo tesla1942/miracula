@@ -371,11 +371,20 @@ const QUIZ_QUESTIONS = [
 const STATS_DATA = { totalMiracles: 163, countries: 44, centuries: 13, scientificallyVerified: 25 };
 
 const HERO_QUOTES = [
+  { text: "Las estrellas también lloran, pero nunca pierden su luz.", author: "Mensaje de Esperanza para el Alma" },
   { text: "La Eucaristía es mi autopista al Cielo.", author: "San Carlo Acutis" },
-  { text: "Las estrellas también lloran, pero nunca pierden su luz.", author: "Mensaje de Esperanza" },
+  { text: "La medida del amor es amar sin medida.", author: "San Agustín" },
+  { text: "¡No tengan miedo! Abran de par en par las puertas a Cristo.", author: "San Juan Pablo II" },
+  { text: "Reza, ten fe y no te preocupes. La preocupación es inútil, Dios es misericordioso.", author: "San Padre Pío de Pietrelcina" },
+  { text: "Para mí, la oración es un impulso del corazón, una simple mirada lanzada hacia el cielo.", author: "Santa Teresita del Niño Jesús" },
+  { text: "La tristeza mira hacia abajo; la alegría mira hacia arriba; la fe mira hacia adelante.", author: "San Juan Bosco" },
+  { text: "Comienza haciendo lo que es necesario, después lo que es posible y de repente estarás haciendo lo imposible.", author: "San Francisco de Asís" },
+  { text: "Si tú lo quieres, Jesús, yo también lo quiero.", author: "Beata Chiara Luce Badano" },
+  { text: "No podemos hacer grandes cosas en esta vida, solo cosas pequeñas con un gran amor.", author: "Santa Teresa de Calcuta" },
   { text: "Todos nacen como originales, pero muchos mueren como fotocopias.", author: "San Carlo Acutis" },
-  { text: "No yo, sino Dios.", author: "San Carlo Acutis" },
-  { text: "La Eucaristía es el corazón del mundo.", author: "San Juan Pablo II" },
+  { text: "Jesús, en ti confío.", author: "Santa Faustina Kowalska" },
+  { text: "Vivir sin fe, sin un patrimonio que defender, sin sostener una lucha por la verdad, no es vivir sino arrastrar la vida.", author: "San Pier Giorgio Frassati" },
+  { text: "El amor es la única fuerza capaz de transformar a un enemigo en amigo.", author: "San Maximiliano Kolbe" },
   { text: "Estar siempre cerca de Jesús, ese es mi plan de vida.", author: "San Carlo Acutis" }
 ];
 
