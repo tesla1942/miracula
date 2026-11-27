@@ -197,13 +197,11 @@ h1, h2, h3, h4, h5 {
 
 .hero__title span {
   display: inline-block;
-  color: #ffd054 !important;
-  background: linear-gradient(135deg, #fff2af 0%, #ffd054 50%, #f3ba2f 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  background-clip: text !important;
-  /* Clean, crisp dark halo so letters are razor-sharp against the background */
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 1px rgba(0, 0, 0, 1)) !important;
+  color: #ffd24d !important;
+  -webkit-text-fill-color: #ffd24d !important;
+  background: none !important;
+  filter: none !important;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85);
   letter-spacing: 0.5px;
 }
 
