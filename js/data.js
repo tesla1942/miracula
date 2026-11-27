@@ -1003,3 +1003,195 @@ const TESTIMONIALS_DATA = [
   "badge": "Científico y Testigo de Fe"
 }
 ];
+
+// ============================================================
+// VERSÍCULOS BÍBLICOS DIARIOS (UN VERSÍCULO INSPIRADOR CADA DÍA)
+// ============================================================
+const DAILY_VERSES = [
+  {
+    day: 1,
+    quote: "«Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque el Señor tu Dios estará contigo dondequiera que vayas.»",
+    reference: "Josué 1:9",
+    theme: "Valentía y Fortaleza"
+  },
+  {
+    day: 2,
+    quote: "«Todo lo puedo en Cristo que me fortalece.»",
+    reference: "Filipenses 4:13",
+    theme: "Esperanza Invencible"
+  },
+  {
+    day: 3,
+    quote: "«Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.»",
+    reference: "Mateo 11:28",
+    theme: "Paz y Descanso"
+  },
+  {
+    day: 4,
+    quote: "«Porque yo sé los planes que tengo para vosotros, planes de bienestar y no de calamidad, para daros un futuro y una esperanza.»",
+    reference: "Jeremías 29:11",
+    theme: "Propósito y Futuro"
+  },
+  {
+    day: 5,
+    quote: "«El Señor es mi pastor, nada me faltará. En lugares de delicados pastos me hará descansar; junto a aguas de reposo me pastoreará.»",
+    reference: "Salmo 23:1-2",
+    theme: "El Buen Pastor"
+  },
+  {
+    day: 6,
+    quote: "«No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré.»",
+    reference: "Isaías 41:10",
+    theme: "Protección Divina"
+  },
+  {
+    day: 7,
+    quote: "«La paz os dejo, mi paz os doy; yo no os la doy como el mundo la da. No se turbe vuestro corazón, ni tenga miedo.»",
+    reference: "Juan 14:27",
+    theme: "Paz Sobrenatural"
+  },
+  {
+    day: 8,
+    quote: "«El amor es paciente, es bondadoso. El amor no tiene envidia; el amor no es jactancioso, no se envanece... Todo lo sufre, todo lo cree, todo lo espera.»",
+    reference: "1 Corintios 13:4, 7",
+    theme: "Amor Verdadero"
+  },
+  {
+    day: 9,
+    quote: "«Pedid, y se os dará; buscad, y hallaréis; llamad, y se os abrirá.»",
+    reference: "Mateo 7:7",
+    theme: "Poder de la Oración"
+  },
+  {
+    day: 10,
+    quote: "«Lámpara es a mis pies tu palabra, y lumbrera a mi camino.»",
+    reference: "Salmo 119:105",
+    theme: "Luz en la Oscuridad"
+  },
+  {
+    day: 11,
+    quote: "«Los que esperan en el Señor renovarán sus fuerzas; levantarán alas como las águilas; correrán, y no se cansarán; caminarán, y no se fatigarán.»",
+    reference: "Isaías 40:31",
+    theme: "Fuerzas Nuevas"
+  },
+  {
+    day: 12,
+    quote: "«Yo soy el pan de vida; el que a mí viene, nunca tendrá hambre; y el que en mí cree, no tendrá sed jamás.»",
+    reference: "Juan 6:35",
+    theme: "El Pan de Vida"
+  },
+  {
+    day: 13,
+    quote: "«Echando toda vuestra ansiedad sobre Él, porque Él tiene cuidado de vosotros.»",
+    reference: "1 Pedro 5:7",
+    theme: "Vencer la Ansiedad"
+  },
+  {
+    day: 14,
+    quote: "«El Señor es mi luz y mi salvación; ¿de quién temeré? El Señor es la fortaleza de mi vida; ¿de quién he de atemorizarme?»",
+    reference: "Salmo 27:1",
+    theme: "Seguridad y Fe"
+  },
+  {
+    day: 15,
+    quote: "«Ninguno tenga en poco tu juventud, sino sé ejemplo de los creyentes en palabra, conducta, amor, espíritu, fe y pureza.»",
+    reference: "1 Timoteo 4:12",
+    theme: "Luz para los Jóvenes"
+  },
+  {
+    day: 16,
+    quote: "«Clama a mí, y yo te responderé, y te enseñaré cosas grandes y ocultas que tú no conoces.»",
+    reference: "Jeremías 33:3",
+    theme: "Dios Escucha"
+  },
+  {
+    day: 17,
+    quote: "«Mas a todos los que le recibieron, a los que creen en su nombre, les dio potestad de ser hechos hijos de Dios.»",
+    reference: "Juan 1:12",
+    theme: "Hijos de Dios"
+  },
+  {
+    day: 18,
+    quote: "«Bienaventurados los limpios de corazón, porque ellos verán a Dios.»",
+    reference: "Mateo 5:8",
+    theme: "Pureza de Corazón"
+  },
+  {
+    day: 19,
+    quote: "«Porque donde están dos o tres congregados en mi nombre, allí estoy yo en medio de ellos.»",
+    reference: "Mateo 18:20",
+    theme: "Comunidad y Oración"
+  },
+  {
+    day: 20,
+    quote: "«Si Dios es por nosotros, ¿quién contra nosotros?»",
+    reference: "Romanos 8:31",
+    theme: "Victoria en Cristo"
+  },
+  {
+    day: 21,
+    quote: "«Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias.»",
+    reference: "Filipenses 4:6",
+    theme: "Confianza Serena"
+  },
+  {
+    day: 22,
+    quote: "«Yo soy el camino, y la verdad, y la vida; nadie viene al Padre, sino por mí.»",
+    reference: "Juan 14:6",
+    theme: "El Camino Seguro"
+  },
+  {
+    day: 23,
+    quote: "«El Señor te bendiga, y te guarde; el Señor haga resplandecer su rostro sobre ti, y tenga de ti misericordia.»",
+    reference: "Números 6:24-25",
+    theme: "Bendición Divina"
+  },
+  {
+    day: 24,
+    quote: "«Ciertamente el bien y la misericordia me seguirán todos los días de mi vida, y en la casa del Señor moraré por largos días.»",
+    reference: "Salmo 23:6",
+    theme: "Misericordia Eterna"
+  },
+  {
+    day: 25,
+    quote: "«He aquí, yo estoy a la puerta y llamo; si alguno oye mi voz y abre la puerta, entraré a él, y cenaré con él, y él conmigo.»",
+    reference: "Apocalipsis 3:20",
+    theme: "Encuentro Personal"
+  },
+  {
+    day: 26,
+    quote: "«Sobre toda cosa guardada, guarda tu corazón; porque de él mana la vida.»",
+    reference: "Proverbios 4:23",
+    theme: "Guardar el Alma"
+  },
+  {
+    day: 27,
+    quote: "«Nadie tiene mayor amor que este, que uno ponga su vida por sus amigos.»",
+    reference: "Juan 15:13",
+    theme: "Amor Sacrificial"
+  },
+  {
+    day: 28,
+    quote: "«El Señor está cerca de los quebrantados de corazón, y salva a los de espíritu abatido.»",
+    reference: "Salmo 34:18",
+    theme: "Consuelo en el Dolor"
+  },
+  {
+    day: 29,
+    quote: "«Vosotros sois la luz del mundo; una ciudad asentada sobre un monte no se puede esconder.»",
+    reference: "Mateo 5:14",
+    theme: "Brilla en el Mundo"
+  },
+  {
+    day: 30,
+    quote: "«Porque con gozo saldréis, y en paz seréis vueltos; los montes y los collados levantarán canción delante de vosotros.»",
+    reference: "Isaías 55:12",
+    theme: "Alegría y Gozo"
+  },
+  {
+    day: 31,
+    quote: "«He aquí que yo estoy con vosotros todos los días, hasta el fin del mundo. Amén.»",
+    reference: "Mateo 28:20",
+    theme: "Presencia Perpetua"
+  }
+];

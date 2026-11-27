@@ -1646,31 +1646,63 @@
     }
   }
 
-  // ---- HOLY SPIRIT FEATHER TRANSFORMATION SEQUENCE ----
+  // ---- HOLY SPIRIT FEATHER & DAILY BIBLE VERSE ORCHESTRATION ----
   function initHolySpiritSequence() {
     var feather = document.getElementById('holyFeather');
     var dove = document.getElementById('holyDoveBurst');
-    if (!feather || !dove) return;
+    var verseCard = document.getElementById('dailyVerseCard');
+    var verseDate = document.getElementById('dailyVerseDate');
+    var verseTheme = document.getElementById('dailyVerseTheme');
+    var verseQuote = document.getElementById('dailyVerseQuote');
+    var verseRef = document.getElementById('dailyVerseRef');
+    var closeBtn = document.getElementById('dailyVerseClose');
 
-    function runSequence() {
-      // 1. Reset classes
-      feather.classList.remove('animate-fall');
-      dove.classList.remove('animate-burst');
-      void feather.offsetWidth; // Trigger reflow
-      void dove.offsetWidth;
+    if (!feather || !dove || !verseCard) return;
 
-      // 2. Start falling horizontally (acostada)
-      feather.classList.add('animate-fall');
+    // Pick verse based on current calendar day (1 to 31)
+    var today = new Date();
+    var dayOfMonth = today.getDate(); // 1 - 31
+    var months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    var dateString = dayOfMonth + ' de ' + months[today.getMonth()] + ' de ' + today.getFullYear();
 
-      // 3. Exactly as it reaches center (at 8.8s), feather dissolves and Holy Spirit appears
-      setTimeout(function () {
-        dove.classList.add('animate-burst');
-      }, 8800);
+    var currentVerse = (typeof DAILY_VERSES !== 'undefined' && DAILY_VERSES.length > 0)
+      ? DAILY_VERSES[(dayOfMonth - 1) % DAILY_VERSES.length]
+      : { quote: "«Todo lo puedo en Cristo que me fortalece.»", reference: "Filipenses 4:13", theme: "Esperanza" };
 
-      // 4. Repeat cycle every 26 seconds so user can enjoy it again and again
-      setTimeout(runSequence, 26000);
+    if (verseDate) verseDate.textContent = dateString;
+    if (verseTheme) verseTheme.textContent = currentVerse.theme;
+    if (verseQuote) verseQuote.textContent = currentVerse.quote;
+    if (verseRef) verseRef.textContent = currentVerse.reference;
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        verseCard.classList.remove('show-verse');
+      });
     }
 
-    // First appearance starts 2.5s after page load for maximum cinematic impact
-    setTimeout(runSequence, 2500);
+    function runFullMiracleSequence() {
+      // 1. Reset
+      feather.classList.remove('animate-fall');
+      dove.classList.remove('animate-burst-and-rise');
+      verseCard.classList.remove('show-verse');
+      void feather.offsetWidth;
+      void dove.offsetWidth;
+
+      // 2. Step 1: Pluma acostada comienza a descender suavemente
+      feather.classList.add('animate-fall');
+
+      // 3. Step 2: Al llegar al centro (8.8s), se transforma en el Espíritu Santo
+      setTimeout(function () {
+        dove.classList.add('animate-burst-and-rise');
+      }, 8800);
+
+      // 4. Step 3: Tras 5.2s de bendición, la paloma asciende al cielo y desaparece,
+      // DEPOSITANDO EL VERSÍCULO BÍBLICO DEL DÍA
+      setTimeout(function () {
+        verseCard.classList.add('show-verse');
+      }, 14200);
+    }
+
+    // Comienza 2.5s después de cargar la web
+    setTimeout(runFullMiracleSequence, 2500);
   }
