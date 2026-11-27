@@ -44,7 +44,7 @@
     initJesusJourney();
     initTestimonials();
     initCarouselNavs();
-    initFallingFeathers();
+    // initFallingFeathers(); -> Disabled so only the single special feather falls
     initHolySpiritSequence();
   });
 
