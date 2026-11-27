@@ -795,6 +795,9 @@ const SAINT_QUIZ_DATA = [
 // ============================================================
 // EL CAMINO DE JESUCRISTO: VIDA, CRUCIFIXIÓN Y LEGADO
 // ============================================================
+// ============================================================
+// EL CAMINO DE JESUCRISTO (10 ETAPAS HISTÓRICAS Y SACRAS)
+// ============================================================
 const JESUS_JOURNEY_DATA = [
   {
     id: "miracles",
@@ -821,58 +824,103 @@ const JESUS_JOURNEY_DATA = [
     legacy: "✨ Lo que nos dejó: Una brújula eterna: amar sin condiciones, no guardar rencor, perdonar de corazón y vivir con un alma libre de odio y amargura."
   },
   {
+    id: "transfiguration",
+    step: "3. La Gloria Celestial",
+    tabLabel: "La Transfiguración",
+    icon: "fa-sun",
+    title: "El Rostro Divino en el Monte Tabor",
+    subtitle: "La gloria eterna que espera a quienes confían en Dios",
+    image: "img/jesus-transfiguration.jpg",
+    verse: "«Y se transfiguró delante de ellos, y resplandeció su rostro como el sol, y sus vestidos se hicieron blancos como la luz.» — Mateo 17:2",
+    description: "Subiendo al monte con Pedro, Santiago y Juan, Jesús les reveló por un instante su gloria divina increada. Junto a Moisés y Elías, la voz del Padre resonó desde la nube luminosa: «Este es mi Hijo amado, en quien tengo complacencia; a Él oíd». Les mostró que la Cruz no es el final de la historia, sino el umbral de una luz que jamás se apaga.",
+    legacy: "⭐ Lo que nos dejó: La promesa de que la belleza de Dios disipará toda oscuridad terrenal. Quien sigue a Cristo participará de su misma gloria celestial."
+  },
+  {
+    id: "washing",
+    step: "4. Humildad y Servicio",
+    tabLabel: "El Lavatorio de Pies",
+    icon: "fa-hand-holding-droplet",
+    title: "El Rey que se arrodilló a Servir",
+    subtitle: "«Si yo, el Señor y el Maestro, he lavado vuestros pies, vosotros también debéis lavaros los pies los unos a los otros»",
+    image: "img/jesus-washing-feet.jpg",
+    verse: "«Pues si yo, el Señor y el Maestro, he lavado vuestros pies, vosotros también debéis lavaros los pies unos a otros. Porque ejemplo os he dado.» — Juan 13:14-15",
+    description: "Antes de cenar, Jesús tomó una toalla, echó agua en un lebrillo y se arrodilló a lavar los pies polvorientos de sus doce apóstoles, incluso los de Judas Iscariote sabiendo que lo traicionaría. El Creador del universo nos enseñó que la verdadera grandeza en este mundo no está en mandar ni en presumir poder, sino en agacharse para levantar y servir al prójimo con ternura.",
+    legacy: "💧 Lo que nos dejó: El mandamiento de la humildad sincera. Servir con amor cura el orgullo y abre de par en par las puertas del cielo."
+  },
+  {
     id: "supper",
-    step: "3. El Mayor Regalo",
+    step: "5. El Mayor Regalo",
     tabLabel: "La Última Cena",
     icon: "fa-bread-slice",
     title: "La Institución de la Eucaristía",
     subtitle: "Dios decide quedarse para siempre en un pedazo de pan consagrado",
     image: "img/jesus-last-supper.jpg",
     verse: "«Tomad, comed; esto es mi cuerpo... Esta es mi sangre del nuevo pacto... Haced esto en memoria mía.» — Mateo 26:26 / Lucas 22:19",
-    description: "Sabiendo que su hora se acercaba y que sería entregado, Jesús no huyó: lavó los pies de sus apóstoles como un servidor y nos dejó el don más sublime del universo: su Presencia Real en la Eucaristía. Cada milagro eucarístico catalogado por San Carlo Acutis (como Lanciano y Buenos Aires) es la prueba científica viva de esta noche santa.",
+    description: "Sabiendo que su hora se acercaba y que sería entregado, Jesús no huyó: nos dejó el don más sublime del universo: su Presencia Real en la Sagrada Eucaristía. Cada milagro eucarístico catalogado por San Carlo Acutis (como Lanciano y Buenos Aires) es la prueba científica viva de esta noche santa.",
     legacy: "🥖 Lo que nos dejó: El alimento que da vida eterna. No estamos huérfanos: Jesús está verdaderamente vivo esperándote en cada Sagrario del mundo."
   },
   {
+    id: "gethsemane",
+    step: "6. La Agonía del Alma",
+    tabLabel: "Getsemaní y la Oración",
+    icon: "fa-cloud-moon",
+    title: "Sudor de Sangre en el Huerto",
+    subtitle: "«Padre mío, si es posible, pase de mí esta copa; pero no sea como yo quiero, sino como tú»",
+    image: "img/jesus-gethsemane.jpg",
+    verse: "«Y estando en agonía, oraba más intensamente; y era su sudor como grandes gotas de sangre que caían hasta la tierra.» — Lucas 22:44",
+    description: "En la oscuridad del huerto de los Olivos, Jesús experimentó la soledad absoluta, el peso del pecado de la humanidad y el miedo a la tortura inminente. Sudó gotas de sangre (hematidrosis médica real). En su mayor angustia, no se rebeló: se arrodilló y se abandonó enteramente en las manos del Padre.",
+    legacy: "🌿 Lo que nos dejó: El refugio para tus noches más oscuras. Cuando sientas que no puedes más y la angustia te ahogue, Jesús sabe exactamente lo que sientes porque Él ya estuvo allí."
+  },
+  {
+    id: "three-crosses",
+    step: "7. Los Tres del Calvario",
+    tabLabel: "Las Tres Cruces y Dimas",
+    icon: "fa-arrows-split-up-and-left",
+    title: "Jesús entre los Dos Ladrones",
+    subtitle: "«Hoy mismo estarás conmigo en el Paraíso»",
+    image: "img/jesus-three-crosses.jpg",
+    verse: "«Jesús le dijo: De cierto te digo que hoy estarás conmigo en el paraíso.» — Lucas 23:43",
+    description: "En el Gólgota alzaron tres cruces. A la izquierda Gestas se burlaba; a la derecha Dimas (el Buen Ladrón), reconociendo sus faltas, miró a Jesús y le suplicó: «Acuérdate de mí cuando vengas en tu reino». Con solo una mirada arrepentida al borde de la muerte, Jesús le regaló la vida eterna al instante.",
+    legacy: "🔑 Lo que nos dejó: Nunca es tarde para Dios. No importa cuán lejos te hayas ido ni los errores que hayas cometido: si te vuelves a Cristo con un corazón sincero, su misericordia te rescata al segundo."
+  },
+  {
     id: "cross",
-    step: "4. La Entrega Total",
-    tabLabel: "La Cruz y el Perdón",
+    step: "8. La Entrega Total",
+    tabLabel: "La Muerte en la Cruz",
     icon: "fa-cross",
-    title: "Getsemaní y la Crucifixión",
+    title: "«Consumado Es»: El Sacrificio de Amor",
     subtitle: "«Nadie tiene mayor amor que este: que uno ponga la vida por sus amigos»",
     image: "img/jesus-cross.jpg",
-    verse: "«Padre, perdónalos, porque no saben lo que hacen.» — Lucas 23:34",
-    description: "En Getsemaní sudó sangre cargando con el peso del pecado y la soledad del hombre. Soportó azotes, burlas y la corona de espinas. Clavado en la cruz en el Calvario, hasta su último suspiro fue para perdonar: perdonó al ladrón arrepentido, perdonó a sus verdugos y nos entregó a la Virgen María como Madre nuestra. Murió por ti, para que tengas vida eterna.",
-    legacy: "✝️ Lo que nos dejó: El perdón total de todos tus errores. No hay pasado, culpa ni herida que el sacrificio de Jesús en la Cruz no pueda redimir y sanar."
+    verse: "«Padre, perdónalos, porque no saben lo que hacen... Padre, en tus manos encomiendo mi espíritu.» — Lucas 23:34, 46",
+    description: "Clavado de pies y manos al madero durante tres horas agonizantes, hasta su último suspiro fue para perdonar: perdonó a sus verdugos, nos entregó a la Virgen María como Madre nuestra («Ahí tienes a tu Madre») y expiró diciendo: «Todo está cumplido». Entregó su vida voluntariamente para pagar la deuda que nosotros no podíamos pagar.",
+    legacy: "✝️ Lo que nos dejó: El perdón total de tus culpas. Tu vida tiene un valor infinito porque Dios mismo derramó hasta la última gota de su sangre por ti."
+  },
+  {
+    id: "entombment",
+    step: "9. El Santo Sepulcro",
+    tabLabel: "El Santo Sepulcro",
+    icon: "fa-monument",
+    title: "La Piedra Sellada y la Espera",
+    subtitle: "El silencio sagrado del Sábado Santo",
+    image: "img/jesus-entombment.jpg",
+    verse: "«Y envolviéndolo en una sábana limpia, lo puso en su sepulcro nuevo, que había labrado en la peña; y rodando una gran piedra, se fue.» — Mateo 27:59-60",
+    description: "José de Arimatea y Nicodemo bajaron el cuerpo destrozado de la Cruz, lo ungieron con mirra y áloes y lo envolvieron en el lienzo de lino sagrado (la Sábana Santa conservada en Turín). Rodaron una inmensa piedra sellada custodiada por soldados romanos. Parecía la derrota definitiva del bien, pero en el silencio de la tierra, la luz se preparaba para estallar.",
+    legacy: "🕯️ Lo que nos dejó: La fe en las esperas. Aunque hoy parezca que todo está sepultado y sin solución, Dios está obrando en secreto el milagro más grande."
   },
   {
     id: "resurrection",
-    step: "5. La Victoria",
-    tabLabel: "La Resurrección",
+    step: "10. La Victoria Eterna",
+    tabLabel: "La Resurrección y Victoria",
     icon: "fa-sun",
-    title: "La Victoria sobre la Muerte",
-    subtitle: "La pesada piedra rodó. La tumba está vacía",
+    title: "¡Ha Resucitado! La Tumba está Vacía",
+    subtitle: "La muerte fue derrotada para siempre",
     image: "img/jesus-resurrection.jpg",
     verse: "«¿Por qué buscáis entre los muertos al que vive? No está aquí, ¡ha resucitado!» — Lucas 24:5-6",
-    description: "Al tercer día la muerte fue derrotada para siempre. Jesús resucitó victorioso con su cuerpo glorioso, se apareció a María Magdalena y a los discípulos en Emaús. Su Resurrección confirma que Él es el Hijo de Dios y que el sufrimiento humano terrenal no es un túnel sin salida, sino el preludio a la gloria eterna.",
-    legacy: "🌅 Lo que nos dejó: La esperanza invencible. El dolor, la depresión y la muerte no tienen la última palabra. Quien confía en Cristo resucitará a la vida eterna."
-  },
-  {
-    id: "legacy",
-    step: "6. Su Legado Eterno",
-    tabLabel: "El Buen Pastor",
-    icon: "fa-heart",
-    title: "El Amor que Nunca Termina",
-    subtitle: "«Yo estoy con vosotros todos los días hasta el fin del mundo»",
-    image: "img/jesus-good-shepherd.jpg",
-    verse: "«La paz os dejo, mi paz os doy; yo no os la doy como el mundo la da. No se turbe vuestro corazón, ni tenga miedo.» — Juan 14:27",
-    description: "Jesús nos dejó la Iglesia, los sacramentos, al Espíritu Santo Consolador y una promesa sellada con su propia sangre: que jamás nos abandonará. Si hoy te sientes como una oveja descarriada, herida o perdida en el laberinto del mundo moderno, el Buen Pastor deja todo para buscarte, levantarte y llevarte en sus hombros con infinita ternura.",
-    legacy: "❤️ Lo que nos dejó: Su Paz que calma toda ansiedad, la certeza de que tu vida tiene un valor infinito y la promesa del Cielo que te espera."
+    description: "Al amanecer del tercer día la pesada piedra rodó. Jesús resucitó victorioso con su cuerpo glorioso. Su Resurrección confirma que Él es el Dios de la Vida y que el sufrimiento humano terrenal no es un callejón sin salida, sino el preludio a la felicidad eterna junto a Él.",
+    legacy: "🌅 Lo que nos dejó: La victoria final sobre el miedo, la muerte y el dolor. «Yo estoy con vosotros todos los días hasta el fin del mundo». ¡Cristo vive!"
   }
 ];
 
-// ============================================================
-// TESTIMONIOS REALES DE PERSONAS BENEFICIADAS CON MILAGROS
-// ============================================================
 const TESTIMONIALS_DATA = [
   {
     id: "matheus-brazil",
