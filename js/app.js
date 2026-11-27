@@ -1415,12 +1415,15 @@
       }
 
       // Smooth backdrop transition
-      if (backdrop) {
-        backdrop.style.opacity = '0';
+      var artImg = document.getElementById('journeyArtImg');
+      if (artImg) {
+        artImg.style.opacity = '0';
+        artImg.style.transform = 'scale(0.97)';
         setTimeout(function () {
-          backdrop.style.backgroundImage = 'url(' + stage.image + ')';
-          backdrop.style.opacity = '1';
-        }, 200);
+          artImg.src = stage.image;
+          artImg.style.opacity = '1';
+          artImg.style.transform = 'scale(1)';
+        }, 220);
       }
 
       if (stepBadge) stepBadge.textContent = stage.step;

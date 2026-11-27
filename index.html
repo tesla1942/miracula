@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/styles.css?v=28">
+  <link rel="stylesheet" href="css/styles.css?v=29">
 </head>
 <body>
 
@@ -570,10 +570,21 @@
       </div>
 
       <!-- Visor Inmersivo de la Etapa -->
+      <!-- Visor Inmersivo de la Etapa (2 Columnas: Obra de Arte Completa + Narrativa) -->
       <div class="journey-viewer" id="journeyViewer" data-aos="fade-up" data-aos-delay="200">
-        <div class="journey-viewer__backdrop" id="journeyBackdrop"></div>
-        <div class="journey-viewer__overlay"></div>
+        
+        <!-- Left Column: Obra de Arte Completa sin recortes -->
+        <div class="journey-viewer__art-column">
+          <div class="journey-art-frame">
+            <img id="journeyArtImg" src="img/jesus-miracles.jpg" alt="Obra de Arte Sacro" class="journey-art-img">
+            <div class="journey-art-overlay"></div>
+            <div class="journey-art-badge" id="journeyArtBadge">
+              <i class="fas fa-palette"></i> Obra Sacra en Alta Resolución
+            </div>
+          </div>
+        </div>
 
+        <!-- Right Column: Narrativa, Cita Bíblica y Legado -->
         <div class="journey-viewer__content">
           <div class="journey-viewer__step-badge" id="journeyStepBadge">1. Obras y Milagros</div>
           <h3 class="journey-viewer__title" id="journeyTitle">Sanando el Dolor Humano</h3>
@@ -594,6 +605,7 @@
             <button class="btn btn--primary" id="journeyNextBtn">Siguiente <i class="fas fa-chevron-right"></i></button>
           </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -1044,9 +1056,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
-  <script src="js/data.js?v=28"></script>
+  <script src="js/data.js?v=29"></script>
   <script src="js/firebase-config.js"></script>
-  <script src="js/app.js?v=28"></script>
+  <script src="js/app.js?v=29"></script>
 
 
   <!-- Testimonial Modal Overlay -->
