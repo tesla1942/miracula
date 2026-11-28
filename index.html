@@ -22,7 +22,21 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/styles.css?v=34">
+  <link rel="stylesheet" href="css/styles.css?v=35">
+
+  <!-- Google Translate Global Engine -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'es',
+        includedLanguages: 'es,en,it,pt,fr,de,pl,la,zh-CN,tl,ar,ru,ja,ko,vi,uk,hr,nl,el,he',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'googleTranslateElement');
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
 </head>
 <body>
 
@@ -117,6 +131,34 @@
       </ul>
 
       <div class="navbar__actions">
+
+        <!-- Selector de Idiomas Global -->
+        <div class="lang-selector-wrapper" id="langSelectorWrapper">
+          <button class="lang-selector-btn" id="langSelectorBtn" aria-label="Cambiar idioma">
+            <i class="fas fa-globe"></i>
+            <span id="currentLangLabel">ES</span>
+            <i class="fas fa-chevron-down lang-chevron"></i>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <div class="lang-dropdown__title">Elige tu idioma / Choose language</div>
+            <div class="lang-options">
+              <button class="lang-opt active" data-lang="es"><span>🇪🇸</span> Español</button>
+              <button class="lang-opt" data-lang="en"><span>🇺🇸</span> English</button>
+              <button class="lang-opt" data-lang="it"><span>🇮🇹</span> Italiano</button>
+              <button class="lang-opt" data-lang="pt"><span>🇧🇷</span> Português</button>
+              <button class="lang-opt" data-lang="fr"><span>🇫🇷</span> Français</button>
+              <button class="lang-opt" data-lang="de"><span>🇩🇪</span> Deutsch</button>
+              <button class="lang-opt" data-lang="pl"><span>🇵🇱</span> Polski</button>
+              <button class="lang-opt" data-lang="la"><span>🇻🇦</span> Latina</button>
+              <button class="lang-opt" data-lang="zh-CN"><span>🇨🇳</span> 中文 (Chino)</button>
+              <button class="lang-opt" data-lang="tl"><span>🇵🇭</span> Tagalog</button>
+              <button class="lang-opt" data-lang="ar"><span>🇸🇦</span> العربية (Árabe)</button>
+              <button class="lang-opt" data-lang="ru"><span>🇷🇺</span> Русский</button>
+            </div>
+            <div class="lang-dropdown__more" id="googleTranslateElement"></div>
+          </div>
+        </div>
+
         <button class="navbar__search-btn" id="searchBtn" aria-label="Buscar">
           <i class="fas fa-search"></i>
         </button>
@@ -1056,9 +1098,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
-  <script src="js/data.js?v=34"></script>
+  <script src="js/data.js?v=35"></script>
   <script src="js/firebase-config.js"></script>
-  <script src="js/app.js?v=34"></script>
+  <script src="js/app.js?v=35"></script>
 
 
   <!-- Testimonial Modal Overlay -->

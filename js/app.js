@@ -20,6 +20,7 @@
     initLoader();
     initAOS();
     initNavbar();
+    initLanguageSwitcher();
     initHeroParticles();
     initHeroQuotes();
     initStatsCounters();
@@ -1706,4 +1707,51 @@
 
     // Comienza 2.5s después de cargar la web
     setTimeout(runFullMiracleSequence, 2500);
+  }
+
+
+  // ---- GLOBAL LANGUAGE SWITCHER ----
+  function initLanguageSwitcher() {
+    var wrapper = document.getElementById('langSelectorWrapper');
+    var btn = document.getElementById('langSelectorBtn');
+    var label = document.getElementById('currentLangLabel');
+    var options = document.querySelectorAll('.lang-opt');
+
+    if (!wrapper || !btn) return;
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      wrapper.classList.toggle('open');
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!wrapper.contains(e.target)) {
+        wrapper.classList.remove('open');
+      }
+    });
+
+    function setLanguage(langCode) {
+      var select = document.querySelector('.goog-te-combo');
+      if (select) {
+        select.value = langCode;
+        select.dispatchEvent(new Event('change'));
+      } else {
+        // Fallback using cookie for Google Translate
+        document.cookie = 'googtrans=/es/' + langCode + '; path=/; domain=' + window.location.hostname;
+        document.cookie = 'googtrans=/es/' + langCode + '; path=/;';
+        window.location.reload();
+      }
+      if (label) label.textContent = langCode.toUpperCase();
+      wrapper.classList.remove('open');
+      options.forEach(function (opt) {
+        opt.classList.toggle('active', opt.getAttribute('data-lang') === langCode);
+      });
+    }
+
+    options.forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        var lang = this.getAttribute('data-lang');
+        setLanguage(lang);
+      });
+    });
   }
