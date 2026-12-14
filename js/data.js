@@ -1,13 +1,45 @@
 // ============================================================
-// MIRACULA — Base de Datos de Milagros Eucarísticos
+// SACRED PRAYERS (LATIN & ARAMAIC TRANSLATIONS)
 // ============================================================
+const SACRED_TRANSLATIONS = {
+  la: {
+    name: "Latina",
+    padre_nuestro: {
+      title: "Pater Noster (Latín)",
+      text: "Pater noster, qui es in caelis, sanctificetur nomen tuum. Adveniat regnum tuum. Fiat voluntas tua, sicut in caelo et in terra. Panem nostrum cotidianum da nobis hodie, et dimitte nobis debita nostra sicut et nos dimittimus debitoribus nostris. Et ne nos inducas in tentationem, sed libera nos a malo. Amen."
+    },
+    ave_maria: {
+      title: "Ave Maria (Latín)",
+      text: "Ave Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen."
+    },
+    gloria: {
+      title: "Gloria Patri (Latín)",
+      text: "Gloria Patri, et Filio, et Spiritui Sancto. Sicut erat in principio, et nunc, et semper, et in saecula saeculorum. Amen."
+    }
+  },
+  arc: {
+    name: "Arameo",
+    padre_nuestro: {
+      title: "Abun dbašmayo (Padre Nuestro en Arameo)",
+      text: "Abun dbašmayo, netqadaš šmokh. Tithe malkuthokh. Nehwe sebyonokh aykano dbašmayo oph bar'o. Hab lan laḥmo dsunqonan yawmono. Wašbuq lan ḥawbayn wayḥtohayn aykano doph ḥnan šbaqn lḥayobayn. Wlo ta'lan lnesyuno elo paso lan men bišo. Metul ddilokh hi malkutho wḥaylo wtešbuḥto l'olam 'olmin. Amin."
+    },
+    ave_maria: {
+      title: "Shlomlekh Maryam (Ave María en Arameo)",
+      text: "Shlomlekh Maryam, malyath taybutho, Moran 'amekhi. Mbarakhto at benšé wambarakh hu phiro dkarsekhi Yešua'. Mart Maryam, emeh d-Aloho, sali ḥlopayn ḥatoyé hošo wabsho'ath mawtan. Amin."
+    },
+    gloria: {
+      title: "Shubḥo l-Abo (Gloria en Arameo)",
+      text: "Shubḥo l-Abo wal-Bro wal-Ruḥo d-Qudšo, men 'olam wadamo l-'olam 'olmin. Amin."
+    }
+  }
+};
 
 const MIRACLES_DATA = [
   {
     id: 1, name: "Milagro de Lanciano", year: 750, century: "VIII",
     location: "Lanciano", country: "Italia", countryFlag: "🇮🇹",
     lat: 42.2301, lng: 14.3906,
-    image: "img/miracle-lanciano.jpg",
+    image: "img/miracle-lanciano.webp",
     gradient: "linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 50%, #4a2c6a 100%)",
     icon: "fa-church",
     videoUrl: "https://www.youtube.com/embed/videoseries?list=PLpTxcov2n4Ld2_a29Xo7NqK5hH9sZfL4p",
@@ -27,7 +59,7 @@ const MIRACLES_DATA = [
     id: 2, name: "Milagro de Buenos Aires", year: 1996, century: "XX",
     location: "Buenos Aires", country: "Argentina", countryFlag: "🇦🇷",
     lat: -34.6037, lng: -58.3816,
-    image: "img/miracle-buenosaires.jpg",
+    image: "img/miracle-buenosaires.webp",
     gradient: "linear-gradient(135deg, #0a1628 0%, #1b3a5c 50%, #2c5f8a 100%)",
     icon: "fa-flask",
     videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Buenos+Aires+Bergoglio",
@@ -45,7 +77,7 @@ const MIRACLES_DATA = [
     id: 3, name: "Milagro de Orvieto-Bolsena", year: 1263, century: "XIII",
     location: "Bolsena / Orvieto", country: "Italia", countryFlag: "🇮🇹",
     lat: 42.6441, lng: 11.9859,
-    image: "img/miracle-bolsena.jpg",
+    image: "img/miracle-bolsena.webp",
     gradient: "linear-gradient(135deg, #1a0f0a 0%, #4a2612 50%, #7a3d1a 100%)",
     icon: "fa-landmark",
     videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Bolsena+Orvieto",
@@ -63,7 +95,7 @@ const MIRACLES_DATA = [
     id: 4, name: "Milagro de Santarém", year: 1247, century: "XIII",
     location: "Santarém", country: "Portugal", countryFlag: "🇵🇹",
     lat: 39.2369, lng: -8.6868,
-    image: "img/miracle-santarem.jpg",
+    image: "img/miracle-santarem.webp",
     gradient: "linear-gradient(135deg, #0a1a0f 0%, #1a3a2a 50%, #2a5a3a 100%)",
     icon: "fa-cross",
     videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Santarem+Portugal",
@@ -79,7 +111,7 @@ const MIRACLES_DATA = [
     id: 5, name: "Milagro de Sokółka", year: 2008, century: "XXI",
     location: "Sokółka", country: "Polonia", countryFlag: "🇵🇱",
     lat: 53.4050, lng: 23.4989,
-    image: "img/miracle-sokolka.jpg",
+    image: "img/miracle-sokolka.webp",
     gradient: "linear-gradient(135deg, #0f0a1e 0%, #2a1a4a 50%, #3d2a6a 100%)",
     icon: "fa-microscope",
     videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Sokolka+Polonia",
@@ -98,7 +130,7 @@ const MIRACLES_DATA = [
     id: 6, name: "Milagro de Tixtla", year: 2006, century: "XXI",
     location: "Tixtla de Guerrero", country: "México", countryFlag: "🇲🇽",
     lat: 17.5667, lng: -99.3936,
-    image: "img/miracle-tixtla.jpg",
+    image: "img/miracle-tixtla.webp",
     gradient: "linear-gradient(135deg, #1a0a0a 0%, #3a1a1a 50%, #5a2a2a 100%)",
     icon: "fa-vial",
     videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Tixtla+Guerrero",
@@ -116,7 +148,7 @@ const MIRACLES_DATA = [
     id: 7, name: "Milagro de Ámsterdam", year: 1345, century: "XIV",
     location: "Ámsterdam", country: "Países Bajos", countryFlag: "🇳🇱",
     lat: 52.3676, lng: 4.9041,
-    image: "img/miracle-amsterdam.jpg",
+    image: "img/miracle-amsterdam.webp",
     gradient: "linear-gradient(135deg, #0a1520 0%, #1a3040 50%, #2a4a60 100%)",
     icon: "fa-fire",
     videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Amsterdam",
@@ -132,7 +164,7 @@ const MIRACLES_DATA = [
     id: 8, name: "Milagro de Legnica", year: 2013, century: "XXI",
     location: "Legnica", country: "Polonia", countryFlag: "🇵🇱",
     lat: 51.2070, lng: 16.1619,
-    image: "img/miracle-legnica.jpg",
+    image: "img/miracle-legnica.webp",
     gradient: "linear-gradient(135deg, #0f1a0a 0%, #1a3a1a 50%, #2a5a2a 100%)",
     icon: "fa-dna",
     videoSearch: "https://www.youtube.com/results?search_query=Milagro+Eucaristico+de+Legnica+Polonia",
@@ -157,7 +189,7 @@ const MIRACLES_DATA = [
   "countryFlag": "🇪🇸",
   "lat": 41.1158,
   "lng": -1.4164,
-  "image": "img/miracle-daroca.jpg",
+  "image": "img/miracle-daroca.webp",
   "gradient": "linear-gradient(135deg, #2b1100 0%, #4a2100 50%, #733700 100%)",
   "icon": "fa-shield-halved",
   "videoUrl": "https://www.youtube.com/embed/videoseries?list=PLpTxcov2n4Ld2_a29Xo7NqK5hH9sZfL4p",
@@ -187,7 +219,7 @@ const MIRACLES_DATA = [
   "countryFlag": "🇮🇹",
   "lat": 43.3188,
   "lng": 11.3308,
-  "image": "img/miracle-siena.jpg",
+  "image": "img/miracle-siena.webp",
   "gradient": "linear-gradient(135deg, #1b1a03 0%, #383404 50%, #5a5408 100%)",
   "icon": "fa-bread-slice",
   "videoUrl": "https://www.youtube.com/embed/videoseries?list=PLpTxcov2n4Ld2_a29Xo7NqK5hH9sZfL4p",
@@ -217,7 +249,7 @@ const MIRACLES_DATA = [
   "countryFlag": "🇻🇪",
   "lat": 10.1586,
   "lng": -66.8833,
-  "image": "img/miracle-betania.jpg",
+  "image": "img/miracle-betania.webp",
   "gradient": "linear-gradient(135deg, #02231c 0%, #064034 50%, #0b6352 100%)",
   "icon": "fa-dove",
   "videoUrl": "https://www.youtube.com/embed/videoseries?list=PLpTxcov2n4Ld2_a29Xo7NqK5hH9sZfL4p",
@@ -247,7 +279,7 @@ const MIRACLES_DATA = [
   "countryFlag": "🇮🇳",
   "lat": 8.5241,
   "lng": 76.9366,
-  "image": "img/miracle-chirattakonam.jpg",
+  "image": "img/miracle-chirattakonam.webp",
   "gradient": "linear-gradient(135deg, #240a2b 0%, #3d1449 50%, #602373 100%)",
   "icon": "fa-sun",
   "videoUrl": "https://www.youtube.com/embed/videoseries?list=PLpTxcov2n4Ld2_a29Xo7NqK5hH9sZfL4p",
@@ -371,21 +403,21 @@ const QUIZ_QUESTIONS = [
 const STATS_DATA = { totalMiracles: 163, countries: 44, centuries: 13, scientificallyVerified: 25 };
 
 const HERO_QUOTES = [
-  { text: "Las estrellas también lloran, pero nunca pierden su luz.", author: "Mensaje de Esperanza para el Alma" },
   { text: "La Eucaristía es mi autopista al Cielo.", author: "San Carlo Acutis" },
-  { text: "La medida del amor es amar sin medida.", author: "San Agustín" },
   { text: "¡No tengan miedo! Abran de par en par las puertas a Cristo.", author: "San Juan Pablo II" },
   { text: "Reza, ten fe y no te preocupes. La preocupación es inútil, Dios es misericordioso.", author: "San Padre Pío de Pietrelcina" },
+  { text: "La paz comienza con una sonrisa.", author: "Santa Teresa de Calcuta" },
   { text: "Para mí, la oración es un impulso del corazón, una simple mirada lanzada hacia el cielo.", author: "Santa Teresita del Niño Jesús" },
-  { text: "La tristeza mira hacia abajo; la alegría mira hacia arriba; la fe mira hacia adelante.", author: "San Juan Bosco" },
-  { text: "Comienza haciendo lo que es necesario, después lo que es posible y de repente estarás haciendo lo imposible.", author: "San Francisco de Asís" },
-  { text: "Si tú lo quieres, Jesús, yo también lo quiero.", author: "Beata Chiara Luce Badano" },
-  { text: "No podemos hacer grandes cosas en esta vida, solo cosas pequeñas con un gran amor.", author: "Santa Teresa de Calcuta" },
-  { text: "Todos nacen como originales, pero muchos mueren como fotocopias.", author: "San Carlo Acutis" },
-  { text: "Jesús, en ti confío.", author: "Santa Faustina Kowalska" },
-  { text: "Vivir sin fe, sin un patrimonio que defender, sin sostener una lucha por la verdad, no es vivir sino arrastrar la vida.", author: "San Pier Giorgio Frassati" },
-  { text: "El amor es la única fuerza capaz de transformar a un enemigo en amigo.", author: "San Maximiliano Kolbe" },
-  { text: "Estar siempre cerca de Jesús, ese es mi plan de vida.", author: "San Carlo Acutis" }
+  { text: "Nos hiciste, Señor, para ti, y nuestro corazón está inquieto hasta que descanse en ti.", author: "San Agustín de Hipona" },
+  { text: "Comienza haciendo lo necesario, luego lo que es posible y de pronto harás lo imposible.", author: "San Francisco de Asís" },
+  { text: "La alegría, el estudio y la piedad: es el mejor programa para hacerte feliz.", author: "San Juan Bosco" },
+  { text: "Jesús, en Ti confío.", author: "Santa Faustina Kowalska" },
+  { text: "Para aquel que tiene fe, ninguna explicación es necesaria; para el que no tiene fe, ninguna es posible.", author: "Santo Tomás de Aquino" },
+  { text: "Si Tú lo quieres, Jesús, yo también lo quiero.", author: "Beata Chiara Luce Badano" },
+  { text: "Hacia la cima: cuanto más alto lleguemos, mejor escucharemos la voz de Cristo.", author: "Beato Pier Giorgio Frassati" },
+  { text: "En todo amar y servir.", author: "San Ignacio de Loyola" },
+  { text: "Solo Dios basta.", author: "Santa Teresa de Jesús" },
+  { text: "Las estrellas también lloran, pero nunca pierden su luz.", author: "Mensaje de Esperanza para el Alma" }
 ];
 
 
@@ -400,7 +432,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: true,
-    image: "img/carlo-acutis.jpg",
+    image: "img/carlo-acutis.webp",
     icon: "fa-laptop-code",
     desc: "Programador, gamer y primer santo millennial. Catalogó los milagros eucarísticos del mundo.",
     tag: "Patrón de Internet"
@@ -413,7 +445,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: true,
-    image: "img/pier-giorgio.jpg",
+    image: "img/pier-giorgio.webp",
     icon: "fa-mountain",
     desc: "Deportista, alpinista y defensor de los pobres. Su lema: «Verso l'alto» — ¡Hacia lo alto!",
     tag: "Hombre de las Bienaventuranzas"
@@ -426,7 +458,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: true,
-    image: "img/teresita.jpg",
+    image: "img/teresita.webp",
     icon: "fa-heart",
     desc: "Doctora de la Iglesia a los 24 años. Enseñó el «caminito» de amor y confianza en Dios.",
     tag: "Doctora de la Iglesia"
@@ -439,7 +471,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: true,
-    image: "img/domingo-savio.jpg",
+    image: "img/domingo-savio.webp",
     icon: "fa-star",
     desc: "Alumno de San Juan Bosco. A los 15 años dijo: «Antes morir que pecar».",
     tag: "Santo Adolescente"
@@ -452,7 +484,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: true,
-    image: "img/bernadette.jpg",
+    image: "img/bernadette.webp",
     icon: "fa-pray",
     desc: "La Virgen María se le apareció 18 veces en Lourdes. Su cuerpo permanece incorrupto.",
     tag: "Visionaria de Lourdes"
@@ -465,7 +497,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: false,
-    image: "img/juan-diego.jpg",
+    image: "img/juan-diego.webp",
     icon: "fa-image",
     desc: "La Virgen de Guadalupe se le apareció y dejó su imagen milagrosamente impresa en su tilma.",
     tag: "La Tilma Milagrosa"
@@ -478,7 +510,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: true,
-    image: "img/jose-sanchez.jpg",
+    image: "img/jose-sanchez.webp",
     icon: "fa-cross",
     desc: "Mártir cristero a los 14 años. Murió gritando «¡Viva Cristo Rey!» antes de renunciar a su fe.",
     tag: "Mártir de 14 años"
@@ -491,7 +523,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: true,
-    image: "img/maria-goretti.jpg",
+    image: "img/maria-goretti.webp",
     icon: "fa-dove",
     desc: "Mártir de la pureza a los 11 años. Perdonó a su agresor en su lecho de muerte.",
     tag: "Mártir de la Pureza"
@@ -504,7 +536,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: true,
-    image: "img/tarcisio.jpg",
+    image: "img/tarcisio.webp",
     icon: "fa-bread-slice",
     desc: "Joven acólito que dio su vida protegiendo la Eucaristía para llevarla a los prisioneros.",
     tag: "Mártir de la Eucaristía"
@@ -517,7 +549,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: false,
-    image: "img/juan-pablo-ii.jpg",
+    image: "img/juan-pablo-ii.webp",
     icon: "fa-globe",
     desc: "Fundador de las Jornadas Mundiales de la Juventud. «¡No tengan miedo de abrir las puertas a Cristo!»",
     tag: "El Papa de los Jóvenes"
@@ -530,7 +562,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: false,
-    image: "img/teresa-calcuta.jpg",
+    image: "img/teresa-calcuta.webp",
     icon: "fa-hands-helping",
     desc: "Dedicó su vida a los más pobres entre los pobres y fundó las Misioneras de la Caridad.",
     tag: "Madre de los Pobres"
@@ -543,7 +575,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: false,
-    image: "img/padre-pio.jpg",
+    image: "img/padre-pio.webp",
     icon: "fa-church",
     desc: "Llevó los estigmas de Cristo durante 50 años. Pasaba hasta 16 horas diarias confesando.",
     tag: "Apóstol del Confesionario"
@@ -556,7 +588,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: true,
-    image: "img/francisco-asis.jpg",
+    image: "img/francisco-asis.webp",
     icon: "fa-leaf",
     desc: "Dejó las riquezas en su juventud para seguir el Evangelio con alegría y humildad.",
     tag: "El Poverello de Asís"
@@ -569,7 +601,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: false,
-    image: "img/juan-bosco.jpg",
+    image: "img/juan-bosco.webp",
     icon: "fa-users",
     desc: "Fundador de los Salesianos. Dedicó toda su vida a rescatar y educar a jóvenes vulnerables.",
     tag: "Padre de la Juventud"
@@ -582,7 +614,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: true,
-    image: "img/faustina.jpg",
+    image: "img/faustina.webp",
     icon: "fa-sun",
     desc: "Recibió las revelaciones de la Divina Misericordia: «Jesús, en Ti confío».",
     tag: "Divina Misericordia"
@@ -595,7 +627,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: false,
-    image: "img/kolbe.jpg",
+    image: "img/kolbe.webp",
     icon: "fa-shield-heart",
     desc: "Entregó voluntariamente su vida en Auschwitz para salvar a un padre de familia.",
     tag: "Mártir de la Caridad"
@@ -608,7 +640,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: true,
-    image: "img/kateri.jpg",
+    image: "img/kateri.webp",
     icon: "fa-feather",
     desc: "Primera santa indígena de América del Norte. Murió a los 24 años tras una vida de profunda oración.",
     tag: "Lirio de los Mohawks"
@@ -621,7 +653,7 @@ const SAINTS_DATA = [
     status: "canonized",
     statusLabel: "✨ Canonizado",
     youth: false,
-    image: "img/oscar-romero.jpg",
+    image: "img/oscar-romero.webp",
     icon: "fa-bullhorn",
     desc: "Arzobispo mártir asesinado mientras celebraba la Eucaristía por defender a los humildes.",
     tag: "Voz de los Sin Voz"
@@ -636,7 +668,7 @@ const SAINTS_DATA = [
     status: "pending",
     statusLabel: "🕊️ Beato · En Proceso",
     youth: false,
-    image: "img/jose-gregorio.jpg",
+    image: "img/jose-gregorio.webp",
     icon: "fa-stethoscope",
     desc: "El «Médico de los Pobres». Atendía gratis a los enfermos humildes y unía la ciencia con la fe.",
     tag: "Médico de los Pobres"
@@ -649,7 +681,7 @@ const SAINTS_DATA = [
     status: "pending",
     statusLabel: "🕊️ Beata · En Proceso",
     youth: true,
-    image: "img/chiara-badano.jpg",
+    image: "img/chiara-badano.webp",
     icon: "fa-sun",
     desc: "Joven deportista que ofreció su enfermedad con una sonrisa hasta los 19 años: «Si Tú lo quieres, Jesús, yo también».",
     tag: "Luz para los Jóvenes"
@@ -662,7 +694,7 @@ const SAINTS_DATA = [
     status: "pending",
     statusLabel: "🕊️ Beata · En Proceso",
     youth: true,
-    image: "img/sandra-sabattini.jpg",
+    image: "img/sandra-sabattini.webp",
     icon: "fa-ring",
     desc: "Estudiante de medicina y primera novia beatificada. Ayudaba a jóvenes con adicciones.",
     tag: "Joven Universitaria"
@@ -675,7 +707,7 @@ const SAINTS_DATA = [
     status: "pending",
     statusLabel: "🕊️ Beata · En Proceso",
     youth: true,
-    image: "img/laura-vicuna.jpg",
+    image: "img/laura-vicuna.webp",
     icon: "fa-seedling",
     desc: "Ofreció su joven vida a los 12 años por la conversión de su madre.",
     tag: "Beata Adolescente"
@@ -688,7 +720,7 @@ const SAINTS_DATA = [
     status: "pending",
     statusLabel: "🕊️ Beata · En Proceso",
     youth: true,
-    image: "img/imelda.jpg",
+    image: "img/imelda.webp",
     icon: "fa-bread-slice",
     desc: "A los 11 años la Hostia consagrada descendió milagrosamente hasta ella. Patrona de la Primera Comunión.",
     tag: "Milagro de Comunión"
@@ -701,7 +733,7 @@ const SAINTS_DATA = [
     status: "pending",
     statusLabel: "🕊️ Beata · En Proceso",
     youth: true,
-    image: "img/pauline-jaricot.jpg",
+    image: "img/pauline-jaricot.webp",
     icon: "fa-globe-americas",
     desc: "A los 19 años fundó las Obras Misionales Pontificias y el Rosario Viviente.",
     tag: "Fundadora Misionera"
@@ -714,7 +746,7 @@ const SAINTS_DATA = [
     status: "pending",
     statusLabel: "🕊️ Sierva de Dios · En Proceso",
     youth: true,
-    image: "img/chiara-corbella.jpg",
+    image: "img/chiara-corbella.webp",
     icon: "fa-baby",
     desc: "Joven madre de 28 años que pospuso su tratamiento contra el cáncer para salvar la vida de su hijo.",
     tag: "Testimonio de Amor"
@@ -727,7 +759,7 @@ const SAINTS_DATA = [
     status: "pending",
     statusLabel: "🕊️ Venerable · En Proceso",
     youth: true,
-    image: "img/matteo-farina.jpg",
+    image: "img/matteo-farina.webp",
     icon: "fa-guitar",
     desc: "Joven músico de rock y estudiante que vivió su fe con alegría hasta los 18 años.",
     tag: "Músico y Joven"
@@ -740,7 +772,7 @@ const SAINTS_DATA = [
     status: "pending",
     statusLabel: "🕊️ Siervo de Dios · En Proceso",
     youth: true,
-    image: "img/guido-schaffer.jpg",
+    image: "img/guido-schaffer.webp",
     icon: "fa-water",
     desc: "Médico, surfista y seminarista que atendía gratis a personas en situación de calle en Río.",
     tag: "El Ángel Surfista"
@@ -753,7 +785,7 @@ const SAINTS_DATA = [
     status: "pending",
     statusLabel: "🕊️ Siervo de Dios · En Proceso",
     youth: false,
-    image: "img/black-elk.jpg",
+    image: "img/black-elk.webp",
     icon: "fa-feather-alt",
     desc: "Líder espiritual lakota que se convirtió en catequista y evangelizó a cientos de personas.",
     tag: "Catequista Lakota"
@@ -763,11 +795,11 @@ const SAINTS_DATA = [
 // Velas Virtuales Iniciales para el Altar de Oración
 const INITIAL_CANDLES = [
   { id: 1, author: "Camila M.", prayer: "Por mi salud mental y para superar los ataques de ansiedad en la universidad.", date: "Hoy", prayers: 42 },
-  { id: 2, author: "Mateo R.", prayer: "Por la recuperación de mi mamá y para que nuestra familia no pierda la esperanza.", date: "Hoy", prayers: 89 },
+  { id: 2, type: "rosary", author: "Mateo R.", prayer: "Por la recuperación de mi mamá y para que nuestra familia no pierda la esperanza.", date: "Hoy", prayers: 89 },
   { id: 3, author: "Anónimo", prayer: "«Las estrellas también lloran, pero nunca pierden su luz». Por todos los jóvenes con depresión.", date: "Ayer", prayers: 156 },
-  { id: 4, author: "Sofía G.", prayer: "Para que Dios ilumine mi vocación y encuentre mi verdadero camino.", date: "Ayer", prayers: 34 },
+  { id: 4, type: "rosary", author: "Sofía G.", prayer: "Para que Dios ilumine mi vocación y encuentre mi verdadero camino.", date: "Ayer", prayers: 34 },
   { id: 5, author: "Lucas B.", prayer: "Agradeciendo a Dios por darme fuerzas para superar una adicción.", date: "Hace 2 días", prayers: 112 },
-  { id: 6, author: "Valentina P.", prayer: "Por la paz en mi hogar y por mis hermanos que están lejos de Dios.", date: "Hace 3 días", prayers: 67 }
+  { id: 6, type: "rosary", author: "Valentina P.", prayer: "Por la paz en mi hogar y por mis hermanos que están lejos de Dios.", date: "Hace 3 días", prayers: 67 }
 ];
 
 // Datos del Test Interactivo: "¿Qué Santo se Parece a Ti?"
@@ -815,7 +847,7 @@ const JESUS_JOURNEY_DATA = [
     icon: "fa-hands-holding-heart",
     title: "Sanando el Dolor Humano",
     subtitle: "Durante 3 años caminó entre los marginados secando lágrimas y devolviendo la vida",
-    image: "img/jesus-miracles.jpg",
+    image: "img/jesus-miracles.webp",
     verse: "«Los ciegos ven, los cojos andan, los leprosos son limpiados, los sordos oyen, los muertos son resucitados y a los pobres se les anuncia el Evangelio.» — Lucas 7:22",
     description: "Jesús no vino a juzgar al mundo, sino a rescatarlo. Tocó a los leprosos que nadie quería tocar, devolvió la vista a quienes vivían en tinieblas, multiplicó los panes para quienes tenían hambre y calmó tempestades violentas con solo su palabra. Cada milagro fue una caricia de Dios para recordarnos que nadie en este mundo está solo ni olvidado.",
     legacy: "🕊️ Lo que nos dejó: La certeza de que tu dolor no es indiferente a Dios. Cuando sufres, lloras o estás enfermo, Él está más cerca que nunca para sostenerte."
@@ -827,7 +859,7 @@ const JESUS_JOURNEY_DATA = [
     icon: "fa-mountain-sun",
     title: "Las Bienaventuranzas del Reino",
     subtitle: "La revolución de amor más profunda de la historia humana",
-    image: "img/jesus-sermon.jpg",
+    image: "img/jesus-sermon.webp",
     verse: "«Bienaventurados los que lloran, porque ellos recibirán consolación... Bienaventurados los de limpio corazón, porque ellos verán a Dios.» — Mateo 5",
     description: "Jesús transformó para siempre la lógica humana. Mientras el mundo premiaba el dinero, la fuerza y la apariencia, Jesús declaró dichosos a los humildes, a los compasivos, a los perseguidos por la justicia y a quienes buscan la paz. Nos enseñó el perdón incondicional (perdonar 70 veces 7) y nos regaló la oración del Padre Nuestro.",
     legacy: "✨ Lo que nos dejó: Una brújula eterna: amar sin condiciones, no guardar rencor, perdonar de corazón y vivir con un alma libre de odio y amargura."
@@ -839,7 +871,7 @@ const JESUS_JOURNEY_DATA = [
     icon: "fa-sun",
     title: "El Rostro Divino en el Monte Tabor",
     subtitle: "La gloria eterna que espera a quienes confían en Dios",
-    image: "img/jesus-transfiguration.jpg",
+    image: "img/jesus-transfiguration.webp",
     verse: "«Y se transfiguró delante de ellos, y resplandeció su rostro como el sol, y sus vestidos se hicieron blancos como la luz.» — Mateo 17:2",
     description: "Subiendo al monte con Pedro, Santiago y Juan, Jesús les reveló por un instante su gloria divina increada. Junto a Moisés y Elías, la voz del Padre resonó desde la nube luminosa: «Este es mi Hijo amado, en quien tengo complacencia; a Él oíd». Les mostró que la Cruz no es el final de la historia, sino el umbral de una luz que jamás se apaga.",
     legacy: "⭐ Lo que nos dejó: La promesa de que la belleza de Dios disipará toda oscuridad terrenal. Quien sigue a Cristo participará de su misma gloria celestial."
@@ -851,7 +883,7 @@ const JESUS_JOURNEY_DATA = [
     icon: "fa-hand-holding-droplet",
     title: "El Rey que se arrodilló a Servir",
     subtitle: "«Si yo, el Señor y el Maestro, he lavado vuestros pies, vosotros también debéis lavaros los pies los unos a los otros»",
-    image: "img/jesus-washing-feet.jpg",
+    image: "img/jesus-washing-feet.webp",
     verse: "«Pues si yo, el Señor y el Maestro, he lavado vuestros pies, vosotros también debéis lavaros los pies unos a otros. Porque ejemplo os he dado.» — Juan 13:14-15",
     description: "Antes de cenar, Jesús tomó una toalla, echó agua en un lebrillo y se arrodilló a lavar los pies polvorientos de sus doce apóstoles, incluso los de Judas Iscariote sabiendo que lo traicionaría. El Creador del universo nos enseñó que la verdadera grandeza en este mundo no está en mandar ni en presumir poder, sino en agacharse para levantar y servir al prójimo con ternura.",
     legacy: "💧 Lo que nos dejó: El mandamiento de la humildad sincera. Servir con amor cura el orgullo y abre de par en par las puertas del cielo."
@@ -863,7 +895,7 @@ const JESUS_JOURNEY_DATA = [
     icon: "fa-bread-slice",
     title: "La Institución de la Eucaristía",
     subtitle: "Dios decide quedarse para siempre en un pedazo de pan consagrado",
-    image: "img/jesus-last-supper.jpg",
+    image: "img/jesus-last-supper.webp",
     verse: "«Tomad, comed; esto es mi cuerpo... Esta es mi sangre del nuevo pacto... Haced esto en memoria mía.» — Mateo 26:26 / Lucas 22:19",
     description: "Sabiendo que su hora se acercaba y que sería entregado, Jesús no huyó: nos dejó el don más sublime del universo: su Presencia Real en la Sagrada Eucaristía. Cada milagro eucarístico catalogado por San Carlo Acutis (como Lanciano y Buenos Aires) es la prueba científica viva de esta noche santa.",
     legacy: "🥖 Lo que nos dejó: El alimento que da vida eterna. No estamos huérfanos: Jesús está verdaderamente vivo esperándote en cada Sagrario del mundo."
@@ -875,7 +907,7 @@ const JESUS_JOURNEY_DATA = [
     icon: "fa-cloud-moon",
     title: "Sudor de Sangre en el Huerto",
     subtitle: "«Padre mío, si es posible, pase de mí esta copa; pero no sea como yo quiero, sino como tú»",
-    image: "img/jesus-gethsemane.jpg",
+    image: "img/jesus-gethsemane.webp",
     verse: "«Y estando en agonía, oraba más intensamente; y era su sudor como grandes gotas de sangre que caían hasta la tierra.» — Lucas 22:44",
     description: "En la oscuridad del huerto de los Olivos, Jesús experimentó la soledad absoluta, el peso del pecado de la humanidad y el miedo a la tortura inminente. Sudó gotas de sangre (hematidrosis médica real). En su mayor angustia, no se rebeló: se arrodilló y se abandonó enteramente en las manos del Padre.",
     legacy: "🌿 Lo que nos dejó: El refugio para tus noches más oscuras. Cuando sientas que no puedes más y la angustia te ahogue, Jesús sabe exactamente lo que sientes porque Él ya estuvo allí."
@@ -887,7 +919,7 @@ const JESUS_JOURNEY_DATA = [
     icon: "fa-arrows-split-up-and-left",
     title: "Jesús entre los Dos Ladrones",
     subtitle: "«Hoy mismo estarás conmigo en el Paraíso»",
-    image: "img/jesus-three-crosses.jpg",
+    image: "img/jesus-three-crosses.webp",
     verse: "«Jesús le dijo: De cierto te digo que hoy estarás conmigo en el paraíso.» — Lucas 23:43",
     description: "En el Gólgota alzaron tres cruces. A la izquierda Gestas se burlaba; a la derecha Dimas (el Buen Ladrón), reconociendo sus faltas, miró a Jesús y le suplicó: «Acuérdate de mí cuando vengas en tu reino». Con solo una mirada arrepentida al borde de la muerte, Jesús le regaló la vida eterna al instante.",
     legacy: "🔑 Lo que nos dejó: Nunca es tarde para Dios. No importa cuán lejos te hayas ido ni los errores que hayas cometido: si te vuelves a Cristo con un corazón sincero, su misericordia te rescata al segundo."
@@ -899,7 +931,7 @@ const JESUS_JOURNEY_DATA = [
     icon: "fa-cross",
     title: "«Consumado Es»: El Sacrificio de Amor",
     subtitle: "«Nadie tiene mayor amor que este: que uno ponga la vida por sus amigos»",
-    image: "img/jesus-cross.jpg",
+    image: "img/jesus-cross.webp",
     verse: "«Padre, perdónalos, porque no saben lo que hacen... Padre, en tus manos encomiendo mi espíritu.» — Lucas 23:34, 46",
     description: "Clavado de pies y manos al madero durante tres horas agonizantes, hasta su último suspiro fue para perdonar: perdonó a sus verdugos, nos entregó a la Virgen María como Madre nuestra («Ahí tienes a tu Madre») y expiró diciendo: «Todo está cumplido». Entregó su vida voluntariamente para pagar la deuda que nosotros no podíamos pagar.",
     legacy: "✝️ Lo que nos dejó: El perdón total de tus culpas. Tu vida tiene un valor infinito porque Dios mismo derramó hasta la última gota de su sangre por ti."
@@ -911,7 +943,7 @@ const JESUS_JOURNEY_DATA = [
     icon: "fa-monument",
     title: "La Piedra Sellada y la Espera",
     subtitle: "El silencio sagrado del Sábado Santo",
-    image: "img/jesus-entombment.jpg",
+    image: "img/jesus-entombment.webp",
     verse: "«Y envolviéndolo en una sábana limpia, lo puso en su sepulcro nuevo, que había labrado en la peña; y rodando una gran piedra, se fue.» — Mateo 27:59-60",
     description: "José de Arimatea y Nicodemo bajaron el cuerpo destrozado de la Cruz, lo ungieron con mirra y áloes y lo envolvieron en el lienzo de lino sagrado (la Sábana Santa conservada en Turín). Rodaron una inmensa piedra sellada custodiada por soldados romanos. Parecía la derrota definitiva del bien, pero en el silencio de la tierra, la luz se preparaba para estallar.",
     legacy: "🕯️ Lo que nos dejó: La fe en las esperas. Aunque hoy parezca que todo está sepultado y sin solución, Dios está obrando en secreto el milagro más grande."
@@ -923,7 +955,7 @@ const JESUS_JOURNEY_DATA = [
     icon: "fa-sun",
     title: "¡Ha Resucitado! La Tumba está Vacía",
     subtitle: "La muerte fue derrotada para siempre",
-    image: "img/jesus-resurrection.jpg",
+    image: "img/jesus-resurrection.webp",
     verse: "«¿Por qué buscáis entre los muertos al que vive? No está aquí, ¡ha resucitado!» — Lucas 24:5-6",
     description: "Al amanecer del tercer día la pesada piedra rodó. Jesús resucitó victorioso con su cuerpo glorioso. Su Resurrección confirma que Él es el Dios de la Vida y que el sufrimiento humano terrenal no es un callejón sin salida, sino el preludio a la felicidad eterna junto a Él.",
     legacy: "🌅 Lo que nos dejó: La victoria final sobre el miedo, la muerte y el dolor. «Yo estoy con vosotros todos los días hasta el fin del mundo». ¡Cristo vive!"
@@ -933,7 +965,7 @@ const JESUS_JOURNEY_DATA = [
 const TESTIMONIALS_DATA = [
   {
     id: "matheus-brazil",
-    image: "img/witness-matheus.jpg",
+    image: "img/witness-matheus.webp",
     person: "Matheus Vianna",
     age: "4 años (al momento del milagro)",
     country: "Brasil",
@@ -949,7 +981,7 @@ const TESTIMONIALS_DATA = [
   },
   {
     id: "valeria-costarica",
-    image: "img/witness-valeria.jpg",
+    image: "img/witness-valeria.webp",
     person: "Valeria Valverde",
     age: "21 años (Estudiante)",
     country: "Costa Rica / Italia",
@@ -965,7 +997,7 @@ const TESTIMONIALS_DATA = [
   },
   {
     id: "dr-zugibe-buenosaires",
-    image: "img/witness-zugibe.jpg",
+    image: "img/witness-zugibe.webp",
     person: "Dr. Frederick Zugibe",
     age: "Cardiólogo Forense Jefe de Columbia University",
     country: "Estados Unidos / Argentina",
@@ -981,7 +1013,7 @@ const TESTIMONIALS_DATA = [
   },
   {
     id: "chiara-badano-testimonio",
-    image: "img/witness-alessio.jpg",
+    image: "img/witness-alessio.webp",
     person: "Familia de Alessio",
     age: "Joven de 18 años",
     country: "Italia",
@@ -997,7 +1029,7 @@ const TESTIMONIALS_DATA = [
   },
   {
     id: "consuelo-padrepio",
-    image: "img/witness-consuelo.jpg",
+    image: "img/witness-consuelo.webp",
     person: "Consuelo Morales",
     age: "Madre de familia",
     country: "España",
@@ -1013,7 +1045,7 @@ const TESTIMONIALS_DATA = [
   },
   {
   "id": "floribeth-costarica",
-  "image": "img/witness-floribeth.jpg",
+  "image": "img/witness-floribeth.webp",
   "person": "Floribeth Mora Díaz",
   "age": "50 años",
   "country": "Costa Rica",
@@ -1029,7 +1061,7 @@ const TESTIMONIALS_DATA = [
 },
   {
   "id": "lucas-fatima",
-  "image": "img/witness-lucas.jpg",
+  "image": "img/witness-lucas.webp",
   "person": "Lucas Batista",
   "age": "5 años (al momento del milagro)",
   "country": "Brasil",
@@ -1045,7 +1077,7 @@ const TESTIMONIALS_DATA = [
 },
   {
   "id": "dr-castanon-investigador",
-  "image": "img/witness-castanon.jpg",
+  "image": "img/witness-castanon.webp",
   "person": "Dr. Ricardo Castañón Gómez",
   "age": "Doctor en Psicología Clínica y Neuropsicología",
   "country": "Bolivia / Internacional",
@@ -1250,5 +1282,113 @@ const DAILY_VERSES = [
     quote: "«He aquí que yo estoy con vosotros todos los días, hasta el fin del mundo. Amén.»",
     reference: "Mateo 28:20",
     theme: "Presencia Perpetua"
+  }
+];
+
+// ============================================================
+// SANTO ROSARIO INTERACTIVO (MISTERIOS POR DÍA)
+// ============================================================
+const ROSARY_MYSTERIES = {
+  gozosos: {
+    name: "Misterios Gozosos",
+    days: "Lunes y Sábado",
+    description: "La Encarnación del Hijo de Dios y los primeros años de Jesús",
+    mysteries: [
+      { num: 1, title: "La Anunciación del Ángel a María", fruit: "Humildad", quote: "«He aquí la esclava del Señor; hágase en mí según tu palabra.» — Lucas 1:38" },
+      { num: 2, title: "La Visitación de María a Santa Isabel", fruit: "Caridad y Servicio", quote: "«¡Bendita tú entre las mujeres y bendito el fruto de tu vientre!» — Lucas 1:42" },
+      { num: 3, title: "El Nacimiento de Jesús en Belén", fruit: "Desprendimiento", quote: "«Y dio a luz a su hijo primogénito, y lo envolvió en pañales y lo acostó en un pesebre.» — Lucas 2:7" },
+      { num: 4, title: "La Presentación del Niño Jesús en el Templo", fruit: "Pureza y Obediencia", quote: "«Luz para revelación a los gentiles y gloria de tu pueblo Israel.» — Lucas 2:32" },
+      { num: 5, title: "El Niño Jesús Perdido y Hallado en el Templo", fruit: "Buscar siempre a Dios", quote: "«¿No sabíais que en los asuntos de mi Padre me es necesario estar?» — Lucas 2:49" }
+    ]
+  },
+  luminosos: {
+    name: "Misterios Luminosos",
+    days: "Jueves",
+    description: "La Vida Pública y Revelación de Jesucristo",
+    mysteries: [
+      { num: 1, title: "El Bautismo de Jesús en el Jordán", fruit: "Apertura al Espíritu Santo", quote: "«Este es mi Hijo amado, en quien tengo complacencia.» — Mateo 3:17" },
+      { num: 2, title: "La Autorrevelación en las Bodas de Caná", fruit: "Confianza en María", quote: "«Haced todo lo que Él os diga.» — Juan 2:5" },
+      { num: 3, title: "El Anuncio del Reino de Dios y la Conversión", fruit: "Arrepentimiento sincero", quote: "«El tiempo se ha cumplido y el reino de Dios se ha acercado; convertíos y creed.» — Marcos 1:15" },
+      { num: 4, title: "La Transfiguración en el Monte Tabor", fruit: "Deseo de santidad", quote: "«Y resplandeció su rostro como el sol, y sus vestidos se hicieron blancos.» — Mateo 17:2" },
+      { num: 5, title: "La Institución de la Sagrada Eucaristía", fruit: "Amor ardiente al Santísimo", quote: "«Tomad, comed; esto es mi cuerpo... Haced esto en memoria mía.» — Mateo 26:26" }
+    ]
+  },
+  dolorosos: {
+    name: "Misterios Dolorosos",
+    days: "Martes y Viernes",
+    description: "La Pasión, Entrega y Muerte redentora de Cristo",
+    mysteries: [
+      { num: 1, title: "La Oración y Agonía en Getsemaní", fruit: "Dolor por los pecados", quote: "«Padre, si quieres, pasa de mí esta copa; pero no se haga mi voluntad, sino la tuya.» — Lucas 22:42" },
+      { num: 2, title: "La Flagelación del Señor en la Columna", fruit: "Mortificación de los sentidos", quote: "«Él fue herido por nuestras rebeliones, molido por nuestros pecados.» — Isaías 53:5" },
+      { num: 3, title: "La Coronación de Espinas", fruit: "Humildad frente a las burlas", quote: "«Y pusieron sobre su cabeza una corona tejida de espinas, y una caña en su mano derecha.» — Mateo 27:29" },
+      { num: 4, title: "Jesús con la Cruz a Cuestas al Calvario", fruit: "Paciencia en las cruces diarias", quote: "«Y cargando su cruz, salió al lugar llamado de la Calavera.» — Juan 19:17" },
+      { num: 5, title: "La Crucifixión y Muerte de Nuestro Señor", fruit: "Perdón y amor sacrificial", quote: "«Padre, en tus manos encomiendo mi espíritu.» — Lucas 23:46" }
+    ]
+  },
+  gloriosos: {
+    name: "Misterios Gloriosos",
+    days: "Miércoles y Domingo",
+    description: "La Victoria sobre la muerte y la Gloria del Cielo",
+    mysteries: [
+      { num: 1, title: "La Triunfante Resurrección de Jesús", fruit: "Fe viva y esperanza", quote: "«No está aquí, porque ha resucitado, como dijo.» — Mateo 28:6" },
+      { num: 2, title: "La Ascensión del Señor a los Cielos", fruit: "Anhelo del Paraíso", quote: "«Fue alzado, y le recibió una nube que le ocultó de sus ojos.» — Hechos 1:9" },
+      { num: 3, title: "La Venida del Espíritu Santo en Pentecostés", fruit: "Celo apostólico y amor", quote: "«Y se les aparecieron lenguas repartidas, como de fuego.» — Hechos 2:3" },
+      { num: 4, title: "La Asunción de la Virgen María en cuerpo y alma", fruit: "Gracia de una santa muerte", quote: "«¡Quién es esta que sube del desierto, apoyada sobre su amado!» — Cantar 8:5" },
+      { num: 5, title: "La Coronación de María como Reina del Universo", fruit: "Confianza filial en la Madre", quote: "«Una gran señal apareció en el cielo: una mujer vestida del sol, con la luna debajo de sus pies.» — Apocalipsis 12:1" }
+    ]
+  }
+};
+
+// ============================================================
+// CONSEJO DEL CIELO / CARTA DE LOS SANTOS PARA HOY
+// ============================================================
+const HEAVEN_LETTERS_DATA = [
+  {
+    saint: "San Carlo Acutis",
+    topic: "Cuando sientas que eres una copia o no encajas",
+    avatar: "img/carlo-acutis.webp",
+    counsel: "«No busques la aprobación vacía de las redes sociales. Dios no te creó para ser una fotocopia de nadie; te pensó como una obra maestra irrepetible. Apaga el ruido del teléfono 10 minutos, ve al Sagrario y habla con Jesús cara a cara. Él es el único que nunca te decepcionará.»",
+    badge: "Para Jóvenes Auténticos",
+    verse: "Salmo 139:14"
+  },
+  {
+    saint: "San Padre Pío",
+    topic: "Cuando la ansiedad o el futuro te quiten la paz",
+    avatar: "img/padre-pio.webp",
+    counsel: "«Hijo mío, reza, ten fe y no te preocupes. La angustia no soluciona el mañana y arruina la paz de hoy. Pon tus estudios, tus problemas y tu familia en el Corazón de Jesús, y camina tranquilo. La mano de Dios te sostiene con más fuerza de lo que imaginas.»",
+    badge: "Paz en la Ansiedad",
+    verse: "1 Pedro 5:7"
+  },
+  {
+    saint: "Beata Chiara Luce Badano",
+    topic: "Cuando las cosas no salgan como planeabas o sientas dolor",
+    avatar: "img/chiara-badano.webp",
+    counsel: "«A veces los planes se rompen y la cruz pesa. En esos momentos no preguntes '¿por qué a mí?', sino mira a Jesús y dile con una sonrisa: 'Si tú lo quieres, Jesús, yo también lo quiero'. Verás cómo el dolor se convierte en una luz radiante que nadie puede apagar.»",
+    badge: "Fuerza en la Dificultad",
+    verse: "Romanos 8:28"
+  },
+  {
+    saint: "San Juan Bosco",
+    topic: "Para cuando sientas tristeza o desánimo",
+    avatar: "img/juan-bosco.webp",
+    counsel: "«¡Alégrate! El demonio le teme a la gente alegre. No dejes que la tristeza se instale en tu corazón. Haz el bien, sonríe a tus amigos, cumple tus deberes con entusiasmo y recuerda: para ser santo no necesitas caras largas, necesitas amar mucho.»",
+    badge: "Alegría Salesiana",
+    verse: "Filipenses 4:4"
+  },
+  {
+    saint: "San Pier Giorgio Frassati",
+    topic: "Para vencer la flojera y vivir una vida con propósito",
+    avatar: "img/pier-giorgio.webp",
+    counsel: "«¡Hacia lo alto! No te conformes con vegetar o pasar los días en la pereza. Sube a la montaña, defiende a los débiles, vive una fe valiente que no se avergüence de Cristo en el colegio ni en la universidad. ¡Vivir sin fe no es vivir, es arrastrar la vida!»",
+    badge: "Hacia lo Alto",
+    verse: "Colosenses 3:2"
+  },
+  {
+    saint: "Santa Teresa de Calcuta",
+    topic: "Cuando creas que lo que haces es muy poco",
+    avatar: "img/teresa-calcuta.webp",
+    counsel: "«A veces sentimos que lo que hacemos es tan solo una gota en el mar, pero el mar sería menos si le faltara esa gota. Sonríele a quien está triste en tu casa, di una palabra amable hoy, ayuda sin esperar aplausos. El amor se mide en los detalles pequeños.»",
+    badge: "Amor en lo Cotidiano",
+    verse: "Mateo 25:40"
   }
 ];

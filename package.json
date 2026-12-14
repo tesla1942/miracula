@@ -4,7 +4,7 @@
   "private": true,
   "description": "Miracula — Atlas Interactivo de Milagros Eucarísticos",
   "scripts": {
-    "start": "cmd /c start http://localhost:5500 && python -m http.server 5500",
-    "dev": "cmd /c start http://localhost:5500 && python -m http.server 5500"
+    "start": "npm run dev",
+    "dev": "npx serve . -l 3000"
   }
 }

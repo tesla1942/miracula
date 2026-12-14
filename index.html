@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Miracula — Atlas Interactivo de Milagros Eucarísticos</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c9a84c'/%3E%3Crect x='28' y='14' width='8' height='36' rx='2' fill='%2307080f'/%3E%3Crect x='18' y='24' width='28' height='8' rx='2' fill='%2307080f'/%3E%3C/svg%3E">
+
   <meta name="description" content="Explora los milagros eucarísticos del mundo en un atlas interactivo moderno. Inspirado en la obra de San Carlo Acutis.">
   <meta name="theme-color" content="#07080f">
 
@@ -22,7 +24,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/styles.css?v=35">
+  <link rel="stylesheet" href="css/styles.css?v=130">
 
   <!-- Google Translate Global Engine -->
   <script type="text/javascript">
@@ -30,12 +32,11 @@
       new google.translate.TranslateElement({
         pageLanguage: 'es',
         includedLanguages: 'es,en,it,pt,fr,de,pl,la,zh-CN,tl,ar,ru,ja,ko,vi,uk,hr,nl,el,he',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
         autoDisplay: false
       }, 'googleTranslateElement');
     }
   </script>
-  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
 
 </head>
 <body>
@@ -47,7 +48,7 @@
     
     <!-- Step 1: Pluma acostada hiperrealista cayendo -->
     <div class="holy-feather-falling" id="holyFeather">
-      <img src="img/feather-realistic-clean.png" alt="Pluma de Ángel" class="holy-feather-img">
+      <img loading="lazy" decoding="async" src="img/feather-realistic-clean.png" alt="Pluma de Ángel" class="holy-feather-img">
     </div>
     
     <!-- Step 2: La Paloma Real del Espíritu Santo -->
@@ -56,42 +57,39 @@
       <div class="holy-halo-ring"></div>
       <div class="holy-rays"></div>
       <div class="holy-dove-wrapper" id="holyDoveWrapper">
-        <img src="img/dove-holy-spirit-clean.png" alt="Espíritu Santo" class="holy-dove-real-img">
+        <img loading="lazy" decoding="async" src="img/dove-holy-spirit-clean.png" alt="Espíritu Santo" class="holy-dove-real-img">
       </div>
       <div class="holy-dove-text">«El Espíritu del Señor está aquí»</div>
     </div>
 
     <!-- Step 3: El Versículo Bíblico del Día dejado como regalo divino -->
-    <div class="daily-verse-card" id="dailyVerseCard">
-      <div class="daily-verse-card__badge">
-        <i class="fas fa-book-bible"></i> Palabra de Dios para Hoy &bull; <span id="dailyVerseDate"></span>
+    <div class="daily-verse-card bible-open" id="dailyVerseCard">
+      <!-- Bible spine -->
+      <div class="bible-spine"></div>
+      <!-- Left page -->
+      <div class="bible-page bible-page--left">
+        <div class="bible-page__corner"></div>
+        <div class="bible-page__header">
+          <i class="fas fa-cross"></i>
+          <span>Palabra de Dios</span>
+        </div>
+        <div class="bible-page__date" id="dailyVerseDate"></div>
+        <div class="bible-page__theme" id="dailyVerseTheme"></div>
+        <div class="bible-page__ornament">❦</div>
       </div>
-      <div class="daily-verse-card__theme" id="dailyVerseTheme"></div>
-      <div class="daily-verse-card__quote" id="dailyVerseQuote"></div>
-      <div class="daily-verse-card__ref" id="dailyVerseRef"></div>
-      <div class="daily-verse-card__footer">
-        <span>«Las estrellas también lloran, pero nunca pierden su luz»</span>
-        <button class="daily-verse-card__close" id="dailyVerseClose" aria-label="Cerrar"><i class="fas fa-check"></i> Amén</button>
-      </div>
-    </div>
-
-  </div>
-
-    <!-- Step 3: El Versículo Bíblico del Día dejado como regalo divino -->
-    <div class="daily-verse-card" id="dailyVerseCard">
-      <div class="daily-verse-card__badge">
-        <i class="fas fa-book-bible"></i> Palabra de Dios para Hoy &bull; <span id="dailyVerseDate"></span>
-      </div>
-      <div class="daily-verse-card__theme" id="dailyVerseTheme"></div>
-      <div class="daily-verse-card__quote" id="dailyVerseQuote"></div>
-      <div class="daily-verse-card__ref" id="dailyVerseRef"></div>
-      <div class="daily-verse-card__footer">
-        <span>«Las estrellas también lloran, pero nunca pierden su luz»</span>
-        <button class="daily-verse-card__close" id="dailyVerseClose" aria-label="Cerrar"><i class="fas fa-check"></i> Amén</button>
+      <!-- Right page -->
+      <div class="bible-page bible-page--right">
+        <div class="bible-page__corner"></div>
+        <div class="bible-page__verse" id="dailyVerseQuote"></div>
+        <div class="bible-page__ref" id="dailyVerseSequenceRef"></div>
+        <div class="bible-page__ornament">❦</div>
+        <button class="bible-page__amen" id="dailyVerseClose" aria-label="Cerrar"><i class="fas fa-pray"></i> Amén</button>
       </div>
     </div>
 
   </div>
+
+    
 
 
   <!-- Page Loader -->
@@ -126,6 +124,8 @@
         <li><a href="#youth-section">Zona Joven</a></li>
         <li><a href="#videos-section">Videos</a></li>
         <li><a href="#saints-section">Santos</a></li>
+        <li><a href="#rosary-section">Rosario</a></li>
+        <li><a href="#counsel-section">Consejo Santo</a></li>
         <li><a href="#candles-section">Velas</a></li>
         <li><a href="#about">Acerca de</a></li>
       </ul>
@@ -142,18 +142,19 @@
           <div class="lang-dropdown" id="langDropdown">
             <div class="lang-dropdown__title">Elige tu idioma / Choose language</div>
             <div class="lang-options">
-              <button class="lang-opt active" data-lang="es"><span>🇪🇸</span> Español</button>
-              <button class="lang-opt" data-lang="en"><span>🇺🇸</span> English</button>
-              <button class="lang-opt" data-lang="it"><span>🇮🇹</span> Italiano</button>
-              <button class="lang-opt" data-lang="pt"><span>🇧🇷</span> Português</button>
-              <button class="lang-opt" data-lang="fr"><span>🇫🇷</span> Français</button>
-              <button class="lang-opt" data-lang="de"><span>🇩🇪</span> Deutsch</button>
-              <button class="lang-opt" data-lang="pl"><span>🇵🇱</span> Polski</button>
-              <button class="lang-opt" data-lang="la"><span>🇻🇦</span> Latina</button>
-              <button class="lang-opt" data-lang="zh-CN"><span>🇨🇳</span> 中文 (Chino)</button>
-              <button class="lang-opt" data-lang="tl"><span>🇵🇭</span> Tagalog</button>
-              <button class="lang-opt" data-lang="ar"><span>🇸🇦</span> العربية (Árabe)</button>
-              <button class="lang-opt" data-lang="ru"><span>🇷🇺</span> Русский</button>
+              <button class="lang-opt active" data-lang="es"><i class="fas fa-cross" style="color:#ffe680;"></i> Español</button>
+              <button class="lang-opt" data-lang="la"><i class="fas fa-church" style="color:#ffe680;"></i> Latina (Latín)</button>
+              <button class="lang-opt" data-lang="arc"><i class="fas fa-scroll" style="color:#ffe680;"></i> ܐܪܡܝܐ (Arameo)</button>
+              <button class="lang-opt" data-lang="it"><i class="fas fa-globe-europe" style="color:#ffe680;"></i> Italiano</button>
+              <button class="lang-opt" data-lang="en"><i class="fas fa-globe-americas" style="color:#ffe680;"></i> English</button>
+              <button class="lang-opt" data-lang="pt"><i class="fas fa-globe-americas" style="color:#ffe680;"></i> Português</button>
+              <button class="lang-opt" data-lang="fr"><i class="fas fa-globe-europe" style="color:#ffe680;"></i> Français</button>
+              <button class="lang-opt" data-lang="de"><i class="fas fa-globe-europe" style="color:#ffe680;"></i> Deutsch</button>
+              <button class="lang-opt" data-lang="pl"><i class="fas fa-globe-europe" style="color:#ffe680;"></i> Polski</button>
+              <button class="lang-opt" data-lang="zh-CN"><i class="fas fa-globe-asia" style="color:#ffe680;"></i> 中文 (Chino)</button>
+              <button class="lang-opt" data-lang="tl"><i class="fas fa-globe-asia" style="color:#ffe680;"></i> Tagalog</button>
+              <button class="lang-opt" data-lang="ar"><i class="fas fa-globe" style="color:#ffe680;"></i> العربية (Árabe)</button>
+              <button class="lang-opt" data-lang="ru"><i class="fas fa-globe-europe" style="color:#ffe680;"></i> Русский</button>
             </div>
             <div class="lang-dropdown__more" id="googleTranslateElement"></div>
           </div>
@@ -184,6 +185,8 @@
     <a href="#youth-section" onclick="closeMobileMenu()">Zona Joven</a>
     <a href="#videos-section" onclick="closeMobileMenu()">Videos</a>
     <a href="#saints-section" onclick="closeMobileMenu()">Santos</a>
+    <a href="#rosary-section" onclick="closeMobileMenu()">Rosario</a>
+    <a href="#counsel-section" onclick="closeMobileMenu()">Consejo Santo</a>
     <a href="#candles-section" onclick="closeMobileMenu()">Velas</a>
     <a href="#about" onclick="closeMobileMenu()">Acerca de</a>
   </div>
@@ -224,9 +227,13 @@
         Un viaje visual por la fe, la historia y la ciencia.
       </p>
 
-      <div class="hero__quote" id="heroQuote" data-aos="fade-up" data-aos-delay="700">
-        <em>"La Eucaristía es mi autopista al Cielo."</em>
-        <span class="quote-author">— San Carlo Acutis</span>
+      <div class="hero__quote-wrapper" data-aos="fade-up" data-aos-delay="700">
+        <button class="hero__quote-btn" id="prevHeroQuote" title="Frase anterior de un Santo" aria-label="Frase anterior"><i class="fas fa-chevron-left"></i></button>
+        <div class="hero__quote" id="heroQuote">
+          <em>"La Eucaristía es mi autopista al Cielo."</em>
+          <span class="quote-author">— San Carlo Acutis</span>
+        </div>
+        <button class="hero__quote-btn" id="nextHeroQuote" title="Siguiente frase de un Santo" aria-label="Siguiente frase"><i class="fas fa-chevron-right"></i></button>
       </div>
 
       <div class="hero__cta" data-aos="fade-up" data-aos-delay="800">
@@ -241,15 +248,28 @@
       </div>
     </div>
 
-    <div class="hero__scroll">
-      <span>Scroll</span>
-      <i class="fas fa-chevron-down"></i>
-    </div>
-  </section>
+    </section>
 
   <!-- ============================================================
        DAILY BIBLE VERSE
        ============================================================ -->
+  
+  <!-- ============================================================
+       HOY EN LA HISTORIA MARIANA (AUTO-ACTUALIZABLE POR FECHA)
+       ============================================================ -->
+  <section class="marian-today-section" id="marian-today-section" style="position: relative; z-index: 2; padding: 36px 0 12px;">
+    <div class="container container--narrow">
+      <div class="marian-today-card" style="background: rgba(13, 16, 23, 0.72); border: 1px solid rgba(255, 230, 128, 0.3); border-radius: 16px; padding: 24px 28px; text-align: center;">
+        <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.5px; color: #ffe680; margin-bottom: 8px;">
+          <i class="fas fa-calendar-day"></i> Efeméride Mariana de Hoy &bull; <span id="marianTodayDate"></span>
+        </div>
+        <h3 id="marianTodayTitle" style="font-family: var(--font-heading); color: #fff; font-size: 1.35rem; margin-bottom: 8px;"></h3>
+        <div id="marianTodayPlace" style="color: #ffe680; font-size: 0.9rem; font-weight: 600; margin-bottom: 10px;"></div>
+        <p id="marianTodayDesc" style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; max-width: 680px; margin: 0 auto;"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="verse-section" id="verse-section">
     <div class="container container--narrow" style="text-align:center;">
       <span class="section-label">
@@ -571,9 +591,9 @@
         </div>
         <div class="saints-filters" id="saintsFilters">
           <button class="filter-btn active" data-saint-filter="all">Todos (<span id="saintCountAll">0</span>)</button>
-          <button class="filter-btn" data-saint-filter="canonized">✨ Canonizados</button>
-          <button class="filter-btn" data-saint-filter="pending">🕊️ En Proceso</button>
-          <button class="filter-btn" data-saint-filter="youth">🔥 Jóvenes</button>
+          <button class="filter-btn" data-saint-filter="canonized"><i class="fas fa-star"></i>  Canonizados</button>
+          <button class="filter-btn" data-saint-filter="pending"><i class="fas fa-hourglass-half"></i>  En Proceso</button>
+          <button class="filter-btn" data-saint-filter="youth"><i class="fas fa-fire"></i>  Jóvenes</button>
         </div>
       </div>
 
@@ -592,7 +612,7 @@
   </section>
 
   <!-- ============================================================
-       EL CAMINO DE JESUCRISTO: VIDA, CRUCIFIXIÓN Y LEGADO
+       EL CAMINO DE JESUCRISTO: VIDA, CRUCIFIXI“N Y LEGADO
        ============================================================ -->
   <section class="jesus-journey-section" id="jesus-journey">
     <div class="container">
@@ -618,7 +638,7 @@
         <!-- Left Column: Obra de Arte Completa sin recortes -->
         <div class="journey-viewer__art-column">
           <div class="journey-art-frame">
-            <img id="journeyArtImg" src="img/jesus-miracles.jpg" alt="Obra de Arte Sacro" class="journey-art-img">
+            <img loading="lazy" decoding="async" id="journeyArtImg" src="img/jesus-miracles.webp" alt="Obra de Arte Sacro" class="journey-art-img">
             <div class="journey-art-overlay"></div>
             <div class="journey-art-badge" id="journeyArtBadge">
               <i class="fas fa-palette"></i> Obra Sacra en Alta Resolución
@@ -702,8 +722,8 @@
     <div class="container container--narrow" style="text-align:center;">
       <div class="cta-content" data-aos="fade-up">
         <div class="cta-icon-row">
-          <img src="img/jesus.jpg" alt="Jesús" class="cta-sacred-img">
-          <img src="img/virgen-maria.jpg" alt="Virgen María" class="cta-sacred-img">
+          <img loading="lazy" decoding="async" src="img/jesus.webp" alt="Jesús" class="cta-sacred-img">
+          <img loading="lazy" decoding="async" src="img/virgen-maria.webp" alt="Virgen María" class="cta-sacred-img">
         </div>
         <h2 class="section-title" style="max-width:700px; margin: 0 auto 20px;">
           ¡No Sigas Envenenando Tu Alma!<br>
@@ -748,31 +768,162 @@
   <!-- ============================================================
        CANDLES & PRAYER WALL
        ============================================================ -->
-  <section class="candles-section" id="candles-section">
+  
+  <!-- ============================================================
+       SANTO ROSARIO INTERACTIVO Y GUIADO PASO A PASO
+       ============================================================ -->
+  <section class="rosary-section" id="rosary-section">
+    <div class="container">
+      <div class="rosary-header" data-aos="fade-up">
+        <span class="section-label">
+          <i class="fas fa-gem" style="color:var(--gold);"></i> Arma Celestial y Paz del Alma
+        </span>
+        <h2 class="section-title">El Santo Rosario Interactivo</h2>
+        <p class="section-subtitle">
+          «El Rosario es la cadena dulce que nos une a Dios». Reza a tu propio ritmo con las cuentas luminosas guiadas automáticamente para hoy.
+        </p>
+      </div>
+
+      <div class="rosary-wrapper" data-aos="fade-up" data-aos-delay="100">
+        <!-- Selector de Misterios -->
+        <div class="rosary-tabs">
+          <button class="rosary-tab-btn active" data-mystery="today" id="rosaryTodayBtn">
+            <i class="fas fa-calendar-day"></i> Misterios de Hoy (<span id="rosaryTodayDay"></span>)
+          </button>
+          <button class="rosary-tab-btn" data-mystery="gozosos">Gozosos</button>
+          <button class="rosary-tab-btn" data-mystery="luminosos">Luminosos</button>
+          <button class="rosary-tab-btn" data-mystery="dolorosos">Dolorosos</button>
+          <button class="rosary-tab-btn" data-mystery="gloriosos">Gloriosos</button>
+        </div>
+
+        <!-- Visor del Misterio Activo -->
+        <div class="rosary-display">
+          <div class="rosary-display__top">
+            <span class="rosary-badge" id="rosaryActiveCategory">Misterios del Día</span>
+            <span class="rosary-bead-counter" id="rosaryBeadCounter">Misterio 1 de 5 &bull; Cuenta 1 de 10</span>
+          </div>
+
+          <h3 class="rosary-mystery-title" id="rosaryMysteryTitle">Primer Misterio</h3>
+          <div class="rosary-fruit-tag" id="rosaryMysteryFruit"><i class="fas fa-seedling"></i> Fruto: Humildad</div>
+
+          <div class="rosary-verse-box">
+            <i class="fas fa-quote-left"></i>
+            <p id="rosaryMysteryQuote"></p>
+          </div>
+
+          <!-- Rosario Visual Interactivo: Cadena de Cuentas -->
+          <div class="rosary-beads-chain" id="rosaryBeadsChain">
+            <!-- 10 Cuentas de Ave María + 1 Padre Nuestro rendered by JS -->
+          </div>
+
+          <div class="rosary-current-prayer" id="rosaryCurrentPrayer">
+            <div class="rosary-prayer-header">
+              <h4 id="rosaryPrayerName">Padre Nuestro</h4>
+              <button class="rosary-voice-pill" id="rosaryVoiceBtn" title="Escuchar la oración con voz en español">
+                <i class="fas fa-volume-high"></i> <span>Escuchar Voz</span>
+              </button>
+            </div>
+            <p id="rosaryPrayerText">Padre nuestro que estás en el cielo, santificado sea tu nombre...</p>
+          </div>
+
+          <div class="rosary-controls">
+            <button class="btn btn--outline" id="rosaryPrevBeadBtn"><i class="fas fa-chevron-left"></i> Cuenta Anterior</button>
+            <button class="btn btn--primary" id="rosaryNextBeadBtn">Siguiente Cuenta <i class="fas fa-chevron-right"></i></button>
+            <button class="btn btn--ghost" id="rosaryResetBtn"><i class="fas fa-rotate-left"></i> Reiniciar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CARTA DEL CIELO / CONSEJO DEL SANTO PARA HOY
+       ============================================================ -->
+  <section class="counsel-section" id="counsel-section">
+    <div class="container">
+      <div class="counsel-header" data-aos="fade-up">
+        <span class="section-label">
+          <i class="fas fa-envelope-open-text" style="color:var(--gold);"></i> Dirección Espiritual Joven
+        </span>
+        <h2 class="section-title">Carta del Cielo para Ti</h2>
+        <p class="section-subtitle">
+          ¿Qué necesita escuchar tu alma hoy? Pulsa para recibir un consejo personal de uno de los santos según lo que estés viviendo.
+        </p>
+      </div>
+
+      <div class="counsel-interactive-box" data-aos="fade-up" data-aos-delay="100">
+        <div class="counsel-action-bar">
+          <button class="btn btn--primary counsel-spin-btn" id="counselSpinBtn">
+            <i class="fas fa-wand-magic-sparkles"></i> Abrir Nuevo Consejo del Santo
+          </button>
+        </div>
+
+        <!-- Tarjeta de Consejo Revelada -->
+        <div class="counsel-card" id="counselCard">
+          <div class="counsel-card__header">
+            <div class="counsel-card__avatar-box">
+              <img loading="lazy" decoding="async" id="counselAvatar" src="img/carlo-acutis.webp" alt="Santo" class="counsel-card__avatar">
+            </div>
+            <div>
+              <span class="counsel-card__badge" id="counselBadge">Para Jóvenes Auténticos</span>
+              <h3 class="counsel-card__saint" id="counselSaint">San Carlo Acutis</h3>
+              <p class="counsel-card__topic" id="counselTopic">Cuando sientas que eres una copia o no encajas</p>
+            </div>
+          </div>
+
+          <div class="counsel-card__body">
+            <i class="fas fa-quote-left counsel-quote-icon"></i>
+            <p class="counsel-card__text" id="counselText"></p>
+          </div>
+
+          <div class="counsel-card__footer">
+            <span class="counsel-card__verse" id="counselVerse"><i class="fas fa-bible"></i> Salmo 139:14</span>
+            <div class="counsel-share-group">
+              <button class="btn-share-counsel" id="counselVoiceBtn" title="Escuchar este consejo en voz alta"><i class="fas fa-volume-high"></i> Escuchar Voz</button>
+              <button class="btn-share-counsel" id="counselWhatsAppBtn"><i class="fab fa-whatsapp"></i> Compartir</button>
+              <button class="btn-share-counsel" id="counselCopyBtn"><i class="fas fa-copy"></i> Copiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="candles-section" id="candles-section">
     <div class="container">
       <div class="candles-header" data-aos="fade-up">
         <div>
           <span class="section-label">
             <i class="fas fa-fire-flame-curved" style="color: #ffb703;"></i> Luz en la Oscuridad
           </span>
-          <h2 class="section-title">Enciende una Vela Virtual</h2>
+          <h2 class="section-title">Enciende una Vela o Entrega un Rosario</h2>
           <p class="section-subtitle">
             «Las estrellas también lloran, pero nunca pierden su luz». Deposita aquí tu intención, examen, preocupación familiar o agradecimiento.
           </p>
         </div>
         <div class="candle-counter-box">
           <span class="candle-counter-num" id="totalCandlesCount">1,482</span>
-          <span class="candle-counter-lbl">Velas en el Altar</span>
+          <span class="candle-counter-lbl">Ofrendas en el Altar</span>
         </div>
       </div>
 
       <div class="candle-form-wrapper" data-aos="fade-up" data-aos-delay="100">
         <form class="candle-form" id="candleForm">
+          <div class="candle-offering-selector">
+            <label class="offering-choice active" data-type="candle">
+              <input type="radio" name="offeringType" value="candle" checked hidden>
+              <i class="fas fa-fire-flame-curved"></i> Vela Encendida
+            </label>
+            <label class="offering-choice" data-type="rosary">
+              <input type="radio" name="offeringType" value="rosary" hidden>
+              <i class="fas fa-hands-praying"></i> Mano con Rosario
+            </label>
+          </div>
           <div class="candle-form__row">
             <input type="text" id="candleAuthor" class="candle-input" placeholder="Tu nombre o 'Anónimo'" maxlength="35" required>
-            <input type="text" id="candlePrayer" class="candle-input candle-input--prayer" placeholder="Escribe tu intención (ej: Por superar mi ansiedad, por mi familia, por un examen...)" maxlength="180" required>
-            <button type="submit" class="btn btn--primary candle-btn">
-              <i class="fas fa-fire"></i> Encender Vela
+            <input type="text" id="candlePrayer" class="candle-input candle-input--prayer" placeholder="Escribe tu intención (ej: Por la paz familiar, salud, examen o acción de gracias...)" maxlength="180" required>
+            <button type="submit" class="btn btn--primary candle-btn" id="candleSubmitBtn">
+              <i class="fas fa-fire-flame-curved"></i> <span id="candleBtnText">Encender Vela</span>
             </button>
           </div>
         </form>
@@ -826,7 +977,7 @@
           <p>
             Atlas interactivo de milagros eucarísticos del mundo.
             Inspirado en la obra de San Carlo Acutis.
-            Un proyecto gratuito y de código abierto al servicio de la fe.
+            Un proyecto gratuito al servicio de la fe.
           </p>
         </div>
 
@@ -856,13 +1007,14 @@
             <li><a href="#">Acerca de</a></li>
             <li><a href="#">Contribuir</a></li>
             <li><a href="#">Contacto</a></li>
-            <li><a href="#">Código fuente</a></li>
+            
           </ul>
         </div>
       </div>
 
       <div class="footer__bottom">
-        <span>© 2024 Miracula — Proyecto de código abierto inspirado en San Carlo Acutis</span>
+        <span>© 2024 Miracula — Proyecto inspirado en San Carlo Acutis</span>
+        <div class="visitor-counter-badge" id="visitorCountBadge" style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:50px;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);color:#ffe680;font-size:0.78rem;"><i class="fas fa-eye"></i> <span id="visitorCountNum">...</span> visitas</div>
         <div class="footer__socials">
           <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
           <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
@@ -949,7 +1101,7 @@
         </h3>
 
         <div class="comment-form" id="commentForm">
-          <div class="comment-form__avatar">TÚ</div>
+          <div class="comment-form__avatar">Tš</div>
           <div class="comment-form__input-group">
             <input type="text" class="comment-form__name" id="commentName" placeholder="Tu nombre" maxlength="50">
             <textarea class="comment-form__input" id="commentInput" placeholder="Escribe un comentario..." maxlength="500"></textarea>
@@ -979,7 +1131,7 @@
       </button>
 
       <div class="saint-modal__hero">
-        <img id="saintModalImage" src="" alt="Santo">
+        <img loading="lazy" decoding="async" id="saintModalImage" src="" alt="Santo">
         <div class="saint-modal__hero-overlay"></div>
         <div class="saint-modal__hero-info">
           <div class="saint-modal__badge" id="saintModalStatus"></div>
@@ -1098,9 +1250,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
-  <script src="js/data.js?v=35"></script>
+  <script src="js/data.js?v=127"></script>
   <script src="js/firebase-config.js"></script>
-  <script src="js/app.js?v=35"></script>
+  <script src="js/app.js?v=130"></script>
 
 
   <!-- Testimonial Modal Overlay -->
@@ -1110,7 +1262,7 @@
         <i class="fas fa-times"></i>
       </button>
       <div class="testimonial-modal__hero">
-        <img id="testimonialModalImg" src="" alt="Testigo" class="testimonial-modal__img">
+        <img loading="lazy" decoding="async" id="testimonialModalImg" src="" alt="Testigo" class="testimonial-modal__img">
         <div class="testimonial-modal__hero-overlay"></div>
         <div class="testimonial-modal__hero-content">
           <span class="testimonial-modal__badge" id="testimonialModalBadge"></span>
@@ -1146,5 +1298,94 @@
     </div>
   </div>
 
-</body>
-</html>
+
+  <!-- ===== MISA DE HOY - Floating Button ===== -->
+  <button class="misa-hoy-fab" id="misaHoyBtn" title="Ver la Santa Misa de Hoy" aria-label="Misa de Hoy">
+    <i class="fas fa-church"></i>
+    <span>Misa de Hoy</span>
+  </button>
+
+  <!-- ===== MISA DE HOY - Canal Modal ===== -->
+  <div class="misa-hoy-overlay" id="misaHoyOverlay" role="dialog" aria-modal="true" aria-label="Santa Misa de Hoy">
+
+    <div class="misa-candle-glow left"></div>
+    <div class="misa-candle-glow right"></div>
+    <div class="misa-hoy-header">
+      <div class="misa-hoy-title">
+        <i class="fas fa-church"></i>
+        Santa Misa de Hoy
+        <span id="misaHoyDate"></span>
+      </div>
+      <button class="misa-hoy-close" id="misaHoyClose" title="Cerrar" aria-label="Cerrar">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="misa-hoy-body">
+
+      <p class="misa-hoy-subtitle">Elige un canal para ver la Santa Misa de hoy</p>
+
+      <div class="misa-channels-grid">
+
+        <a class="misa-channel-card" data-source="vatican"
+           href="https://www.youtube.com/@VaticanNewsES/live" target="_blank" rel="noopener noreferrer">
+          <div class="misa-channel-icon"><i class="fas fa-church"></i></div>
+          <div class="misa-channel-info">
+            <div class="misa-channel-name">Vatican News</div>
+            <div class="misa-channel-desc">Transmision oficial del Vaticano en vivo</div>
+          </div>
+          <div class="misa-channel-arrow"><i class="fas fa-external-link-alt"></i></div>
+        </a>
+
+        <a class="misa-channel-card" data-source="ewtn"
+           href="https://www.youtube.com/@EWTNespanol/live" target="_blank" rel="noopener noreferrer">
+          <div class="misa-channel-icon"><i class="fas fa-broadcast-tower"></i></div>
+          <div class="misa-channel-info">
+            <div class="misa-channel-name">EWTN Espanol</div>
+            <div class="misa-channel-desc">Canal catolico 24 horas - Misa diaria en vivo</div>
+          </div>
+          <div class="misa-channel-arrow"><i class="fas fa-external-link-alt"></i></div>
+        </a>
+
+        <a class="misa-channel-card" data-source="rome"
+           href="https://www.youtube.com/@VaticanNews/live" target="_blank" rel="noopener noreferrer">
+          <div class="misa-channel-icon"><i class="fas fa-cross"></i></div>
+          <div class="misa-channel-info">
+            <div class="misa-channel-name">Misa en Roma</div>
+            <div class="misa-channel-desc">Misa desde la Basilica de San Pedro</div>
+          </div>
+          <div class="misa-channel-arrow"><i class="fas fa-external-link-alt"></i></div>
+        </a>
+
+        <a class="misa-channel-card misa-channel-search" data-source="search"
+           href="https://www.youtube.com/results?search_query=santa+misa+de+hoy" target="_blank" rel="noopener noreferrer">
+          <div class="misa-channel-icon"><i class="fas fa-search"></i></div>
+          <div class="misa-channel-info">
+            <div class="misa-channel-name">Buscar Misa de Hoy</div>
+            <div class="misa-channel-desc">Ver todos los videos de hoy en YouTube</div>
+          </div>
+          <div class="misa-channel-arrow"><i class="fas fa-external-link-alt"></i></div>
+        </a>
+
+      </div>
+
+      <p class="misa-hoy-note">
+        <i class="fas fa-info-circle"></i>
+        Al hacer clic se abrira YouTube en una nueva pestana
+      </p>
+
+    </div>
+  </div>
+    <div class="misa-hoy-video-wrapper">
+      <iframe
+        id="misaHoyIframe"
+        src=""
+        allowfullscreen
+        allow="autoplay; encrypted-media; fullscreen"
+        frameborder="0"
+        title="Santa Misa de Hoy"
+      ></iframe>
+    </div>
+    <div class="misa-hoy-sources">
+      <button class="misa-source-btn active" data-source="vatican">Ÿ›️ Vatican News</button>
+      <button class="misa-source-btn" data-source="ewtn">Ÿ“ EWTN Español<

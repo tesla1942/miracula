@@ -1,5 +1,5 @@
 // ============================================================
-// MIRACULA — Application Logic
+// MIRACULA — Application Logic (iOS/Safari hardened)
 // ============================================================
 
 (function () {
@@ -8,54 +8,81 @@
   let currentMiracleId = null;
   let map = null;
   const mapMarkers = {};
-  const userLikes = JSON.parse(localStorage.getItem('miracula_likes') || '{}');
-  const userCommentLikes = JSON.parse(localStorage.getItem('miracula_comment_likes') || '{}');
-  const userComments = JSON.parse(localStorage.getItem('miracula_comments') || '{}');
+  // Storage seguro: Safari/iOS puede bloquear el acceso en ciertos contextos.
+  function readStorageJSON(key) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (!raw) return {};
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (error) {
+      console.warn('[Miracula] No se pudo leer localStorage:', key, error);
+      return {};
+    }
+  }
+
+  function safeStorageGet(storage, key) {
+    try { return storage.getItem(key); } catch (error) { return null; }
+  }
+
+  function safeStorageSet(storage, key, value) {
+    try { storage.setItem(key, value); return true; } catch (error) {
+      console.warn('[Miracula] No se pudo guardar en storage:', key, error);
+      return false;
+    }
+  }
+
+  const userLikes = readStorageJSON('miracula_likes');
+  const userCommentLikes = readStorageJSON('miracula_comment_likes');
+  const userComments = readStorageJSON('miracula_comments');
   const remoteLikes = {};
   const remoteComments = {};
   let unsubscribeComments = null;
   let quoteIndex = 0;
 
+  function safeInit(name, callback) {
+    try {
+      if (typeof callback === 'function') callback();
+    } catch (error) {
+      console.error('[Miracula] Error al iniciar ' + name + ':', error);
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
-    initLoader();
-    initAOS();
-    initNavbar();
-    initLanguageSwitcher();
-    initHeroParticles();
-    initHeroQuotes();
-    initStatsCounters();
-    initMap();
-    initGuidedTour();
-    renderTimeline();
-    renderMiracleCards();
-    initFilters();
-    initSearch();
-    initMobileMenu();
-    initModal();
-    initFirestoreSync();
-    initDailyVerse();
-    renderVaticanEvents();
-    initSaintsCarousel();
-    initYouthChallenges();
-    initSaintModal();
-    initCandles();
-    initSaintQuiz();
-    initPeaceModal();
-    initAmbientAudio();
-    initJesusJourney();
-    initTestimonials();
-    initCarouselNavs();
-    // initFallingFeathers(); -> Disabled so only the single special feather falls
-    initHolySpiritSequence();
+    // Cada módulo se ejecuta de forma aislada: un fallo no bloquea el resto.
+    var initializers = [
+      ['Selector de idioma', initLanguageSwitcher], ['Loader', initLoader], ['AOS', initAOS],
+      ['Navbar', initNavbar], ['Partículas', initHeroParticles], ['Frases del inicio', initHeroQuotes],
+      ['Contadores', initStatsCounters], ['Mapa', initMap], ['Tour guiado', initGuidedTour],
+      ['Timeline', renderTimeline], ['Tarjetas de milagros', renderMiracleCards], ['Filtros', initFilters],
+      ['Buscador', initSearch], ['Menú móvil', initMobileMenu], ['Modal', initModal],
+      ['Sincronización Firebase', initFirestoreSync], ['Versículo diario', initDailyVerse],
+      ['Eventos del Vaticano', renderVaticanEvents], ['Carrusel de santos', initSaintsCarousel],
+      ['Retos juveniles', initYouthChallenges], ['Modal de santos', initSaintModal], ['Velas', initCandles],
+      ['Quiz de santos', initSaintQuiz], ['Modal de paz', initPeaceModal], ['Audio ambiental', initAmbientAudio],
+      ['Camino de Jesús', initJesusJourney], ['Testimonios', initTestimonials], ['Navegación de carruseles', initCarouselNavs],
+      ['Secuencia Espíritu Santo', initHolySpiritSequence], ['Fondos', initSacredBackgroundCarousel],
+      ['Estrellas', initCelestialStars], ['Rosario', initRosary], ['Consejo celestial', initHeavenCounsel],
+      ['Misa de hoy', initMisaHoy], ['Contador de visitas', initVisitorCounter], ['Calendario mariano', initMarianToday]
+    ];
+    initializers.forEach(function (item) { safeInit(item[0], item[1]); });
   });
 
   // ---- PAGE LOADER ----
   function initLoader() {
     var loader = document.getElementById('pageLoader');
-    setTimeout(function () {
+    if (!loader) return;
+    function hideLoader() {
       loader.classList.add('hidden');
-      setTimeout(function () { loader.style.display = 'none'; }, 600);
-    }, 1200);
+      setTimeout(function () {
+        loader.style.display = 'none';
+      }, 500);
+    }
+    // Normal entrance
+    setTimeout(hideLoader, 800);
+    // Hard fallback: never get stuck
+    setTimeout(hideLoader, 2500);
+    window.addEventListener('load', function() { setTimeout(hideLoader, 400); });
   }
 
   // ---- AOS ----
@@ -71,7 +98,7 @@
     var links = document.querySelectorAll('.navbar__links a');
 
     window.addEventListener('scroll', function () {
-      navbar.classList.toggle('scrolled', window.scrollY > 50);
+      if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 50);
       // Update active link
       var sections = document.querySelectorAll('section[id]');
       var scrollPos = window.scrollY + 200;
@@ -100,7 +127,9 @@
   function initHeroParticles() {
     var container = document.getElementById('heroParticles');
     if (!container) return;
-    for (var i = 0; i < 30; i++) {
+    if (window.innerWidth <= 768) return;
+    var pCount = 30;
+    for (var i = 0; i < pCount; i++) {
       var p = document.createElement('div');
       p.className = 'hero__particle';
       p.style.left = Math.random() * 100 + '%';
@@ -117,15 +146,49 @@
   function initHeroQuotes() {
     var el = document.getElementById('heroQuote');
     if (!el || !HERO_QUOTES || HERO_QUOTES.length === 0) return;
-    setInterval(function () {
-      quoteIndex = (quoteIndex + 1) % HERO_QUOTES.length;
+
+    function renderQuote(direction) {
       el.style.opacity = '0';
+      el.style.transform = direction === 'next' ? 'translateY(8px)' : 'translateY(-8px)';
       setTimeout(function () {
         var q = HERO_QUOTES[quoteIndex];
-        el.innerHTML = '<em>\u201C' + q.text + '\u201D</em><span class="quote-author">\u2014 ' + q.author + '</span>';
+        el.innerHTML = '<em>“' + q.text + '”</em><span class="quote-author">— ' + q.author + '</span>';
         el.style.opacity = '1';
-      }, 500);
-    }, 5000);
+        el.style.transform = 'translateY(0)';
+      }, 300);
+    }
+
+    var timer = setInterval(function () {
+      quoteIndex = (quoteIndex + 1) % HERO_QUOTES.length;
+      renderQuote('next');
+    }, 6000);
+
+    var prevBtn = document.getElementById('prevHeroQuote');
+    var nextBtn = document.getElementById('nextHeroQuote');
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        clearInterval(timer);
+        quoteIndex = (quoteIndex - 1 + HERO_QUOTES.length) % HERO_QUOTES.length;
+        renderQuote('prev');
+        timer = setInterval(function () {
+          quoteIndex = (quoteIndex + 1) % HERO_QUOTES.length;
+          renderQuote('next');
+        }, 8000);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        clearInterval(timer);
+        quoteIndex = (quoteIndex + 1) % HERO_QUOTES.length;
+        renderQuote('next');
+        timer = setInterval(function () {
+          quoteIndex = (quoteIndex + 1) % HERO_QUOTES.length;
+          renderQuote('next');
+        }, 8000);
+      });
+    }
   }
 
   // ---- STATS COUNTERS ----
@@ -164,9 +227,12 @@
       zoomControl: true, scrollWheelZoom: true, attributionControl: false
     });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 18,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16,
+      attribution: 'Tiles &copy; Esri'
+    }).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16
     }).addTo(map);
 
     MIRACLES_DATA.forEach(function (m) {
@@ -309,7 +375,7 @@
       var totalComments = getMiracleComments(m).length;
       var isLiked = userLikes[m.id] || false;
       var imgHtml = m.image
-        ? '<img src="' + m.image + '" alt="' + escapeHtml(m.name) + '" class="miracle-card__image-bg">'
+        ? '<img loading="lazy" decoding="async" src="' + m.image + '" alt="' + escapeHtml(m.name) + '" class="miracle-card__image-bg">'
         : '<div class="miracle-card__image-gradient" style="background:' + m.gradient + '"></div>';
 
       var card = document.createElement('div');
@@ -475,14 +541,28 @@
     var cSubmit = document.getElementById('commentSubmit');
 
     function checkSubmit() { cSubmit.disabled = !(cInput.value.trim() && cName.value.trim()); }
-    cInput.addEventListener('input', checkSubmit);
-    cName.addEventListener('input', checkSubmit);
+    function checkBlockInput(el) {
+      if (containsBlockedContent(el.value)) {
+        el.style.borderColor = '#ff4444';
+        el.style.boxShadow = '0 0 10px rgba(255,68,68,0.3)';
+      } else {
+        el.style.borderColor = '';
+        el.style.boxShadow = '';
+      }
+    }
+    cInput.addEventListener('input', function() { checkSubmit(); checkBlockInput(cInput); });
+    cName.addEventListener('input', function() { checkSubmit(); checkBlockInput(cName); });
 
     cSubmit.addEventListener('click', function () {
       if (currentMiracleId === null) return;
       var name = cName.value.trim();
       var text = cInput.value.trim();
       if (!name || !text) return;
+
+      if (containsBlockedContent(name) || containsBlockedContent(text)) {
+        showSacredWarning();
+        return;
+      }
 
       var targetId = currentMiracleId;
       var newComment = {
@@ -876,7 +956,7 @@
         card.className = 'saint-card';
         var statusClass = s.status === 'canonized' ? 'saint-card__status--canonized' : 'saint-card__status--pending';
         var mediaHtml = s.image
-          ? '<img src="' + s.image + '" alt="' + escapeHtml(s.name) + '"><div class="saint-card__overlay"></div>'
+          ? '<img loading="lazy" decoding="async" src="' + s.image + '" alt="' + escapeHtml(s.name) + '"><div class="saint-card__overlay"></div>'
           : '<div class="saint-card__emblem"><i class="fas ' + s.icon + '"></i><span>' + (s.status === 'canonized' ? 'Santo' : 'En Proceso') + '</span></div>';
 
         card.innerHTML =
@@ -996,7 +1076,7 @@
     if (!overlay) return;
 
     var imgEl = document.getElementById('saintModalImage');
-    if (imgEl) imgEl.src = s.image || 'img/carlo-acutis.jpg';
+    if (imgEl) imgEl.src = s.image || 'img/carlo-acutis.webp';
 
     var statusEl = document.getElementById('saintModalStatus');
     if (statusEl) statusEl.textContent = s.statusLabel;
@@ -1067,83 +1147,485 @@
   }
 
   // ---- CANDLES & PRAYER WALL ----
+
+  // ============================================================
+  // SACRED CONTENT FILTER — Block blasphemy, profanity, satanism
+  // Multilingual: ES, EN, PT, FR, IT, DE, LA + symbols
+  // ============================================================
+  var BLOCKED_PATTERNS = [
+    // === SATANISM / ANTI-GOD (all languages) ===
+    'satan', 'satanas', 'satanás', 'satán', 'satanismo', 'satanist',
+    'lucifer', 'diablo', 'demonio', 'demon', 'démon', 'demônio',
+    'viva satan', 'hail satan', 'viva el diablo', 'ave satanas',
+    'glory to satan', 'gloria a satan', 'gloire à satan',
+    'anticristo', 'antichrist', 'antichristo', 'anticristo',
+    '666', 'pentagrama', 'pentagram', 'ocultismo', 'occultism',
+    'brujeria', 'brujería', 'witchcraft', 'sorcellerie',
+    'pacto con el diablo', 'pacto diablo', 'sell soul', 'vender alma',
+    'invoco a satan', 'invoco satan', 'invoke satan',
+    'adorar a satan', 'worship satan', 'adorar diablo',
+
+    // === BLASPHEMY / AGAINST GOD ===
+    'dios no existe', 'god is dead', 'dieu est mort', 'dio non esiste',
+    'odio a dios', 'hate god', 'i hate god', 'je hais dieu',
+    'maldito dios', 'maldito jesus', 'maldito cristo',
+    'damn god', 'damn jesus', 'damn christ', 'goddamn',
+    'dios es mentira', 'god is fake', 'god is a lie',
+    'muerte a dios', 'death to god', 'mort à dieu',
+    'blasfemia', 'blasphemy', 'blasfemo',
+    'sacrilegio', 'sacrilege', 'sacrilège',
+    'profanar', 'profane', 'profaner',
+
+    // === VULGAR INSULTS (ES) ===
+    'puta', 'puto', 'mierda', 'coño', 'culo', 'carajo', 'chingar',
+    'chingada', 'verga', 'pendejo', 'pendeja', 'cabron', 'cabrón',
+    'marica', 'maricón', 'maricon', 'malparido', 'malparida',
+    'hijueputa', 'hijodeputa', 'hijo de puta', 'hija de puta',
+    'gonorrea', 'hp', 'hdp', 'ctm', 'ptm', 'csm', 'stm',
+    'joder', 'jodido', 'jodida', 'coger', 'follar',
+    'idiota', 'estupido', 'estúpido', 'imbecil', 'imbécil',
+
+    // === VULGAR INSULTS (EN) ===
+    'fuck', 'shit', 'bitch', 'asshole', 'bastard', 'cunt', 'dick',
+    'motherfucker', 'wtf', 'stfu', 'lmao', 'pussy', 'cock',
+    'nigger', 'nigga', 'faggot', 'retard', 'whore', 'slut',
+    'moron', 'dumbass',
+
+    // === VULGAR INSULTS (PT) ===
+    'porra', 'caralho', 'foda', 'foda-se', 'fodase', 'merda',
+    'buceta', 'viado', 'cuzão',
+
+    // === VULGAR INSULTS (FR) ===
+    'merde', 'putain', 'connard', 'connasse', 'bordel', 'enculer',
+    'salaud', 'salope', 'batard', 'bâtard', 'nique',
+
+    // === VULGAR INSULTS (IT) ===
+    'cazzo', 'merda', 'stronzo', 'stronza', 'vaffanculo', 'minchia',
+    'puttana', 'coglione',
+
+    // === VULGAR INSULTS (DE) ===
+    'scheiße', 'scheisse', 'arschloch', 'ficken', 'hurensohn',
+    'fotze', 'wichser',
+
+    // === HATE / VIOLENCE ===
+    'matar', 'kill', 'muerte', 'asesinar', 'murder', 'suicidio',
+    'suicide', 'terrorismo', 'terrorism', 'bomba', 'bomb',
+    'odio', 'hate', 'nazi', 'fascista', 'fascist',
+    'racismo', 'racism', 'racista', 'racist',
+
+    // === SEXUAL CONTENT ===
+    'porno', 'porn', 'xxx', 'sexo', 'sex', 'orgasmo', 'orgasm',
+    'masturb', 'erotic', 'erótic', 'desnudo', 'naked', 'nude',
+
+    // === LEET SPEAK / EVASION ===
+    's4tan', 's@tan', 'sat4n', 'd1ablo', 'di4blo', 'fvck', 'sh1t',
+    'b1tch', 'a$$', 'f*ck', 'sh*t', 'p*ta', 'm1erda',
+  ];
+
+  function containsBlockedContent(text) {
+    if (!text) return false;
+    // Normalize: lowercase, remove accents, normalize spaces
+    var normalized = text.toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[_\-\.\*@!#\$%&]/g, '')
+      .replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e')
+      .replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't')
+      .replace(/\s+/g, ' ').trim();
+
+    for (var i = 0; i < BLOCKED_PATTERNS.length; i++) {
+      var pattern = BLOCKED_PATTERNS[i].toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (normalized.indexOf(pattern) !== -1) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function showSacredWarning() {
+    // Show a respectful warning
+    showToast('🙏 Este es un espacio sagrado. Por favor, escribe con respeto y reverencia.', 'warning');
+  }
+
+
+  // ============================================================
+  // SACRED BACKGROUND CAROUSEL (Virgen María & Ángeles)
+  // Rotates every 12 seconds with gentle crossfade & zoom
+  // ============================================================
+  
+  // ============================================================
+  // CELESTIAL TWINKLING MOVING STARS GENERATOR
+  // Creates glowing moving stars around the halo & night sky
+  // ============================================================
+  function initCelestialStars() {
+    var container = document.getElementById('celestialStarsContainer');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'celestialStarsContainer';
+      document.body.appendChild(container);
+    }
+    container.innerHTML = '';
+
+    // Generar estrellas tanto en escritorio como en orientación vertical.
+    // En móvil usamos menos partículas para mantener fluidez sin perder el efecto.
+    var isMobileViewport = window.matchMedia('(max-width: 768px)').matches;
+    var sCount = isMobileViewport ? 18 : 28;
+    for (var i = 0; i < sCount; i++) {
+      var star = document.createElement('div');
+      star.className = 'celestial-star';
+
+      // Posicionamiento radial alrededor de la corona (centro ~50%, superior ~16%)
+      var isCrownStar = i < 12;
+      var left, top, size;
+
+            // Posicionar estrellas en movimiento alrededor de las aureolas y cielo
+      var isAureolaStar = i < 14;
+      var left, top, size;
+
+      if (isAureolaStar) {
+        // En móvil, distribuir las estrellas alrededor de la imagen visible,
+        // ya que el recorte vertical cambia la composición del fondo.
+        var angle = (i / 14) * Math.PI * 2;
+        var radiusX = isMobileViewport ? 32 + Math.random() * 9 : 14 + Math.random() * 5;
+        var radiusY = isMobileViewport ? 24 + Math.random() * 8 : 10 + Math.random() * 4;
+        left = (50 + Math.cos(angle) * radiusX);
+        top = (isMobileViewport ? 28 : 17) + Math.sin(angle) * radiusY;
+        size = isMobileViewport ? 4 + Math.random() * 4 : 6 + Math.random() * 5;
+      } else {
+        // Estrellas en el cielo y alrededor de los ángeles
+        left = Math.random() * 100;
+        top = Math.random() * (isMobileViewport ? 82 : 60);
+        size = isMobileViewport ? 3 + Math.random() * 3 : 4 + Math.random() * 5;
+      }
+
+      star.style.left = left + '%';
+      star.style.top = top + '%';
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.setProperty('--duration', (3 + Math.random() * 3.5) + 's');
+      star.style.setProperty('--driftX', ((Math.random() - 0.5) * 20) + 'px');
+      star.style.setProperty('--driftY', ((Math.random() - 0.5) * 20) + 'px');
+      star.style.animationDelay = (Math.random() * 4) + 's';
+
+      container.appendChild(star);
+    }
+  }
+
+  function initSacredBackgroundCarousel() {
+    var images = [
+      'img/virgen-fondo-1.webp',
+      'img/virgen-maria.webp',
+      'img/virgen-angeles.webp',
+      'img/virgen-lirios.webp',
+      'img/jesus.webp',
+      'img/jesus-gethsemane.webp',
+      'img/jesus-resurrection.webp',
+      'img/jesus-good-shepherd.webp',
+      'img/jesus-transfiguration.webp',
+      'img/angels-bouguereau.webp'
+    ];
+
+    var container = document.getElementById('sacredBgContainer');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'sacredBgContainer';
+      var overlay = document.createElement('div');
+      overlay.className = 'sacred-bg-overlay';
+      container.appendChild(overlay);
+      document.body.insertBefore(container, document.body.firstChild);
+    }
+
+    // Use ONLY 2 layers instead of 10+ simultaneous GPU layers (fixes iOS Safari crash & Android lag)
+    var layerA = document.createElement('div');
+    layerA.className = 'sacred-bg-layer active';
+    layerA.style.backgroundImage = "url('" + images[0] + "')";
+    container.insertBefore(layerA, container.firstChild);
+
+    // On mobile, keep 1 static background layer for instant 60fps & zero iOS memory crash
+    if (window.innerWidth <= 768) return;
+
+    var layerB = document.createElement('div');
+    layerB.className = 'sacred-bg-layer';
+    container.insertBefore(layerB, container.firstChild);
+
+    var currentIdx = 0;
+    var showingA = true;
+    setInterval(function () {
+      currentIdx = (currentIdx + 1) % images.length;
+      var nextLayer = showingA ? layerB : layerA;
+      var prevLayer = showingA ? layerA : layerB;
+      nextLayer.style.backgroundImage = "url('" + images[currentIdx] + "')";
+      nextLayer.classList.add('active');
+      prevLayer.classList.remove('active');
+      showingA = !showingA;
+    }, 12000);
+  }
+
   function initCandles() {
     var grid = document.getElementById('candlesGrid');
     var form = document.getElementById('candleForm');
     var totalCountEl = document.getElementById('totalCandlesCount');
-    if (!grid) return;
+    if (!grid || !form) return;
 
-    var stored = JSON.parse(localStorage.getItem('miracula_candles') || 'null');
-    var candles = stored || (typeof INITIAL_CANDLES !== 'undefined' ? INITIAL_CANDLES.slice() : []);
-    var userPrayedCandles = JSON.parse(localStorage.getItem('miracula_prayed_candles') || '{}');
+    var db = (window.MiraculaDB && window.MiraculaDB.enabled) ? window.MiraculaDB.db : null;
+    var candles = [];
+    var userPrayedCandles = {};
+    var viewedCandleIds = {};
+
+    try {
+      candles = JSON.parse(localStorage.getItem('miracula_candles') || '[]') || [];
+      userPrayedCandles = JSON.parse(localStorage.getItem('miracula_prayed_candles') || '{}') || {};
+      viewedCandleIds = JSON.parse(localStorage.getItem('miracula_viewed_candles') || '{}') || {};
+    } catch (storageError) {
+      console.warn('No se pudo leer el almacenamiento local de las ofrendas:', storageError);
+    }
+
+    var initialCandles = (typeof INITIAL_CANDLES !== 'undefined' && Array.isArray(INITIAL_CANDLES))
+      ? INITIAL_CANDLES.slice()
+      : [];
+
+    function persistLocal() {
+      try {
+        localStorage.setItem('miracula_candles', JSON.stringify(candles));
+        localStorage.setItem('miracula_prayed_candles', JSON.stringify(userPrayedCandles));
+        localStorage.setItem('miracula_viewed_candles', JSON.stringify(viewedCandleIds));
+      } catch (storageError) {
+        console.warn('No se pudieron guardar las ofrendas localmente:', storageError);
+        showToast('No se pudo guardar en este dispositivo. Revisa el espacio disponible.', 'error');
+      }
+    }
 
     function renderCandles() {
       grid.innerHTML = '';
       if (totalCountEl) {
         totalCountEl.textContent = (1482 + candles.length).toLocaleString();
       }
+
       candles.forEach(function (c) {
-        var isPrayed = userPrayedCandles[c.id] || false;
+        var isPrayed = !!userPrayedCandles[c.id];
         var card = document.createElement('div');
         card.className = 'candle-card';
+
         card.innerHTML =
-          '<div class="candle-flame-wrapper">' +
-            '<div class="candle-flame"></div>' +
-            '<div class="candle-body-stick"></div>' +
-          '</div>' +
+          (c.type === 'rosary'
+            ? '<div class="rosary-hand-wrapper" title="Ofrenda de Rosario">' +
+                '<div class="rosary-hand-icon"><i class="fas fa-hands-praying"></i><div class="rosary-glow-aura"></div></div>' +
+                '<div class="rosary-beads-chain"><span class="rosary-bead-dot"></span><span class="rosary-bead-dot"></span><span class="rosary-bead-dot"></span><i class="fas fa-cross rosary-cross-mini"></i></div>' +
+              '</div>'
+            : '<div class="candle-flame-wrapper" title="Vela Encendida">' +
+                '<div class="candle-flame"></div><div class="candle-body-stick"></div>' +
+              '</div>') +
           '<div class="candle-card__content">' +
             '<div class="candle-card__header">' +
-              '<span class="candle-card__author">' + escapeHtml(c.author) + '</span>' +
-              '<span class="candle-card__date">' + escapeHtml(c.date) + '</span>' +
+              '<span class="candle-card__author">' + escapeHtml(c.author || 'Anónimo') + '</span>' +
+              '<span class="candle-card__date">' + escapeHtml(c.date || 'Hoy') + '</span>' +
             '</div>' +
-            '<p class="candle-card__prayer">' + escapeHtml(c.prayer) + '</p>' +
-            '<button class="candle-amen-btn' + (isPrayed ? ' prayed' : '') + '">' +
+            '<div class="candle-view-status" aria-live="polite">' +
+              ((Number(c.views) || 0) > 0 ? '<i class="fas fa-eye"></i> Visto · ' + (Number(c.views) || 0) : '<i class="far fa-eye"></i> Aún sin vistas') +
+            '</div>' +
+            '<p class="candle-card__prayer">' + escapeHtml(c.prayer || '') + '</p>' +
+            '<button type="button" class="candle-amen-btn' + (isPrayed ? ' prayed' : '') + '">' +
               '<i class="' + (isPrayed ? 'fas' : 'far') + ' fa-heart"></i> ' +
-              '<span>' + (isPrayed ? '¡Orando contigo!' : 'Me uno en oración') + ' (' + c.prayers + ')</span>' +
+              '<span>' + (isPrayed ? '¡Orando contigo!' : 'Me uno en oración') + ' (' + (Number(c.prayers) || 1) + ')</span>' +
             '</button>' +
           '</div>';
 
         card.querySelector('.candle-amen-btn').addEventListener('click', function () {
-          if (!userPrayedCandles[c.id]) {
-            userPrayedCandles[c.id] = true;
-            c.prayers = (c.prayers || 0) + 1;
-            localStorage.setItem('miracula_prayed_candles', JSON.stringify(userPrayedCandles));
-            localStorage.setItem('miracula_candles', JSON.stringify(candles));
-            showToast('¡Te has unido en oración por ' + c.author + '! 🙏', 'heart');
-            renderCandles();
+          if (userPrayedCandles[c.id]) return;
+          userPrayedCandles[c.id] = true;
+          c.prayers = (Number(c.prayers) || 0) + 1;
+          persistLocal();
+
+          if (db && typeof c.id === 'string') {
+            db.collection('candles').doc(c.id).update({
+              prayers: firebase.firestore.FieldValue.increment(1)
+            }).catch(function (err) {
+              console.warn('No se pudo actualizar el contador de oración:', err);
+            });
           }
+          showToast('¡Te has unido en oración por ' + (c.author || 'esta intención') + '! 🙏', 'heart');
+          renderCandles();
         });
 
         grid.appendChild(card);
+
+        // Marcar automáticamente como visto cuando al menos el 55% de la tarjeta
+        // entra en pantalla. Solo cuenta una vez por navegador/dispositivo.
+        if (c.id && !viewedCandleIds[c.id]) {
+          var viewObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting || entry.intersectionRatio < 0.55) return;
+              observer.unobserve(entry.target);
+              if (viewedCandleIds[c.id]) return;
+
+              viewedCandleIds[c.id] = true;
+              c.views = (Number(c.views) || 0) + 1;
+              persistLocal();
+
+              var status = entry.target.querySelector('.candle-view-status');
+              if (status) status.innerHTML = '<i class="fas fa-eye"></i> Visto · ' + c.views;
+
+              if (db && typeof c.id === 'string' && c.id.indexOf('local-') !== 0) {
+                db.collection('candles').doc(c.id).update({
+                  views: firebase.firestore.FieldValue.increment(1),
+                  lastViewedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }).catch(function (err) {
+                  console.warn('No se pudo sincronizar la visualización:', err);
+                });
+              }
+            });
+          }, { threshold: [0.55] });
+          viewObserver.observe(card);
+        }
       });
     }
 
-    renderCandles();
+    // Selector de tipo de ofrenda (Vela o Rosario).
+    var offeringChoices = document.querySelectorAll('.offering-choice');
+    var candleBtnText = document.getElementById('candleBtnText');
+    var candleSubmitBtn = document.getElementById('candleSubmitBtn');
 
-    if (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var authorInput = document.getElementById('candleAuthor');
-        var prayerInput = document.getElementById('candlePrayer');
-        var author = authorInput.value.trim() || 'Anónimo';
-        var prayer = prayerInput.value.trim();
-        if (!prayer) return;
+    offeringChoices.forEach(function (choice) {
+      choice.addEventListener('click', function () {
+        offeringChoices.forEach(function (item) { item.classList.remove('active'); });
+        choice.classList.add('active');
 
-        var newCandle = {
-          id: Date.now(),
-          author: author,
-          prayer: prayer,
-          date: 'Hoy',
-          prayers: 1
-        };
+        var type = choice.getAttribute('data-type');
+        var radio = choice.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
 
-        candles.unshift(newCandle);
-        localStorage.setItem('miracula_candles', JSON.stringify(candles));
+        if (candleBtnText) {
+          candleBtnText.textContent = type === 'rosary' ? 'Entregar Rosario' : 'Encender Vela';
+        }
+        if (candleSubmitBtn) {
+          var icon = candleSubmitBtn.querySelector('i');
+          if (icon) icon.className = type === 'rosary'
+            ? 'fas fa-hands-praying'
+            : 'fas fa-fire-flame-curved';
+        }
+      });
+    });
+
+    // Validación en tiempo real del contenido.
+    form.querySelectorAll('input, textarea').forEach(function (input) {
+      input.addEventListener('input', function () {
+        var invalid = containsBlockedContent(input.value);
+        input.style.borderColor = invalid ? '#ff4444' : '';
+        input.style.boxShadow = invalid ? '0 0 10px rgba(255,68,68,0.3)' : '';
+      });
+    });
+
+    // Guardar intención: primero Firestore si está disponible; si falla, guardar localmente.
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var authorInput = document.getElementById('candleAuthor');
+      var prayerInput = document.getElementById('candlePrayer');
+      if (!authorInput || !prayerInput) {
+        console.error('Faltan los campos candleAuthor o candlePrayer en el formulario.');
+        showToast('No se pudo procesar la ofrenda. Recarga la página.', 'error');
+        return;
+      }
+
+      var author = authorInput.value.trim() || 'Anónimo';
+      var prayer = prayerInput.value.trim();
+
+      if (!prayer) {
+        prayerInput.focus();
+        showToast('Escribe tu intención antes de guardar.', 'warning');
+        return;
+      }
+
+      if (containsBlockedContent(author) || containsBlockedContent(prayer)) {
+        showSacredWarning();
+        return;
+      }
+
+      var selectedTypeEl = form.querySelector('input[name="offeringType"]:checked');
+      var offeringType = selectedTypeEl ? selectedTypeEl.value : 'candle';
+      var newCandle = {
+        id: 'local-' + Date.now(),
+        type: offeringType,
+        author: author,
+        prayer: prayer,
+        date: 'Hoy',
+        prayers: 1
+      };
+
+      var submitButton = document.getElementById('candleSubmitBtn');
+      if (submitButton) submitButton.disabled = true;
+
+      function finishSuccess(message) {
         authorInput.value = '';
         prayerInput.value = '';
+        if (submitButton) submitButton.disabled = false;
+        showToast(message, 'success');
+      }
+
+      function finishError(err) {
+        console.warn('Error guardando la ofrenda en Firestore; se guardará localmente:', err);
+        candles.unshift(newCandle);
+        persistLocal();
         renderCandles();
-        showToast('🕯️ ¡Tu vela ha sido encendida en el altar!', 'success');
+        finishSuccess(offeringType === 'rosary'
+          ? '📿 Tu rosario quedó guardado en este dispositivo.'
+          : '🕯️ Tu vela quedó guardada en este dispositivo.');
+      }
+
+      if (db) {
+        var payload = {
+          type: newCandle.type,
+          author: newCandle.author,
+          prayer: newCandle.prayer,
+          date: 'Hoy',
+          prayers: 1,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        db.collection('candles').add(payload).then(function (docRef) {
+          newCandle.id = docRef.id;
+          candles.unshift(newCandle);
+          renderCandles();
+          finishSuccess(offeringType === 'rosary'
+            ? '📿 ¡Tu rosario ha sido colocado en oración!'
+            : '🕯️ ¡Tu vela ha sido encendida en el altar!');
+        }).catch(finishError);
+      } else {
+        candles.unshift(newCandle);
+        persistLocal();
+        renderCandles();
+        finishSuccess(offeringType === 'rosary'
+          ? '📿 ¡Tu rosario ha sido guardado!'
+          : '🕯️ ¡Tu vela ha sido encendida en el altar!');
+      }
+    });
+
+    renderCandles();
+
+    // Sincronización en tiempo real con Firestore.
+    if (db) {
+      db.collection('candles').orderBy('createdAt', 'desc').limit(30).onSnapshot(function (snapshot) {
+        var remoteCandles = [];
+        snapshot.forEach(function (doc) {
+          var d = doc.data() || {};
+          remoteCandles.push({
+            id: doc.id,
+            type: d.type || 'candle',
+            author: d.author || 'Anónimo',
+            prayer: d.prayer || '',
+            date: d.date || 'Hoy',
+            prayers: d.prayers || 1,
+            views: d.views || 0
+          });
+        });
+        candles = remoteCandles.concat(initialCandles);
+        renderCandles();
+      }, function (err) {
+        console.warn('Error sincronizando las ofrendas:', err);
       });
+    } else if (!candles.length) {
+      candles = initialCandles.slice();
+      renderCandles();
     }
   }
 
@@ -1194,7 +1676,7 @@
 
       var html =
         '<div class="quiz-result-card">' +
-          '<img src="' + saintObj.image + '" alt="' + escapeHtml(saintObj.name) + '" class="quiz-result-img">' +
+          '<img loading="lazy" decoding="async" src="' + saintObj.image + '" alt="' + escapeHtml(saintObj.name) + '" class="quiz-result-img">' +
           '<h3 class="quiz-result-name">' + escapeHtml(saintObj.name) + '</h3>' +
           '<p class="quiz-result-desc">¡Tu personalidad resuena con ' + escapeHtml(saintObj.name) + '! ' + escapeHtml(saintObj.desc) + '</p>' +
           '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">' +
@@ -1283,75 +1765,91 @@
     var label = document.getElementById('ambientLabel');
     if (!btn) return;
 
-    var audioCtx = null;
-    var masterGain = null;
+    var mp3Player = new Audio();
+    mp3Player.loop = true;
+    mp3Player.volume = 0.7;
     var isPlaying = false;
-    var intervalId = null;
+    var currentMode = 'gregorian';
 
-    var chords = [
-      [256.87, 323.63, 384.87, 513.74],
-      [216.00, 256.87, 323.63, 432.00],
-      [171.44, 216.00, 256.87, 342.88],
-      [192.43, 242.43, 288.33, 384.87]
-    ];
-    var chordIndex = 0;
+    var TRACKS = {
+      gregorian: { name: 'Ave María (Gregoriano)', src: 'audio/ave_maria_gregoriano.mp3?v=86' },
+      choir:     { name: 'Ave María (Coro)',       src: 'audio/ave_maria_coro.mp3?v=86' },
+      virgen_es: { name: 'Madre Eres Ternura',     src: 'audio/canto_virgen_es.mp3?v=86' },
+      virgen_it: { name: 'La Voce di Maria',       src: 'audio/canto_virgen_it.mp3?v=86' },
+      santo:     { name: 'Santo por Siempre (Coro)', src: 'audio/santo_por_siempre.mp3?v=86' }
+    };
 
-    function playChord() {
-      if (!audioCtx || !isPlaying) return;
-      var now = audioCtx.currentTime;
-      var notes = chords[chordIndex % chords.length];
-      chordIndex++;
+    var oldMenu = document.getElementById('ambientModeMenu');
+    if (oldMenu) oldMenu.remove();
 
-      notes.forEach(function (freq) {
-        var osc = audioCtx.createOscillator();
-        var gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
+    var menu = document.createElement('div');
+    menu.id = 'ambientModeMenu';
+    menu.className = 'ambient-mode-menu';
+    menu.innerHTML =
+      '<button type="button" class="ambient-mode-opt active" data-mode="gregorian">⛪ Ave María (Gregoriano)</button>' +
+      '<button type="button" class="ambient-mode-opt" data-mode="choir">🎶 Ave María (Coro)</button>' +
+      '<button type="button" class="ambient-mode-opt" data-mode="virgen_es">🌹 Madre Eres Ternura</button>' +
+      '<button type="button" class="ambient-mode-opt" data-mode="virgen_it">💙 La Voce di Maria</button>' +
+      '<button type="button" class="ambient-mode-opt" data-mode="santo">✨ Santo por Siempre (Coro)</button>' +
+      '<button type="button" class="ambient-mode-opt" data-mode="stop" style="color:#ff9999;border-top:1px solid rgba(255,255,255,0.1);margin-top:4px;padding-top:8px;">⏸ Pausar Música</button>';
+    document.body.appendChild(menu);
 
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.025, now + 1.8);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 5.5);
-
-        osc.connect(gain);
-        gain.connect(masterGain);
-        osc.start(now);
-        osc.stop(now + 5.8);
+    menu.querySelectorAll('.ambient-mode-opt').forEach(function (opt) {
+      opt.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var mode = opt.getAttribute('data-mode');
+        if (mode === 'stop') {
+          stopAudio();
+          menu.classList.remove('open');
+          return;
+        }
+        menu.querySelectorAll('.ambient-mode-opt').forEach(function (o) { o.classList.remove('active'); });
+        opt.classList.add('active');
+        currentMode = mode;
+        startAudio();
+        menu.classList.remove('open');
       });
+    });
+
+    function stopAudio() {
+      isPlaying = false;
+      mp3Player.pause();
+      btn.classList.remove('playing');
+      if (icon) icon.className = 'fas fa-music';
+      if (label) label.textContent = 'Música de Paz';
     }
 
-    btn.addEventListener('click', function () {
-      if (!isPlaying) {
-        if (!audioCtx) {
-          var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) {
-            showToast('Tu navegador no soporta Web Audio', 'error');
-            return;
-          }
-          audioCtx = new AudioContextClass();
-          masterGain = audioCtx.createGain();
-          masterGain.gain.setValueAtTime(0.6, audioCtx.currentTime);
-          masterGain.connect(audioCtx.destination);
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
+    function startAudio() {
+      var track = TRACKS[currentMode] || TRACKS.gregorian;
+      if (mp3Player) {
+        mp3Player.pause();
+        mp3Player.currentTime = 0;
+      }
+      mp3Player = new Audio(track.src);
+      mp3Player.loop = true;
+      mp3Player.volume = 0.7;
+      isPlaying = true;
+      btn.classList.add('playing');
+      if (icon) icon.className = 'fas fa-pause';
+      if (label) label.textContent = track.name;
+      var playPromise = mp3Player.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(function (err) {
+          console.warn('Error reproduciendo audio:', err);
+          if (typeof showToast === 'function') showToast('Toca de nuevo para activar el audio', 'info');
+        });
+      }
+    }
 
-        isPlaying = true;
-        btn.classList.add('playing');
-        if (icon) icon.className = 'fas fa-volume-high';
-        if (label) label.textContent = 'Pausar Música';
-        playChord();
-        intervalId = setInterval(playChord, 4500);
-        showToast('🎵 Música celestial de paz activada', 'heart');
-      } else {
-        isPlaying = false;
-        clearInterval(intervalId);
-        btn.classList.remove('playing');
-        if (icon) icon.className = 'fas fa-music';
-        if (label) label.textContent = 'Música de Paz';
-        if (audioCtx && audioCtx.state === 'running') {
-          audioCtx.suspend();
-        }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      menu.classList.toggle('open');
+      if (!isPlaying) startAudio();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.remove('open');
       }
     });
   }
@@ -1460,6 +1958,654 @@
     }, 8000);
   }
 
+
+  // ============================================================
+  // SANTO ROSARIO INTERACTIVO GUIADO
+  // ============================================================
+  
+  // ---- SISTEMA DE VOZ MULTILINGÜE INTELIGENTE (STUDIO HD + SÍNTESIS GLOBAL) ----
+  var activeVoiceAudio = null;
+  var activeSpeechButton = null;
+  var speechRequestId = 0;
+
+  function getCurrentLanguage() {
+    // 1. Google Translate dropdown combo
+    var combo = document.querySelector('.goog-te-combo');
+    if (combo && combo.value) {
+      return combo.value.toLowerCase().split('-')[0];
+    }
+    // 2. Cookie googtrans (/es/en, /auto/it, etc.)
+    var m = document.cookie.match(new RegExp('googtrans=/[^/]+/([a-zA-Z-]+)'));
+    if (m && m[1]) {
+      return m[1].toLowerCase().split('-')[0];
+    }
+    // 3. Navbar currentLangLabel
+    var lbl = document.getElementById('currentLangLabel');
+    if (lbl && lbl.textContent.trim()) {
+      var l = lbl.textContent.trim().toLowerCase();
+      if (l && l !== 'es') return l;
+    }
+    // 4. HTML lang attribute
+    if (document.documentElement.lang && document.documentElement.lang !== 'es') {
+      return document.documentElement.lang.toLowerCase().split('-')[0];
+    }
+    return 'es';
+  }
+
+  function stopVoiceAudio() {
+    // Invalidar también cualquier carga pendiente de voces del sistema.
+    speechRequestId++;
+
+    if (activeVoiceAudio) {
+      activeVoiceAudio.pause();
+      try { activeVoiceAudio.currentTime = 0; } catch (e) {}
+      activeVoiceAudio = null;
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      // Algunos navegadores móviles mantienen la cola brevemente tras cancel().
+      window.speechSynthesis.cancel();
+    }
+
+    var buttons = document.querySelectorAll('.rosary-voice-pill, .btn-share-counsel, #counselVoiceBtn, #rosaryVoiceBtn');
+    buttons.forEach(function (button) {
+      button.classList.remove('speaking');
+      button.disabled = false;
+      if (button.id === 'rosaryVoiceBtn' || button.id === 'counselVoiceBtn') {
+        button.innerHTML = '<i class="fas fa-volume-high"></i> <span>Escuchar Voz</span>';
+      }
+    });
+
+    if (activeSpeechButton && !Array.prototype.includes.call(buttons, activeSpeechButton)) {
+      activeSpeechButton.classList.remove('speaking');
+      activeSpeechButton.disabled = false;
+      activeSpeechButton.innerHTML = '<i class="fas fa-volume-high"></i> <span>Escuchar Voz</span>';
+    }
+    activeSpeechButton = null;
+  }
+
+  function playVoiceAudio(src, btnElement, onEnd) {
+    if (activeVoiceAudio && !activeVoiceAudio.paused) {
+      var isSameSrc = activeVoiceAudio.src.indexOf(src) !== -1;
+      stopVoiceAudio();
+      if (isSameSrc) return;
+    }
+
+    stopVoiceAudio();
+
+    var audio = new Audio(src);
+    activeVoiceAudio = audio;
+
+    if (btnElement) {
+      btnElement.classList.add('speaking');
+      btnElement.innerHTML = '<i class="fas fa-stop"></i> <span>Detener Voz</span>';
+    }
+
+    audio.onended = function () {
+      if (btnElement) {
+        btnElement.classList.remove('speaking');
+        btnElement.innerHTML = '<i class="fas fa-volume-high"></i> <span>Escuchar Voz</span>';
+      }
+      activeVoiceAudio = null;
+      if (onEnd) onEnd();
+    };
+
+    audio.onerror = function (e) {
+      console.warn('Error loading voice audio:', src, e);
+      stopVoiceAudio();
+    };
+
+    audio.play().catch(function(err) {
+      console.warn('Autoplay prevented:', err);
+      stopVoiceAudio();
+    });
+  }
+
+  function speakDynamicText(text, langCode, btnElement, onEnd) {
+    if (!('speechSynthesis' in window)) {
+      showToast('Este navegador no dispone de lectura de voz.', 'warning');
+      return;
+    }
+
+    // Si este mismo botón está hablando, el segundo clic siempre detiene.
+    if (btnElement && btnElement.classList.contains('speaking')) {
+      stopVoiceAudio();
+      return;
+    }
+
+    stopVoiceAudio();
+    var thisRequest = speechRequestId;
+    var language = String(langCode || 'es').toLowerCase().split('-')[0];
+    var langMap = {
+      en: 'en-US', es: 'es-ES', it: 'it-IT', pt: 'pt-PT', fr: 'fr-FR',
+      de: 'de-DE', pl: 'pl-PL', la: 'it-IT', ru: 'ru-RU', tl: 'fil-PH',
+      ar: 'ar-SA', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', vi: 'vi-VN',
+      hr: 'hr-HR', nl: 'nl-NL', el: 'el-GR', he: 'he-IL', uk: 'uk-UA'
+    };
+    var targetLang = langMap[language] || language;
+    var cleanText = String(text || '').replace(/\s+/g, ' ').replace(/\s([,.;:!?])/g, '$1').trim();
+    if (!cleanText) return;
+
+    var utterance = new SpeechSynthesisUtterance(cleanText);
+    utterance.lang = targetLang;
+    utterance.rate = language === 'es' ? 0.90 : 0.92;
+    utterance.pitch = 0.96;
+    utterance.volume = 1;
+
+    function chooseVoice() {
+      var voices = window.speechSynthesis.getVoices() || [];
+      var candidates = voices.filter(function (voice) {
+        return voice.lang && voice.lang.toLowerCase().indexOf(language) === 0;
+      });
+      return candidates.find(function (voice) {
+        return /natural|neural|premium|enhanced|google|microsoft/i.test(voice.name);
+      }) || candidates[0] || null;
+    }
+
+    function resetButton() {
+      if (btnElement) {
+        btnElement.classList.remove('speaking');
+        btnElement.disabled = false;
+        btnElement.innerHTML = '<i class="fas fa-volume-high"></i> <span>Escuchar Voz</span>';
+      }
+      if (activeSpeechButton === btnElement) activeSpeechButton = null;
+    }
+
+    function startSpeaking() {
+      if (thisRequest !== speechRequestId) return; // se pulsó detener mientras cargaba la voz
+      var voice = chooseVoice();
+      if (voice) utterance.voice = voice;
+
+      if (btnElement) {
+        activeSpeechButton = btnElement;
+        btnElement.classList.add('speaking');
+        btnElement.disabled = false; // debe seguir habilitado para poder detener
+        btnElement.innerHTML = '<i class="fas fa-stop"></i> <span>Detener Voz</span>';
+      }
+
+      utterance.onend = function () {
+        if (thisRequest !== speechRequestId) return;
+        resetButton();
+        if (onEnd) onEnd();
+      };
+      utterance.onerror = function (event) {
+        if (thisRequest !== speechRequestId || (event && event.error === 'canceled')) return;
+        console.warn('[Miracula Voice] Error de síntesis:', event && event.error);
+        resetButton();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if (btnElement) {
+      activeSpeechButton = btnElement;
+      btnElement.classList.add('speaking');
+      btnElement.innerHTML = '<i class="fas fa-stop"></i> <span>Detener Voz</span>';
+    }
+
+    if (window.speechSynthesis.getVoices().length) {
+      startSpeaking();
+    } else {
+      var handled = false;
+      var onVoices = function () {
+        if (handled) return;
+        handled = true;
+        window.speechSynthesis.removeEventListener('voiceschanged', onVoices);
+        startSpeaking();
+      };
+      window.speechSynthesis.addEventListener('voiceschanged', onVoices);
+      window.setTimeout(function () {
+        if (handled) return;
+        handled = true;
+        window.speechSynthesis.removeEventListener('voiceschanged', onVoices);
+        startSpeaking();
+      }, 800);
+    }
+  }
+
+  function initRosary() {
+    var todayBtn = document.getElementById('rosaryTodayBtn');
+    var todayDaySpan = document.getElementById('rosaryTodayDay');
+    var tabBtns = document.querySelectorAll('.rosary-tab-btn');
+    var badgeEl = document.getElementById('rosaryActiveCategory');
+    var counterEl = document.getElementById('rosaryBeadCounter');
+    var titleEl = document.getElementById('rosaryMysteryTitle');
+    var fruitEl = document.getElementById('rosaryMysteryFruit');
+    var quoteEl = document.getElementById('rosaryMysteryQuote');
+    var beadsChain = document.getElementById('rosaryBeadsChain');
+    var prayerName = document.getElementById('rosaryPrayerName');
+    var prayerText = document.getElementById('rosaryPrayerText');
+    var prevBtn = document.getElementById('rosaryPrevBeadBtn');
+    var nextBtn = document.getElementById('rosaryNextBeadBtn');
+    var resetBtn = document.getElementById('rosaryResetBtn');
+
+    if (!titleEl || typeof ROSARY_MYSTERIES === 'undefined') return;
+
+    var daysMap = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+    var todayIndex = new Date().getDay();
+    var currentDayName = daysMap[todayIndex];
+    if (todayDaySpan) todayDaySpan.textContent = currentDayName;
+
+    function getMysteryKeyForDay(dayIdx) {
+      switch (dayIdx) {
+        case 1: case 6: return 'gozosos';
+        case 2: case 5: return 'dolorosos';
+        case 4: return 'luminosos';
+        case 0: case 3: return 'gloriosos';
+        default: return 'gloriosos';
+      }
+    }
+
+    var activeKey = getMysteryKeyForDay(todayIndex);
+    var currentMysteryIdx = 0;
+    var currentBeadIdx = 0;
+
+    var PRAYERS = {
+      padreNuestro: {
+        name: "Padre Nuestro",
+        text: "Padre nuestro que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu Reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén."
+      },
+      aveMaria: {
+        name: "Ave María",
+        text: "Dios te salve María, llena eres de gracia, el Señor es contigo; bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén."
+      },
+      gloria: {
+        name: "Gloria al Padre",
+        text: "Gloria al Padre y al Hijo y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén."
+      }
+    };
+
+    function renderRosaryView() {
+      stopVoiceAudio();
+      var rBtn = document.getElementById("rosaryVoiceBtn");
+      if (rBtn) { rBtn.classList.remove("speaking"); rBtn.innerHTML = '<i class="fas fa-volume-high"></i> <span>Escuchar Voz</span>'; }
+      var data = ROSARY_MYSTERIES[activeKey];
+      if (!data) return;
+      var mystery = data.mysteries[currentMysteryIdx];
+
+      if (badgeEl) badgeEl.textContent = data.name + ' (' + data.days + ')';
+      if (titleEl) titleEl.textContent = (currentMysteryIdx + 1) + '° Misterio: ' + mystery.title;
+      if (fruitEl) fruitEl.innerHTML = '<i class="fas fa-seedling"></i> Fruto espiritual: ' + mystery.fruit;
+      if (quoteEl) quoteEl.textContent = mystery.quote;
+
+      if (currentBeadIdx === 0) {
+        if (counterEl) counterEl.textContent = 'Misterio ' + (currentMysteryIdx + 1) + ' de 5 • Padre Nuestro';
+        if (prayerName) prayerName.textContent = PRAYERS.padreNuestro.name;
+        if (prayerText) prayerText.textContent = PRAYERS.padreNuestro.text;
+      } else {
+        if (counterEl) counterEl.textContent = 'Misterio ' + (currentMysteryIdx + 1) + ' de 5 • Ave María (' + currentBeadIdx + ' de 10)';
+        if (prayerName) prayerName.textContent = PRAYERS.aveMaria.name + ' (Cuenta ' + currentBeadIdx + ' de 10)';
+        if (prayerText) prayerText.textContent = PRAYERS.aveMaria.text;
+      }
+
+      if (beadsChain) {
+        beadsChain.innerHTML = '';
+        var pnNode = document.createElement('div');
+        pnNode.className = 'rosary-bead bead-pn' + (currentBeadIdx === 0 ? ' active' : (currentBeadIdx > 0 ? ' completed' : ''));
+        pnNode.title = 'Padre Nuestro';
+        pnNode.innerHTML = '<span>P</span>';
+        pnNode.addEventListener('click', function () { currentBeadIdx = 0; renderRosaryView(); });
+        beadsChain.appendChild(pnNode);
+
+        for (var i = 1; i <= 10; i++) {
+          (function(num) {
+            var aveNode = document.createElement('div');
+            aveNode.className = 'rosary-bead' + (currentBeadIdx === num ? ' active' : (currentBeadIdx > num ? ' completed' : ''));
+            aveNode.title = 'Ave María ' + num;
+            aveNode.innerHTML = '<span>' + num + '</span>';
+            aveNode.addEventListener('click', function () { currentBeadIdx = num; renderRosaryView(); });
+            beadsChain.appendChild(aveNode);
+          })(i);
+        }
+      }
+    }
+
+    if (tabBtns) {
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabBtns.forEach(function(b) { b.classList.remove('active'); });
+          this.classList.add('active');
+          var m = this.getAttribute('data-mystery');
+          activeKey = (m === 'today') ? getMysteryKeyForDay(todayIndex) : m;
+          currentMysteryIdx = 0;
+          currentBeadIdx = 0;
+          renderRosaryView();
+        });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        if (currentBeadIdx < 10) {
+          currentBeadIdx++;
+        } else {
+          if (currentMysteryIdx < 4) {
+            currentMysteryIdx++;
+            currentBeadIdx = 0;
+          } else {
+            alert('¡Has completado el Santo Rosario de hoy! Que la Virgen María y el Señor derramen su paz y bendición sobre ti.');
+            currentMysteryIdx = 0;
+            currentBeadIdx = 0;
+          }
+        }
+        renderRosaryView();
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        if (currentBeadIdx > 0) {
+          currentBeadIdx--;
+        } else if (currentMysteryIdx > 0) {
+          currentMysteryIdx--;
+          currentBeadIdx = 10;
+        }
+        renderRosaryView();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        currentMysteryIdx = 0;
+        currentBeadIdx = 0;
+        renderRosaryView();
+      });
+    }
+
+    var rosaryVoiceBtn = document.getElementById('rosaryVoiceBtn');
+    if (rosaryVoiceBtn) {
+      rosaryVoiceBtn.addEventListener('click', function () {
+        var lang = getCurrentLanguage();
+        var supportedMp3Langs = ['es', 'en', 'it', 'pt', 'fr', 'la'];
+        if (supportedMp3Langs.indexOf(lang) !== -1) {
+          var suffix = (lang === 'es') ? '' : ('_' + lang);
+          var baseName = (currentBeadIdx === 0) ? 'padre_nuestro' : 'ave_maria';
+          var audioSrc = 'audio/' + baseName + suffix + '.mp3';
+          playVoiceAudio(audioSrc, rosaryVoiceBtn);
+        } else {
+          // Lectura dinámica en cualquier otro idioma traducido
+          var pName = document.getElementById('rosaryPrayerName') ? document.getElementById('rosaryPrayerName').innerText : '';
+          var pText = document.getElementById('rosaryPrayerText') ? document.getElementById('rosaryPrayerText').innerText : '';
+          speakDynamicText(pName + '. ' + pText, lang, rosaryVoiceBtn);
+        }
+      });
+    }
+
+    renderRosaryView();
+  }
+
+  // ============================================================
+  // CARTA DEL CIELO / CONSEJO DEL SANTO
+  // ============================================================
+  function initHeavenCounsel() {
+    var spinBtn = document.getElementById('counselSpinBtn');
+    var card = document.getElementById('counselCard');
+    var avatar = document.getElementById('counselAvatar');
+    var badge = document.getElementById('counselBadge');
+    var saint = document.getElementById('counselSaint');
+    var topic = document.getElementById('counselTopic');
+    var text = document.getElementById('counselText');
+    var verse = document.getElementById('counselVerse');
+    var waBtn = document.getElementById('counselWhatsAppBtn');
+    var copyBtn = document.getElementById('counselCopyBtn');
+
+    if (!spinBtn || typeof HEAVEN_LETTERS_DATA === 'undefined' || HEAVEN_LETTERS_DATA.length === 0) return;
+
+    var currentIndex = 0;
+
+    function displayCounsel(idx) {
+      var item = HEAVEN_LETTERS_DATA[idx];
+      if (!item) return;
+      if (avatar) avatar.src = item.avatar;
+      if (badge) badge.textContent = item.badge;
+      if (saint) saint.textContent = item.saint;
+      if (topic) topic.textContent = item.topic;
+      if (text) text.textContent = item.counsel;
+      if (verse) verse.innerHTML = '<i class="fas fa-bible"></i> ' + item.verse;
+
+      if (waBtn) {
+        waBtn.onclick = function() {
+          var shareText = '✨ *Consejo de ' + item.saint + '* (' + item.badge + ')\n\n' + item.counsel + '\n\n📖 ' + item.verse + '\n\nDescubre más en: ' + window.location.origin;
+          window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(shareText), '_blank');
+        };
+      }
+
+      if (copyBtn) {
+        copyBtn.onclick = function() {
+          var copyText = item.saint + ' (' + item.badge + '): ' + item.counsel + ' [' + item.verse + ']';
+          navigator.clipboard.writeText(copyText).then(function() {
+            var orig = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> ¡Copiado!';
+            setTimeout(function() { copyBtn.innerHTML = orig; }, 2000);
+          });
+        };
+      }
+
+      var counselVoiceBtn = document.getElementById('counselVoiceBtn');
+      if (counselVoiceBtn) {
+        counselVoiceBtn.onclick = function() {
+          // Leer siempre el contenido que realmente está visible en la tarjeta.
+          // No usar MP3 por índice: esos audios pueden no corresponder al consejo actual.
+          var lang = getCurrentLanguage();
+          var sName = document.getElementById('counselSaint');
+          var cText = document.getElementById('counselText');
+          var cVerse = document.getElementById('counselVerse');
+
+          var visibleText = [
+            sName ? sName.innerText.trim() : '',
+            cText ? cText.innerText.trim() : '',
+            cVerse ? cVerse.innerText.trim() : ''
+          ].filter(Boolean).join('. ');
+
+          if (!visibleText) {
+            showToast('No hay texto disponible para leer.', 'warning');
+            return;
+          }
+
+          speakDynamicText(visibleText, lang || 'es', counselVoiceBtn);
+        };
+      }
+    }
+
+    spinBtn.addEventListener('click', function() {
+      stopVoiceAudio();
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(10px) scale(0.98)';
+      setTimeout(function() {
+        currentIndex = (currentIndex + 1) % HEAVEN_LETTERS_DATA.length;
+        displayCounsel(currentIndex);
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0) scale(1)';
+      }, 250);
+    });
+
+    displayCounsel(0);
+  }
+
+  // ============================================================
+  // MISA DE HOY — Floating Button + Smart Modal
+  // ============================================================
+
+  // ============================================================
+  // REAL-TIME VISITOR COUNTER (Firebase Firestore)
+  // ============================================================
+
+  // ============================================================
+  // EFEMÉRIDE MARIANA AUTOMÁTICA POR FECHA
+  // ============================================================
+  function initMarianToday() {
+    var dateEl = document.getElementById('marianTodayDate');
+    var titleEl = document.getElementById('marianTodayTitle');
+    var placeEl = document.getElementById('marianTodayPlace');
+    var descEl = document.getElementById('marianTodayDesc');
+    if (!titleEl) return;
+
+    var now = new Date();
+    var m = now.getMonth() + 1;
+    var d = now.getDate();
+    var key = m + '-' + d;
+
+    if (dateEl) {
+      dateEl.textContent = now.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
+    }
+
+    var EXACT_DATES = {
+      '1-1':  { title: 'Santa María, Madre de Dios', place: 'Iglesia Universal', desc: 'Iniciamos el año bajo el manto maternal de la Virgen María, Reina de la Paz.' },
+      '2-11': { title: 'Aparición de Nuestra Señora de Lourdes', place: 'Lourdes, Francia (1858)', desc: 'La Virgen se apareció a Santa Bernadette Soubirous en la gruta de Massabielle llamando a la oración y penitencia.' },
+      '5-13': { title: 'Primera Aparición de Nuestra Señora de Fátima', place: 'Fátima, Portugal (1917)', desc: 'La Virgen María se apareció a los tres pastorcitos Lucía, Francisco y Jacinta pidiendo el rezo diario del Santo Rosario.' },
+      '5-31': { title: 'Visitación de la Virgen María', place: 'Ain Karim, Tierra Santa', desc: 'María visita a su prima Isabel y proclama el Magnificat.' },
+      '7-16': { title: 'Nuestra Señora del Carmen', place: 'Monte Carmelo, Israel', desc: 'Fiesta de la Virgen del Carmen, protectora y guía espiritual.' },
+      '8-15': { title: 'Asunción de la Virgen María', place: 'Iglesia Universal', desc: 'Celebramos que la Virgen María fue elevada en cuerpo y alma al Cielo.' },
+      '9-8':  { title: 'Natividad de la Virgen María', place: 'Nazaret / Jerusalén', desc: 'Celebramos el nacimiento de la Madre de nuestro Salvador.' },
+      '9-19': { title: 'Aparición de Nuestra Señora de La Salette', place: 'La Salette, Francia (1846)', desc: 'La Virgen lloró pidiendo reconciliación y vuelta a Dios.' },
+      '10-7': { title: 'Nuestra Señora del Rosario', place: 'Iglesia Universal', desc: 'Fiesta instituida para agradecer la intercesión de María mediante el Santo Rosario.' },
+      '11-27':{ title: 'Nuestra Señora de la Medalla Milagrosa', place: 'París, Francia (1830)', desc: 'Aparición a Santa Catalina Labouré en la Rue du Bac.' },
+      '12-8': { title: 'Inmaculada Concepción de María', place: 'Iglesia Universal', desc: 'Celebramos que María fue preservada sin pecado original desde su concepción.' },
+      '12-12':{ title: 'Aparición de Nuestra Señora de Guadalupe', place: 'Tepeyac, México (1531)', desc: 'La Virgen se apareció a San Juan Diego dejando su imagen milagrosa impresa en la tilma.' }
+    };
+
+    var MONTHLY_THEMES = {
+      1:  { title: 'Virgen María, Madre de la Esperanza', place: 'Devoción Mariana • Enero', desc: 'Encomendamos cada día de este mes al Corazón Inmaculado de María y a la presencia real de Jesús en la Eucaristía.' },
+      2:  { title: 'Nuestra Señora de Lourdes', place: 'Lourdes, Francia (1858)', desc: 'Mes de la salud y consuelo para los enfermos bajo el amparo de la Inmaculada Concepción.' },
+      3:  { title: 'Anunciación del Señor a María', place: 'Nazaret, Tierra Santa', desc: 'Recordamos el "Sí" generoso de María que trajo al Salvador al mundo.' },
+      4:  { title: 'Reina del Cielo (Regina Caeli)', place: 'Tiempo Pascual', desc: 'Nos alegramos con la Virgen María por la gloriosa Resurrección de su Hijo Jesucristo.' },
+      5:  { title: 'Mes de María y de Fátima', place: 'Fátima, Portugal (1917)', desc: 'Mayo es el mes dedicado a la Virgen María; un tiempo especial para rezar el Rosario por la paz del mundo.' },
+      6:  { title: 'Inmaculado Corazón de María', place: 'Devoción Universal', desc: 'Meditamos en el corazón lleno de amor y pureza de nuestra Madre del Cielo.' },
+      7:  { title: 'Nuestra Señora del Carmen', place: 'Monte Carmelo', desc: 'Mes del Santo Escapulario y de la protección maternal de María en nuestro caminar.' },
+      8:  { title: 'María, Reina y Asunta al Cielo', place: 'Iglesia Universal', desc: 'Contemplamos la gloria de María junto a su Hijo en la eternidad.' },
+      9:  { title: 'Nuestra Señora de los Dolores y La Salette', place: 'La Salette, Francia', desc: 'Acompañamos a María al pie de la Cruz y escuchamos su llamado a la conversión.' },
+      10: { title: 'Mes del Santo Rosario', place: 'Iglesia Universal', desc: 'Octubre nos invita a tomar el Rosario cada día como arma espiritual de paz.' },
+      11: { title: 'María, Consuelo de los Afligidos', place: 'París, Francia (1830)', desc: 'Mes de oración por nuestros seres queridos que ya partieron y por la esperanza eterna.' },
+      12: { title: 'Camino a Belén con la Virgen de Guadalupe', place: 'Tepeyac, México (1531)', desc: 'En diciembre preparamos nuestro corazón junto a María para recibir a Jesús en Navidad.' }
+    };
+
+    var item = EXACT_DATES[key] || MONTHLY_THEMES[m];
+    titleEl.textContent = item.title;
+    if (placeEl) placeEl.textContent = item.place;
+    if (descEl) descEl.textContent = item.desc;
+  }
+
+  function initVisitorCounter() {
+    var numEl = document.getElementById('visitorCountNum');
+    if (!numEl) return;
+
+    var db = (window.MiraculaDB && window.MiraculaDB.enabled) ? window.MiraculaDB.db : null;
+    if (!db) {
+      var localVisits = parseInt(safeStorageGet(window.localStorage, 'miracula_local_visits') || '1', 10);
+      if (!Number.isFinite(localVisits) || localVisits < 1) localVisits = 1;
+      if (!safeStorageGet(window.sessionStorage, 'miracula_visited')) {
+        localVisits++;
+        safeStorageSet(window.localStorage, 'miracula_local_visits', String(localVisits));
+        safeStorageSet(window.sessionStorage, 'miracula_visited', '1');
+      }
+      numEl.textContent = localVisits.toLocaleString();
+      return;
+    }
+
+    var docRef = db.collection('stats').doc('visitors');
+    if (!safeStorageGet(window.sessionStorage, 'miracula_visited')) {
+      safeStorageSet(window.sessionStorage, 'miracula_visited', '1');
+      docRef.set({ count: firebase.firestore.FieldValue.increment(1) }, { merge: true }).catch(function () {});
+    }
+
+    docRef.onSnapshot(function (doc) {
+      if (doc.exists && typeof doc.data().count === 'number') {
+        numEl.textContent = doc.data().count.toLocaleString();
+      } else {
+        numEl.textContent = '1';
+      }
+    }, function () {
+      numEl.textContent = '1';
+    });
+  }
+
+  function initMisaHoy() {
+    var fab      = document.getElementById('misaHoyBtn');
+    var overlay  = document.getElementById('misaHoyOverlay');
+    var closeBtn = document.getElementById('misaHoyClose');
+    var dateSpan = document.getElementById('misaHoyDate');
+    var sourceBtns = document.querySelectorAll('.misa-source-btn');
+
+    if (!fab || !overlay) {
+      console.warn('[Misa de Hoy] Elementos no encontrados');
+      return;
+    }
+
+    // Build date
+    var today = new Date();
+    var dateStr = today.toLocaleDateString('es-ES', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    });
+    var yy = today.getFullYear();
+    var mm = String(today.getMonth() + 1).padStart(2, '0');
+    var dd = String(today.getDate()).padStart(2, '0');
+    var dateQuery = yy + '+' + mm + '+' + dd;
+
+    if (dateSpan) dateSpan.textContent = ' — ' + dateStr;
+
+    // Direct channel live URLs — always updated, no API key needed
+    var SOURCES = {
+      vatican: {
+        label: 'Vatican News',
+        url: 'https://www.youtube.com/@VaticanNewsES/live',
+        icon: '🏛️',
+        desc: 'Transmisión oficial del Vaticano en español'
+      },
+      ewtn: {
+        label: 'EWTN Español',
+        url: 'https://www.youtube.com/@EWTNespanol/live',
+        icon: '📡',
+        desc: 'Canal católico en vivo 24 horas'
+      },
+      search: {
+        label: 'Buscar Misa de Hoy',
+        url: 'https://www.youtube.com/results?search_query=santa+misa+de+hoy+' + dateQuery,
+        icon: '🔍',
+        desc: 'Resultados de hoy en YouTube'
+      },
+      rome: {
+        label: 'Misa en Roma',
+        url: 'https://www.youtube.com/results?search_query=misa+vaticano+roma+hoy+' + dateQuery,
+        icon: '✝️',
+        desc: 'Santa Misa desde Roma'
+      }
+    };
+
+    function openMisa() {
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMisa() {
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    fab.addEventListener('click', openMisa);
+    closeBtn.addEventListener('click', closeMisa);
+
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeMisa();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeMisa();
+    });
+
+    // Wire up source buttons to open their URL in new tab
+    sourceBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var key = btn.getAttribute('data-source');
+        var src = SOURCES[key];
+        if (src) {
+          window.open(src.url, '_blank', 'noopener,noreferrer');
+        }
+      });
+    });
+  }
+
+
 })();
 
   
@@ -1479,7 +2625,7 @@
 
     if (!overlay) return;
 
-    if (img) img.src = t.image || 'img/angels-bg.jpg';
+    if (img) img.src = t.image || 'img/angels-bg.webp';
     if (badge) badge.innerHTML = '<i class="fas fa-award"></i> ' + t.badge;
     if (name) name.textContent = t.person;
     if (meta) meta.innerHTML = t.flag + ' ' + t.country + ' &bull; ' + (t.age || '') + ' &bull; ' + (t.date || '');
@@ -1540,7 +2686,7 @@
       card.className = 'testimonial-card';
       card.innerHTML =
         '<div class="testimonial-card__media">' +
-          '<img src="' + (t.image || 'img/angels-bg.jpg') + '" alt="' + t.person + '" class="testimonial-card__img" loading="lazy">' +
+          '<img src="' + (t.image || 'img/angels-bg.webp') + '" alt="' + t.person + '" class="testimonial-card__img" loading="lazy">' +
           '<div class="testimonial-card__media-overlay"></div>' +
           '<span class="testimonial-card__badge-floating"><i class="fas fa-award"></i> ' + t.badge + '</span>' +
         '</div>' +
@@ -1656,7 +2802,7 @@
     var verseDate = document.getElementById('dailyVerseDate');
     var verseTheme = document.getElementById('dailyVerseTheme');
     var verseQuote = document.getElementById('dailyVerseQuote');
-    var verseRef = document.getElementById('dailyVerseRef');
+    var verseRef = document.getElementById('dailyVerseSequenceRef');
     var closeBtn = document.getElementById('dailyVerseClose');
 
     if (!feather || !dove || !verseCard) return;
@@ -1711,6 +2857,20 @@
 
 
   // ---- GLOBAL LANGUAGE SWITCHER ----
+  
+  // Aplica directamente textos sagrados cuando se elige Latín o Arameo
+  function applySacredLanguagePrayer(lang) {
+    if (typeof SACRED_TRANSLATIONS === 'undefined' || !SACRED_TRANSLATIONS[lang]) return;
+    var data = SACRED_TRANSLATIONS[lang];
+    var prayerHeader = document.querySelector('.rosary-prayer-header h4');
+    var prayerBody = document.querySelector('.rosary-prayer-body');
+    if (prayerHeader && prayerBody) {
+      prayerHeader.textContent = data.padre_nuestro.title;
+      prayerBody.innerHTML = '<p>' + data.padre_nuestro.text.replace(/\n/g, '<br>') + '</p>';
+    }
+    showToast('✨ Idioma sagrado aplicado: ' + data.name, 'success');
+  }
+
   function initLanguageSwitcher() {
     var wrapper = document.getElementById('langSelectorWrapper');
     var btn = document.getElementById('langSelectorBtn');
@@ -1719,33 +2879,61 @@
 
     if (!wrapper || !btn) return;
 
+    btn.setAttribute('aria-haspopup', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'langDropdown');
+
     btn.addEventListener('click', function (e) {
+      e.preventDefault();
       e.stopPropagation();
-      wrapper.classList.toggle('open');
+      var isOpen = wrapper.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
     });
 
     document.addEventListener('click', function (e) {
       if (!wrapper.contains(e.target)) {
         wrapper.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        wrapper.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
       }
     });
 
     function setLanguage(langCode) {
-      var select = document.querySelector('.goog-te-combo');
-      if (select) {
-        select.value = langCode;
-        select.dispatchEvent(new Event('change'));
+      var gTranslateCode = langCode === 'arc' ? 'ar' : langCode;
+
+      if (langCode === 'es') {
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+        localStorage.removeItem('miracula_selected_lang');
       } else {
-        // Fallback using cookie for Google Translate
-        document.cookie = 'googtrans=/es/' + langCode + '; path=/; domain=' + window.location.hostname;
-        document.cookie = 'googtrans=/es/' + langCode + '; path=/;';
-        window.location.reload();
+        document.cookie = 'googtrans=/es/' + gTranslateCode + '; path=/;';
+        localStorage.setItem('miracula_selected_lang', langCode);
       }
-      if (label) label.textContent = langCode.toUpperCase();
+
+      if (label) {
+        label.textContent = langCode === 'arc' ? 'ARC' : (langCode === 'la' ? 'LAT' : langCode.toUpperCase());
+      }
       wrapper.classList.remove('open');
       options.forEach(function (opt) {
         opt.classList.toggle('active', opt.getAttribute('data-lang') === langCode);
       });
+
+      if (typeof applySacredLanguagePrayer === 'function') {
+        applySacredLanguagePrayer(langCode);
+      }
+
+      var select = document.querySelector('.goog-te-combo');
+      if (select) {
+        select.value = gTranslateCode;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      } else {
+        window.location.reload();
+      }
     }
 
     options.forEach(function (opt) {
